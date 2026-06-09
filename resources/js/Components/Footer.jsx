@@ -1,0 +1,337 @@
+import React from "react";
+import { motion } from "framer-motion";
+import "@fortawesome/fontawesome-free/css/all.min.css";
+import { Link } from "@inertiajs/react";
+
+
+const products=[
+    {
+        name: "WhatsApp Business API",
+        link: "/whatsapp-business-api",
+    },
+    {
+        name: "Voice Call Solutions",
+        link: "/voice-call",
+    },
+    {
+        name: "Affiliate Campaigns",
+        link: "/affiliate-campaigns",
+    },
+    {
+        name: "SMTP Mail Solution",
+        link: "/smtp-mail",
+    },
+    {
+        name: "Lead Generation",
+        link: "/lead-generation",
+    },
+];
+
+const topLinks=[
+    {
+        name: "About Us",
+        href: "/about-us",
+    },
+    {
+        name: "Blog",
+        href: "/blog",
+    },
+    {
+        name: "Contact Us",
+        href: "/contact-us",
+    },
+    {
+        name: "DLT Guideline",
+        href: "/dlt-guideline",
+    },
+    {
+        name: "Pricing",
+        href: "/pricing",
+    },
+];
+
+const socialLinks=[
+    {
+        icon: "fab fa-facebook-f",
+        color: "hover:bg-[#1877F2] hover:shadow-blue-500/40",
+        link: "https://www.facebook.com/gtechwebmarketing/?fref=ts",
+    },
+    {
+        icon: "fab fa-x-twitter",
+        color: "hover:bg-black hover:shadow-black/40",
+        link: "https://x.com/bulksmsshop",
+    },
+    {
+        icon: "fab fa-youtube",
+        color: "hover:bg-[#FF0000] hover:shadow-red-500/40",
+        link: "#",
+    },
+    {
+        icon: "fab fa-linkedin-in",
+        color: "hover:bg-[#0A66C2] hover:shadow-blue-500/40",
+        link: "#",
+    },
+    {
+        icon: "fab fa-instagram",
+        color:
+            "hover:bg-gradient-to-tr hover:from-pink-500 hover:via-yellow-400 hover:to-purple-600 hover:shadow-pink-500/40",
+        link: "#",
+    },
+];
+
+
+
+export default function Footer() {
+    return (
+        <footer className="relative overflow-hidden bg-white pt-24 text-gray-800">
+
+            {/* BACKGROUND */}
+            <div className="absolute inset-0 overflow-hidden">
+
+                <motion.div
+                    animate={{ x: [0, 120, 0], y: [0, 60, 0] }}
+                    transition={{
+                        duration: 12,
+                        repeat: Infinity,
+                        ease: "easeInOut",
+                    }}
+                    className="absolute -top-40 -left-40 h-[500px] w-[500px] rounded-full bg-cyan-200/20 blur-[120px]"
+                />
+
+                <motion.div
+                    animate={{ x: [0, -100, 0], y: [0, -60, 0] }}
+                    transition={{
+                        duration: 15,
+                        repeat: Infinity,
+                        ease: "easeInOut",
+                    }}
+                    className="absolute -bottom-40 -right-40 h-[500px] w-[500px] rounded-full bg-blue-200/40 blur-[120px]"
+                />
+
+                {/* WAVE */}
+                <motion.div
+                    animate={{ x: [0, 40, 0] }}
+                    transition={{
+                        duration: 10,
+                        repeat: Infinity,
+                        ease: "linear",
+                    }}
+                    className="absolute bottom-0 left-0 w-full opacity-20"
+                >
+                    <svg
+                        viewBox="0 0 1440 320"
+                        className="w-full"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg"
+                    >
+                        <path
+                            fill="url(#waveGradient)"
+                            d="M0,224L80,218.7C160,213,320,203,480,186.7C640,171,800,149,960,154.7C1120,160,1280,192,1360,208L1440,224L1440,320L0,320Z"
+                        />
+
+                        <defs>
+                            <linearGradient id="waveGradient">
+                                <stop stopColor="#06b6d4" />
+                                <stop offset="1" stopColor="#2563eb" />
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </motion.div>
+            </div>
+
+            <div className="relative z-10 mx-auto max-w-7xl px-4">
+
+                <div className="grid grid-cols-1 gap-12 pb-14 md:grid-cols-2 lg:grid-cols-4">
+
+                    {/* ABOUT */}
+                    <div>
+                        <a href="/" className="inline-block">
+                            <img
+                                src="/assets/img/logo.png"
+                                alt="Logo"
+                                className="mb-4 h-auto w-44 object-contain"
+                            />
+                        </a>
+
+                        <p className="leading-relaxed text-gray-600 font-semibold">
+                            Everyday is a new day for us and we work really hard to satisfy
+                            our customers everywhere.
+                            <br />
+                            <span className="mt-2 block font-semibold text-gray-800 text-md">
+                                <span className="italic text-sm">A Venture of</span> <br /> G Tech Web Marketing Pvt. Ltd.
+                            </span>
+                        </p>
+
+                        {/* SOCIAL */}
+                        <div className="mt-8 flex flex-wrap gap-3">
+                            {socialLinks.map((social, index) => (
+                                <a
+                                    key={index}
+                                    href={social.link}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className={`group flex h-8 w-8 items-center justify-center rounded-2xl border border-gray-200 bg-white shadow transition-all duration-500 hover:scale-110 ${social.color}`}
+                                >
+                                    <i
+                                        className={`${social.icon} text-md text-gray-700 group-hover:text-white`}
+                                    ></i>
+                                </a>
+                            ))}
+                        </div>
+                    </div>
+
+                    {/* PRODUCTS */}
+                    <div>
+                        <h4 className="mb-6 text-2xl font-bold text-gray-800">
+                            Our Products
+                        </h4>
+                        <ul className="space-y-5">
+                            {products.map((item, index) => (
+                                <li key={index}>
+
+                                    <Link
+                                        href={item.link}
+                                        className="group flex items-center gap-3 font-semibold text-md text-gray-600 transition-all duration-300 hover:text-blue-600"
+                                    >
+                                        <i className="fas fa-arrow-right text-xs transition-all duration-300 group-hover:translate-x-1"></i>
+
+                                        {item.name}
+                                    </Link>
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+
+                    {/* LINKS */}
+                    <div>
+                        <h4 className="mb-6 text-2xl font-bold text-gray-800">
+                            Top Links
+                        </h4>
+
+                        <ul className="space-y-5">
+                            {topLinks.map((item, index) => (
+                                <li key={index}>
+                                    <Link
+                                        href={item.href}
+                                        className="group flex items-center gap-3 font-semibold text-md text-gray-600 transition-all duration-300 hover:text-blue-600"
+                                    >
+                                        <i className="fas fa-arrow-right text-xs transition-all duration-300 group-hover:translate-x-1"></i>
+
+                                        {item.name}
+                                    </Link>
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+
+                    {/* CONTACT */}
+                    <div>
+                        <h4 className="mb-6 text-2xl font-bold text-gray-800">
+                            Contact
+                        </h4>
+
+                        <ul className="space-y-3">
+
+                            {/* PHONE */}
+                            <li className="flex items-center gap-4">
+                                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-r from-cyan-500 to-blue-600 text-white shadow-lg">
+                                    <i className="fas fa-phone-alt text-lg rotate-90"></i>
+                                </div>
+
+                                <div>
+                                    <p className="mb-1 text-[0.96rem] font-medium text-gray-700">
+                                        Call Us
+                                    </p>
+
+                                    <a
+                                        href="tel:+919810699052"
+                                        className="text-[0.96rem] font-semibold text-gray-700 transition hover:text-blue-600"
+                                    >
+                                        +91-9810699052
+                                    </a>
+                                </div>
+
+                            </li>
+
+                            {/* EMAIL */}
+                            <li className="flex items-center gap-4">
+
+                                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-r from-pink-500 to-purple-600 text-white shadow-lg">
+                                    <i className="fas fa-envelope text-lg"></i>
+                                </div>
+
+                                <div>
+                                    <p className="mb-1 text-[0.96rem] font-medium text-gray-600">
+                                        Email
+                                    </p>
+
+                                    <a
+                                        href="mailto:info@gtechwebmarketing.com"
+                                        className="text-[0.96rem] font-semibold text-gray-700  transition hover:text-blue-600"
+                                    >
+                                        info@bulksmsshop.in
+                                    </a>
+                                </div>
+
+                            </li>
+
+                            {/* ADDRESS */}
+                            <li className="flex items-start gap-4">
+                                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-r from-green-500 to-emerald-600 text-white shadow-lg">
+                                    <i className="fas fa-map-marker-alt text-lg"></i>
+                                </div>
+
+                                <div>
+                                    <p className="mb-1 text-[0.96rem] font-medium text-gray-600">
+                                        Address
+                                    </p>
+
+                                    <a
+                                        href="https://maps.google.com/?q=G+Tech+Web+Marketing+Pvt.+Ltd+A-19A+3rd+Floor+Mayapuri+Industrial+Area+Phase+II+New+Delhi+110064"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="text-[0.96rem] font-semibold leading-relaxed text-gray-800 hover:text-blue-600 transition"
+                                    >
+                                        {/* G Tech Web Marketing Pvt. Ltd.
+                                        <br /> */}
+                                        <span className="text-[0.96rem] text-gray-700 whitespace-nowrap">
+                                            A-19A , 3rd Flr, Mayapuri Industrial Area, <br />Ph - II, Delhi 110064, INDIA
+                                        </span>
+                                    </a>
+                                </div>
+
+                            </li>
+
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            {/* BOTTOM */}
+            <div className="relative z-10 border-t border-gray-200 bg-white/70 py-6 backdrop-blur-xl">
+
+                <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 text-sm text-gray-600 lg:flex-row">
+
+                    <p>
+                        © {new Date().getFullYear()} G Tech Web Marketing. All Rights Reserved.
+                    </p>
+
+                    <div className="flex items-center gap-6">
+
+                        <Link href="/terms-conditions" className="transition hover:text-blue-600">
+                            Terms & Conditions
+                        </Link>
+
+                        <Link href="/privacy-policy" className="transition hover:text-blue-600">
+                            Privacy Policy
+                        </Link>
+
+                        <Link href="/sitemap" className="transition hover:text-blue-600">
+                            Sitemap
+                        </Link>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    );
+}

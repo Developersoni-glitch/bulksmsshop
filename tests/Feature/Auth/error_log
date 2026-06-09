@@ -1,0 +1,16 @@
+[01-May-2026 05:32:07 UTC] PHP Fatal error:  Uncaught Error: Class "Tests\TestCase" not found in /home/sdinc/public_html/tests/Feature/Auth/PasswordConfirmationTest.php:9
+Stack trace:
+#0 {main}
+  thrown in /home/sdinc/public_html/tests/Feature/Auth/PasswordConfirmationTest.php on line 9
+[01-May-2026 05:32:59 UTC] PHP Fatal error:  Uncaught Error: Class "Tests\TestCase" not found in /home/sdinc/public_html/tests/Feature/Auth/PasswordUpdateTest.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/sdinc/public_html/tests/Feature/Auth/PasswordUpdateTest.php on line 10
+[01-May-2026 05:38:23 UTC] PHP Fatal error:  Uncaught Error: Class "Tests\TestCase" not found in /home/sdinc/public_html/tests/Feature/Auth/PasswordResetTest.php:11
+Stack trace:
+#0 {main}
+  thrown in /home/sdinc/public_html/tests/Feature/Auth/PasswordResetTest.php on line 11
+[01-May-2026 05:49:46 UTC] PHP Fatal error:  Uncaught Error: Class "Tests\TestCase" not found in /home/sdinc/public_html/tests/Feature/Auth/RegistrationTest.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/sdinc/public_html/tests/Feature/Auth/RegistrationTest.php on line 8

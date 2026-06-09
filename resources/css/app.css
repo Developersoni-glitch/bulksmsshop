@@ -1,0 +1,568 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+    background-color: var(--color-secondary-50);
+    min-height: 100vh;
+    color: var(--color-secondary-900);
+    margin: 0;
+    transition: background-color .2s, color .2s;
+    scroll-behavior: smooth;
+}
+
+
+/* SCROLLBAR WIDTH */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+/* SCROLLBAR TRACK */
+::-webkit-scrollbar-track {
+    background: #f1f5f9;
+}
+
+/* SCROLLBAR THUMB */
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(to bottom,
+            #06b6d4,
+            #2563eb);
+    border-radius: 999px;
+}
+
+/* HOVER EFFECT */
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(to bottom,
+            #0891b2,
+            #1d4ed8);
+}
+
+/* .submenu-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.submenu-item:hover {
+    background: #f3f4f6;
+    transform: translateX(4px);
+} */
+
+.menu-box {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 260px;
+    background: white;
+    border-radius: 12px;
+    padding: 10px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: 0.3s;
+}
+
+.menu-box.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.menu-item {
+    padding: 8px 10px;
+    display: flex;
+    justify-content: space-between;
+    cursor: pointer;
+    border-radius: 8px;
+}
+
+.menu-item:hover {
+    background: #f3f4f6;
+}
+
+.menu-link {
+    display: block;
+    padding: 8px 10px;
+}
+
+.submenu {
+    position: absolute;
+    left: 100%;
+    top: 0;
+    width: 250px;
+    background: white;
+    padding: 10px;
+    border-radius: 12px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateX(10px);
+    transition: 0.3s;
+}
+
+.submenu.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(0);
+}
+
+.submenu a {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px;
+    border-radius: 8px;
+}
+
+.submenu a:hover {
+    background: #f3f4f6;
+}
+
+
+/* responsive circle in mobile view */
+
+.orbit-circle {
+    position: absolute;
+    width: 280px;
+    /* mobile ke liye fix size */
+    height: 280px;
+    border-radius: 9999px;
+}
+
+.rotator {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    animation: orbit linear infinite;
+    transform-origin: center;
+}
+
+
+/* animation */
+
+@keyframes orbit {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes orbitReverse {
+    from {
+        transform: rotate(360deg);
+    }
+    to {
+        transform: rotate(0deg);
+    }
+}
+
+
+
+.animate-orbit {
+    animation: orbit var(--duration-orbit, 40s) linear infinite;
+}
+
+.animate-orbit-reverse {
+    animation: orbitReverse var(--duration-orbit, 40s) linear infinite;
+}
+
+
+/* ============================= */
+
+
+/* CIRCLE BASE */
+
+
+/* ============================= */
+
+.orbit-circle {
+    position: absolute;
+    border-radius: 50%;
+    /* 🔵 light blue border */
+    border: 1px solid rgba(59, 130, 246, 0.2);
+    pointer-events: none;
+}
+
+
+/* ============================= */
+
+
+/* SIZES */
+
+
+/* ============================= */
+
+.small {
+    width: 650px;
+    height: 650px;
+    z-index: 30;
+    position: relative;
+    opacity: 1;
+}
+
+.medium {
+    width: 950px;
+    height: 950px;
+    z-index: 20;
+    opacity: 0.6;
+}
+
+.big {
+    width: 1250px;
+    height: 1250px;
+    z-index: 10;
+    opacity: 0.3;
+}
+
+
+/* ============================= */
+
+
+/* ROTATOR */
+
+
+/* ============================= */
+
+.rotator {
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+
+/* ============================= */
+
+
+/* ORBIT ITEM */
+
+
+/* ============================= */
+
+.orbit-item {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform-origin: 0 0;
+}
+
+
+/* ============================= */
+
+
+/* RADIUS (IMPORTANT) */
+
+
+/* ============================= */
+
+
+/* BIG (1250 / 2 = 625) */
+
+.big .b1 {
+    transform: rotate(0deg) translate(601px);
+}
+
+.big .b2 {
+    transform: rotate(45deg) translate(601px);
+}
+
+.big .b3 {
+    transform: rotate(90deg) translate(601px);
+}
+
+.big .b4 {
+    transform: rotate(135deg) translate(601px);
+}
+
+.big .b5 {
+    transform: rotate(180deg) translate(601px);
+}
+
+.big .b6 {
+    transform: rotate(225deg) translate(601px);
+}
+
+.big .b7 {
+    transform: rotate(270deg) translate(601px);
+}
+
+.big .b8 {
+    transform: rotate(315deg) translate(601px);
+}
+
+
+/* MEDIUM (950 / 2 = 475) */
+
+.medium .m1 {
+    transform: rotate(0deg) translate(451px);
+}
+
+.medium .m2 {
+    transform: rotate(60deg) translate(451px);
+}
+
+.medium .m3 {
+    transform: rotate(120deg) translate(451px);
+}
+
+.medium .m4 {
+    transform: rotate(180deg) translate(451px);
+}
+
+.medium .m5 {
+    transform: rotate(240deg) translate(451px);
+}
+
+.medium .m6 {
+    transform: rotate(300deg) translate(451px);
+}
+
+
+/* SMALL (650 / 2 = 325) */
+
+.small .i1 {
+    transform: rotate(0deg) translate(301px);
+}
+
+.small .i2 {
+    transform: rotate(90deg) translate(301px);
+}
+
+.small .i3 {
+    transform: rotate(180deg) translate(301px);
+}
+
+.small .i4 {
+    transform: rotate(270deg) translate(301px);
+}
+
+
+/* ============================= */
+
+
+/* ICON BOX (YOUR DESIGN) */
+
+
+/* ============================= */
+
+.icon-box {
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    /* background: rgba(59, 130, 246, 0.12); */
+    border: 1px solid rgba(59, 130, 246, 0.35);
+    /* backdrop-filter: blur(10px); */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* 🔵 soft blue shadow */
+    /* box-shadow: 0 8px 20px rgba(59, 130, 246, 0.25); */
+    transition: all 0.3s ease;
+}
+
+
+/* HOVER EFFECT */
+
+.icon-box:hover {
+    transform: scale(1.25);
+    /* 🔥 full blue fill on hover */
+    background: #3b82f6;
+    box-shadow: 0 10px 30px rgba(59, 130, 246, 0.6);
+}
+
+
+/* ICON COLOR */
+
+.icon-box svg {
+    color: #2563eb;
+    /* normal blue */
+    font-size: 30px;
+    transition: color 0.3s ease;
+}
+
+
+/* ICON HOVER COLOR */
+
+.icon-box:hover svg {
+    color: #ffffff;
+}
+
+
+/* ============================= */
+
+
+/* ANIMATION */
+
+
+/* ============================= */
+
+.animate-orbit {
+    animation: spin var(--duration-orbit) linear infinite;
+}
+
+.animate-orbit-reverse {
+    animation: spinReverse var(--duration-orbit) linear infinite;
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes spinReverse {
+    from {
+        transform: rotate(360deg);
+    }
+
+    to {
+        transform: rotate(0deg);
+    }
+}
+
+
+/* ─── Shimmer animation for shine buttons ─── */
+
+@keyframes shimmer {
+    0% {
+        transform: translateX(-100%) skewX(-12deg);
+    }
+
+    100% {
+        transform: translateX(200%) skewX(-12deg);
+    }
+}
+
+
+/* product section */
+
+.product-box {
+    display: block;
+    background: #fff;
+    padding: 1rem 1.1rem 3.5rem 1.1rem;
+    border-radius: 35px;
+    text-align: center;
+    text-decoration: none;
+    box-shadow: 0px 10px 50px rgba(52, 46, 173, 0.1);
+    transition: all 0.4s ease;
+    min-height: 420px;
+    position: relative;
+    overflow: hidden;
+    margin-top: 20px;
+}
+
+
+/* TOP LINE */
+
+.product-box .captionLine {
+    width: 60%;
+    display: inline-block;
+    height: 10px;
+    background: linear-gradient(90deg, #f1dd25, #d8dbdf);
+    border-radius: 0 0 100px 100px;
+    position: relative;
+    top: -28px;
+}
+
+
+/* ICON */
+
+.product-icon img {
+    width: 60px;
+    height: 60px;
+    margin: 0 auto 20px;
+}
+
+
+/* TITLE */
+
+.title {
+    font-size: 20px;
+    font-weight: 600;
+    color: #152544;
+    margin-bottom: 15px;
+}
+
+
+/* DESC */
+
+.sub-title {
+    font-size: 14px;
+    color: #69707a;
+    line-height: 1.6;
+}
+
+
+/* BUTTON */
+
+.view-more {
+    margin-top: 20px;
+    font-weight: 600;
+    color: #004ECC;
+    transition: 0.3s;
+}
+
+
+/* HOVER 🔥 */
+
+.product-box:hover {
+    transform: translateY(-10px);
+    box-shadow: 0px 20px 60px rgba(0, 0, 0, 0.15);
+    border: 2px solid #005cd2;
+}
+
+.product-box:hover .view-more {
+    color: #005cd2;
+}
+
+
+
+.swiper-horizontal > .swiper-pagination-bullets, .swiper-pagination-horizontal.swiper-pagination-bullets,
+.swiper-pagination-fraction, .swiper-pagination-custom, .swiper-horizontal > .swiper-pagination-bullets, .swiper-pagination-bullets.swiper-pagination-horizontal {
+    bottom: var(--swiper-pagination-bottom, 8px);
+    top: var(--swiper-pagination-top, auto);
+    left: 0;
+    width: 100%;
+}
+
+
+
+/* register page css */
+@keyframes blob {
+  0% {
+    transform: translate(0px, 0px) scale(1);
+  }
+  33% {
+    transform: translate(30px, -50px) scale(1.1);
+  }
+  66% {
+    transform: translate(-20px, 20px) scale(0.9);
+  }
+  100% {
+    transform: translate(0px, 0px) scale(1);
+  }
+}
+
+
+.animate-blob {
+  animation: blob 8s infinite ease-in-out;
+}
+
+.animation-delay-2000 {
+  animation-delay: 2s;
+}
+
+.animation-delay-4000 {
+  animation-delay: 4s;
+}
