@@ -2,27 +2,23 @@
 
 use App\Http\Controllers\Admin\AdminAuthController;
 // use App\Http\Controllers\ProfileController;
-use Illuminate\Foundation\Application;
-use Illuminate\Support\Facades\Route;
-use Inertia\Inertia;
-use Illuminate\Http\Request;
-use App\Http\Controllers\PaymentController;
-use App\Http\Controllers\PageController;
-use App\Http\Controllers\Admin\OrderController;
-use App\Http\Controllers\Admin\DashboardController;
-use App\Http\Controllers\Admin\CustomerController;
 use App\Http\Controllers\Admin\ContactFormController;
-
+use App\Http\Controllers\Admin\CustomerController;
+use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\OrderController;
 use App\Http\Controllers\Auth\OtpVerificationController;
+use App\Http\Controllers\Customer\BillingController;
 use App\Http\Controllers\Customer\DashboardController as CustomerDashboard;
 use App\Http\Controllers\Customer\MyOrdersController;
 use App\Http\Controllers\Customer\ProfileController;
-use App\Http\Controllers\Customer\BillingController;
+use App\Http\Controllers\PageController;
+use App\Http\Controllers\PaymentController;
+use Illuminate\Foundation\Application;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Route;
+use Inertia\Inertia;
 
-
-
-
-/*----------------------Frontend Routes-------------------------*/
+/* ----------------------Frontend Routes------------------------- */
 require __DIR__.'/auth.php';
 
 Route::get('/', function () {
@@ -34,6 +30,8 @@ Route::get('/', function () {
     ]);
 });
 
+// Route::get('/login', fn () => redirect('/'));
+// Route::get('/register', fn () => redirect('/'));
 // Route::get('/dashboard', function () {
 //     return Inertia::render('Dashboard');
 // })->middleware(['auth', 'verified'])->name('dashboard');
@@ -53,22 +51,19 @@ Route::get('/qrcodes', fn () => Inertia::render('QrCodes'));
 Route::get('/pricing', fn () => Inertia::render('Pricing'));
 Route::get('/payment', fn () => Inertia::render('Payment'));
 
-
 // Fronted contact us page
 Route::get('/contact-us', [PageController::class, 'ContactUs'])
     ->name('ContactUs');
 
-    Route::post('/contact-us', [PageController::class, 'SubmitContact'])->name('SubmitContact');
+Route::post('/contact-us', [PageController::class, 'SubmitContact'])->name('SubmitContact');
 
 // Route::get('/contact-us', fn () => Inertia::render('Contact'));
-
 
 Route::get('/about-us', fn () => Inertia::render(component: 'About'));
 Route::get('/terms-conditions', fn () => Inertia::render(component: 'TermsConditions'));
 Route::get('/privacy-policy', fn () => Inertia::render(component: 'PrivacyPolicy'));
 Route::get('/sitemap', fn () => Inertia::render(component: 'SiteMap'));
 Route::get('/dlt-guideline', fn () => Inertia::render(component: 'DltGuideline'));
-
 
 Route::get('/blog', function (Request $request) {
     return Inertia::render('Blog', [
@@ -77,10 +72,8 @@ Route::get('/blog', function (Request $request) {
 });
 
 Route::get('/blog/{slug}', fn ($slug) => Inertia::render('BlogDetail', [
-    'slug' => $slug
+    'slug' => $slug,
 ]));
-
-
 
 // Payment Routes
 Route::post('/payment/store', [PaymentController::class, 'store']);
@@ -91,15 +84,12 @@ Route::post('/verify-password', [PaymentController::class, 'verifyPassword']);
 
 // Route::post('/guest/session-store', [PaymentController::class, 'storeSession']);
 
-
-
-/*----------------------Customers Routes-------------------------*/
+/* ----------------------Customers Routes------------------------- */
 Route::get('/verify-otp', function () {
     return Inertia::render('Auth/VerifyOtp');
 })->name('otp.verify.page');
 
 Route::post('/verify-otp', [OtpVerificationController::class, 'verifyOtp']);
-
 
 // Route::get('/dashboard', function () {
 //     return Inertia::render('Dashboard');
@@ -107,36 +97,29 @@ Route::post('/verify-otp', [OtpVerificationController::class, 'verifyOtp']);
 
 Route::middleware('auth')->group(function () {
 
-        Route::get('/dashboard', [CustomerDashboard::class, 'index'])
+    Route::get('/dashboard', [CustomerDashboard::class, 'index'])
         ->name('dashboard');
 
-            Route::get('/orders', [MyOrdersController::class, 'orders'])
-            ->name('orders');
+    Route::get('/orders', [MyOrdersController::class, 'orders'])
+        ->name('orders');
 
+    Route::get('/profile', [ProfileController::class, 'index'])
+        ->name('profile');
+    Route::post('/profile/update', [ProfileController::class, 'update']);
+    Route::post('/profile/change-password', [ProfileController::class, 'changePassword']);
 
-            Route::get('/profile', [ProfileController::class, 'index'])
-            ->name('profile');
-
-        Route::get('/billing', [BillingController::class, 'index'])
-        ->name('billing');
-
-
+    Route::get('/billing', [BillingController::class, 'billing']);
 
 });
 
-
-
-
-
-/*----------------------Admin Routes-------------------------*/
+/* ----------------------Admin Routes------------------------- */
 
 Route::prefix('admin')->group(function () {
 
     // Guest Routes
     Route::middleware('guest')->group(function () {
 
-        Route::get('/login', fn () =>
-            Inertia::render('Admin/Auth/Login')
+        Route::get('/login', fn () => Inertia::render('Admin/Auth/Login')
         )->name('admin.login');
 
         Route::post('/login', [AdminAuthController::class, 'login']);
@@ -149,23 +132,15 @@ Route::prefix('admin')->group(function () {
 
         Route::get('/orders', [OrderController::class, 'index'])->name('admin.orders');
         Route::get('/customers', [CustomerController::class, 'customers'])
-    ->name('admin.customers');
+            ->name('admin.customers');
 
-    Route::get('/contact-form', [ContactFormController::class, 'ContactForm'])
-    ->name('admin.ContactForm');
-
-
+        Route::get('/contact-form', [ContactFormController::class, 'ContactForm'])
+            ->name('admin.ContactForm');
 
     });
 
 });
 
-
-
-
-
-
-
-
-
-
+Route::fallback(function () {
+    return inertia('Errors/NotFound');
+});

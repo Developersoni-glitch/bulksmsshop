@@ -3,9 +3,9 @@
 namespace App\Http\Controllers\Customer;
 
 use App\Http\Controllers\Controller;
+use App\Models\Order;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
-use App\Models\Order;
 
 class DashboardController extends Controller
 {
@@ -18,24 +18,24 @@ class DashboardController extends Controller
         return Inertia::render('Customer/Dashboard', [
             'stats' => [
                 'total_orders' => $orders->count(),
-                'completed_orders' => $orders->where('status', 'Completed')->count(),
-                'pending_orders' => $orders->where('status', 'Pending')->count(),
-                'processing_orders' => $orders->where('status', 'Processing')->count(),
+                'paid_orders' => $orders->where('status', 'paid')->count(),
+                'unpaid_orders' => $orders->where('status', 'unpaid')->count(),
+                'total_spent' => $orders->where('status', 'paid')->sum('amount'),
             ],
 
-            'recentActivities' => [
-                'Order #' . ($orders->first()->order_number ?? '----') . ' updated',
-                'Profile updated successfully',
-                'Payment received',
-                'New notification received',
-            ],
+            // 'recentActivities' => [
+            //     'Order #' . ($orders->first()->order_number ?? '----') . ' updated',
+            //     'Profile updated successfully',
+            //     'Payment received',
+            //     'New notification received',
+            // ],
 
             'recentOrders' => $orders->take(3)->map(function ($order) {
                 return [
                     'id' => $order->order_number,
-                    'service' => $order->service_name,
+                    'service' => $order->plan_name,
                     'status' => $order->status,
-                    'amount' => '₹' . number_format($order->amount, 2),
+                    'amount' => '₹'.number_format($order->amount, 2),
                 ];
             }),
         ]);

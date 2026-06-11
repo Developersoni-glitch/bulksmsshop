@@ -1,11 +1,123 @@
-import React from "react";
+import React, { useState } from "react";
 import { User, Mail, Phone, MapPin, Shield, Edit3 } from "lucide-react";
 import { usePage } from "@inertiajs/react";
 import CustomerLayout from "@/Layouts/CustomerLayout";
+import { motion, AnimatePresence } from "framer-motion";
+import Swal from "sweetalert2";
+import { router } from "@inertiajs/react";
+
 
 export default function Profile() {
-    const { auth } = usePage().props;
+    const { auth }=usePage().props;
+    const [open, setOpen]=useState(false);
+    const user=auth?.user||{};
+    const [loading, setLoading]=useState(false);
+    const [passwordOpen, setPasswordOpen]=useState(false);
+    const [errors, setErrors]=useState({});
 
+    const [passwordForm, setPasswordForm]=useState({
+        current_password: "",
+        password: "",
+        password_confirmation: "",
+    });
+
+
+
+    const [form, setForm]=useState({
+        name: user.name||"",
+        phone_number: user.phone_number||"",
+        address: user.address||"",
+    });
+
+    const validatePassword=() => {
+        let newErrors={};
+
+        if (!passwordForm.current_password) {
+            newErrors.current_password="Current password is required";
+        }
+
+        if (!passwordForm.password) {
+            newErrors.password="New password is required";
+        } else if (passwordForm.password.length<6) {
+            newErrors.password="Password must be at least 6 characters";
+        }
+
+        if (!passwordForm.password_confirmation) {
+            newErrors.password_confirmation="Please confirm password";
+        } else if (passwordForm.password!==passwordForm.password_confirmation) {
+            newErrors.password_confirmation="Passwords do not match";
+        }
+
+        setErrors(newErrors);
+
+        return Object.keys(newErrors).length===0;
+    };
+
+    const handleUpdate=() => {
+        setLoading(true);
+
+        router.post("/profile/update", form, {
+            onSuccess: () => {
+                Swal.fire({
+                    icon: "success",
+                    title: "Profile Updated",
+                    timer: 2000,
+                    showConfirmButton: false,
+                });
+
+                setOpen(false);
+            },
+
+            onError: () => {
+                Swal.fire({
+                    icon: "error",
+                    title: "Update Failed",
+                });
+            },
+
+            onFinish: () => {
+                setLoading(false);
+            },
+        });
+    };
+
+
+  const handlePasswordUpdate = () => {
+    if (!validatePassword()) return;
+
+    setLoading(true);
+
+    router.post("/profile/change-password", passwordForm, {
+        onSuccess: () => {
+            Swal.fire({
+                icon: "success",
+                title: "Password Updated",
+                timer: 2000,
+                showConfirmButton: false,
+            });
+
+            setPasswordOpen(false);
+            setPasswordForm({
+                current_password: "",
+                password: "",
+                password_confirmation: "",
+            });
+            setErrors({});
+        },
+
+        onError: () => {
+            Swal.fire({
+                icon: "error",
+                title: "Failed",
+                text: "Check your current password",
+            });
+        },
+
+        onFinish: () => {
+            setLoading(false);
+        },
+    });
+};
     return (
         <CustomerLayout title="My Profile">
             <div className="space-y-6">
@@ -37,7 +149,10 @@ export default function Profile() {
                                 Personal Information
                             </h2>
 
-                            <button className="flex items-center gap-2 rounded-xl bg-indigo-600 px-4 py-2 text-white hover:bg-indigo-700">
+                            <button
+                                onClick={() => setOpen(true)}
+                                className="flex items-center gap-2 rounded-xl bg-indigo-600 px-4 py-2 text-white hover:bg-indigo-700"
+                            >
                                 <Edit3 size={16} />
                                 Edit Profile
                             </button>
@@ -73,7 +188,7 @@ export default function Profile() {
 
                                 <div className="mt-2 flex items-center gap-3 rounded-2xl border p-4">
                                     <Phone size={18} className="text-indigo-600" />
-                                    <span>+91 9876543210</span>
+                                    <span>+91-{auth?.user?.phone_number}</span>
                                 </div>
                             </div>
 
@@ -84,7 +199,7 @@ export default function Profile() {
 
                                 <div className="mt-2 flex items-center gap-3 rounded-2xl border p-4">
                                     <MapPin size={18} className="text-indigo-600" />
-                                    <span>Delhi, India</span>
+                                    <span>{auth?.user?.address}</span>
                                 </div>
                             </div>
                         </div>
@@ -92,40 +207,46 @@ export default function Profile() {
 
                     {/* Account Summary */}
                     <div className="rounded-3xl bg-white p-6 shadow-sm border border-gray-100">
-                        <h2 className="mb-6 text-xl font-bold">
-                            Account Status
-                        </h2>
+                        <h2 className="mb-6 text-xl font-bold">Account Status</h2>
 
                         <div className="space-y-4">
-                            <div className="rounded-2xl bg-green-50 p-4">
-                                <p className="text-sm text-gray-500">
-                                    Email Verification
-                                </p>
 
-                                <p className="mt-1 font-semibold text-green-700">
-                                    Verified
+                            {/* Email Verification */}
+                            <div className={`rounded-2xl p-4 ${user.email_verified_at? "bg-green-50":"bg-red-50"
+                                }`}>
+                                <p className="text-sm text-gray-500">Email Verification</p>
+
+                                <p className={`mt-1 font-semibold ${user.email_verified_at? "text-green-700":"text-red-700"
+                                    }`}>
+                                    {user.email_verified_at? "Verified":"Not Verified"}
                                 </p>
                             </div>
 
+                            {/* Account Type */}
                             <div className="rounded-2xl bg-indigo-50 p-4">
-                                <p className="text-sm text-gray-500">
-                                    Account Type
-                                </p>
+                                <p className="text-sm text-gray-500">Account Type</p>
 
                                 <p className="mt-1 font-semibold text-indigo-700">
-                                    Customer
+                                    {user.role
+                                        ? user.role.charAt(0).toUpperCase()+user.role.slice(1)
+                                        :"Customer"}
                                 </p>
                             </div>
 
+                            {/* Member Since */}
                             <div className="rounded-2xl bg-yellow-50 p-4">
-                                <p className="text-sm text-gray-500">
-                                    Member Since
-                                </p>
+                                <p className="text-sm text-gray-500">Member Since</p>
 
                                 <p className="mt-1 font-semibold text-yellow-700">
-                                    June 2026
+                                    {user.created_at
+                                        ? new Date(user.created_at).toLocaleDateString("en-IN", {
+                                            month: "long",
+                                            year: "numeric",
+                                        })
+                                        :"N/A"}
                                 </p>
                             </div>
+
                         </div>
                     </div>
                 </div>
@@ -140,16 +261,212 @@ export default function Profile() {
                     </div>
 
                     <div className="flex flex-col gap-4 md:flex-row">
-                        <button className="rounded-2xl bg-indigo-600 px-5 py-3 text-white hover:bg-indigo-700">
+                        <button
+                            onClick={() => setPasswordOpen(true)}
+                            className="rounded-2xl bg-indigo-600 px-5 py-3 text-white hover:bg-indigo-700"
+                        >
                             Change Password
                         </button>
 
-                        <button className="rounded-2xl border px-5 py-3 hover:bg-gray-50">
-                            Enable Two-Factor Authentication
-                        </button>
+
                     </div>
                 </div>
             </div>
+
+            {/* modal Edit account */}
+            <AnimatePresence>
+                {open&&(
+                    <motion.div
+                        className="fixed inset-0 z-50 flex items-center justify-center bg-black/50"
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        exit={{ opacity: 0 }}
+                    >
+                        <motion.div
+                            className="w-full max-w-lg rounded-3xl bg-white p-6 shadow-xl"
+                            initial={{ scale: 0.8, y: 40, opacity: 0 }}
+                            animate={{ scale: 1, y: 0, opacity: 1 }}
+                            exit={{ scale: 0.8, y: 40, opacity: 0 }}
+                            transition={{ duration: 0.25 }}
+                        >
+
+                            {/* Header */}
+                            <div className="mb-4 flex items-center justify-between">
+                                <h2 className="text-xl font-bold">Edit Profile</h2>
+
+                                <button
+                                    onClick={() => setOpen(false)}
+                                    className="text-gray-500 hover:text-black"
+                                >
+                                    ✕
+                                </button>
+                            </div>
+
+
+                            {/* Form */}
+                            <div className="space-y-4">
+
+                                <input
+                                    type="text"
+                                    value={form.name}
+                                    onChange={(e) =>
+                                        setForm({ ...form, name: e.target.value })
+                                    }
+                                    className="w-full rounded-xl border p-3"
+                                />
+
+                                <input
+                                    type="text"
+                                    value={form.phone_number}
+                                    onChange={(e) =>
+                                        setForm({ ...form, phone_number: e.target.value })
+                                    }
+                                    className="w-full rounded-xl border p-3"
+                                />
+
+                                <textarea
+                                    value={form.address}
+                                    onChange={(e) =>
+                                        setForm({ ...form, address: e.target.value })
+                                    }
+                                    rows={3}
+                                    className="w-full rounded-xl border p-3 resize-none"
+                                    placeholder="Address"
+                                />
+
+                                <button
+                                    onClick={handleUpdate}
+                                    disabled={loading}
+                                    className={`w-full rounded-xl p-3 text-white transition ${loading
+                                        ? "bg-indigo-400 cursor-not-allowed"
+                                        :"bg-indigo-600 hover:bg-indigo-700"
+                                        }`}
+                                >
+                                    {loading? "Saving...":"Save Changes"}
+                                </button>
+                            </div>
+
+
+                        </motion.div>
+                    </motion.div>
+                )}
+            </AnimatePresence>
+
+
+
+            {/* modal Password Change */}
+            <AnimatePresence>
+                {passwordOpen&&(
+                    <motion.div
+                        className="fixed inset-0 z-50 flex items-center justify-center bg-black/50"
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        exit={{ opacity: 0 }}
+                    >
+                        <motion.div
+                            className="w-full max-w-lg rounded-3xl bg-white p-6 shadow-xl"
+                            initial={{ scale: 0.8, y: 40, opacity: 0 }}
+                            animate={{ scale: 1, y: 0, opacity: 1 }}
+                            exit={{ scale: 0.8, y: 40, opacity: 0 }}
+                            transition={{ duration: 0.25 }}
+                        >
+
+                            {/* Header */}
+                            <div className="mb-4 flex items-center justify-between">
+                                <h2 className="text-xl font-bold">Change Password</h2>
+
+                                <button
+                                    onClick={() => setPasswordOpen(false)}
+                                    className="text-gray-500 hover:text-black"
+                                >
+                                    ✕
+                                </button>
+                            </div>
+
+                            {/* Form */}
+                            <div className="space-y-4">
+
+                                <input
+                                    type="password"
+                                    placeholder="Current Password"
+                                    value={passwordForm.current_password}
+                                    onChange={(e) =>
+                                        setPasswordForm({
+                                            ...passwordForm,
+                                            current_password: e.target.value,
+                                        })
+                                    }
+                                    className="w-full rounded-xl border p-3"
+                                />
+                                {errors.current_password&&(
+                                    <p className="text-red-500 text-sm">
+                                        {errors.current_password}
+                                    </p>
+                                )}
+
+                                <input
+                                    type="password"
+                                    placeholder="New Password"
+                                    value={passwordForm.password}
+                                    onChange={(e) =>
+                                        setPasswordForm({
+                                            ...passwordForm,
+                                            password: e.target.value,
+                                        })
+                                    }
+                                    className="w-full rounded-xl border p-3"
+                                />
+
+                                {errors.password&&(
+                                    <p className="text-red-500 text-sm">
+                                        {errors.password}
+                                    </p>
+                                )}
+
+                                <input
+                                    type="password"
+                                    placeholder="Confirm Password"
+                                    value={passwordForm.password_confirmation}
+                                    onChange={(e) =>
+                                        setPasswordForm({
+                                            ...passwordForm,
+                                            password_confirmation: e.target.value,
+                                        })
+                                    }
+                                    className="w-full rounded-xl border p-3"
+                                />
+
+                                {errors.password_confirmation&&(
+                                    <p className="text-red-500 text-sm">
+                                        {errors.password_confirmation}
+                                    </p>
+                                )}
+
+
+                                <button
+                                    onClick={handlePasswordUpdate}
+                                    disabled={loading}
+                                    className={`w-full rounded-xl p-3 text-white transition ${loading
+                                            ? "bg-indigo-400 cursor-not-allowed"
+                                            :"bg-indigo-600 hover:bg-indigo-700"
+                                        }`}
+                                >
+                                    {loading? (
+                                        <span className="flex items-center justify-center gap-2">
+                                            <span className="h-4 w-4 animate-spin rounded-full border-2 border-white border-t-transparent"></span>
+                                            Updating...
+                                        </span>
+                                    ):(
+                                        "Update Password"
+                                    )}
+                                </button>
+
+                            </div>
+
+                        </motion.div>
+                    </motion.div>
+                )}
+            </AnimatePresence>
         </CustomerLayout>
     );
 }

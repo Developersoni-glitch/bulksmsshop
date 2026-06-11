@@ -15,28 +15,28 @@ import CustomerLayout from "@/Layouts/CustomerLayout";
 
 export default function Dashboard() {
 
-const { auth, stats = {}, recentActivities = [], recentOrders = [] } = usePage().props;
-    const statCards = [
+    const { auth, stats={}, recentActivities=[], recentOrders=[] }=usePage().props;
+    const statCards=[
         {
             title: "Total Orders",
             value: stats.total_orders,
             icon: ShoppingBag,
         },
         {
-            title: "Completed",
-            value: stats.completed_orders,
+            title: "Paid",
+            value: stats.paid_orders,
             icon: CreditCard,
         },
         {
-            title: "Pending",
-            value: stats.pending_orders,
+            title: "Unpaid",
+            value: stats.unpaid_orders,
             icon: Bell,
         },
         {
-            title: "Processing",
-            value: stats.processing_orders,
+            title: "Total Spent",
+            value: `₹${Number(stats.total_spent??0).toLocaleString("en-IN")}`,
             icon: User,
-        },
+        }
     ];
 
     return (
@@ -53,13 +53,13 @@ const { auth, stats = {}, recentActivities = [], recentOrders = [] } = usePage()
                         Manage your account and orders from dashboard
                     </p>
 
-                  
+
                 </div>
 
                 {/* Stats */}
                 <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-4">
                     {statCards.map((item, index) => {
-                        const Icon = item.icon;
+                        const Icon=item.icon;
 
                         return (
                             <div key={index} className="rounded-3xl bg-white p-6 shadow-sm border">
@@ -75,27 +75,31 @@ const { auth, stats = {}, recentActivities = [], recentOrders = [] } = usePage()
                     })}
                 </div>
 
-                {/* Recent Activity */}
-                {/* <div className="rounded-3xl bg-white p-6 shadow-sm">
-                    <h2 className="text-xl font-bold mb-4">
-                        Recent Activity
-                    </h2>
 
-                    <div className="space-y-3">
-                        {recentActivities.map((item, i) => (
-                            <div key={i} className="p-3 border rounded-xl">
-                                {item}
-                            </div>
-                        ))}
-                    </div>
-                </div> */}
 
                 {/* Quick Actions */}
                 <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
-                    <Link href="/orders" className="p-4 border rounded-xl">My Orders</Link>
-                    <Link href="/profile" className="p-4 border rounded-xl">Profile</Link>
-                    <Link href="/billing" className="p-4 border rounded-xl">Billing</Link>
-                    <Link href="/support" className="p-4 border rounded-xl">Support</Link>
+                    <Link
+                        href="/orders"
+                        className="p-4 border rounded-xl bg-white hover:bg-blue-50 hover:border-blue-300 hover:text-blue-600 hover:shadow-lg hover:-translate-y-1 transition-all duration-300"
+                    >
+                        My Orders
+                    </Link>
+
+                    <Link
+                        href="/profile"
+                        className="p-4 border rounded-xl bg-white hover:bg-blue-50 hover:border-blue-300 hover:text-blue-600 hover:shadow-lg hover:-translate-y-1 transition-all duration-300"
+                    >
+                        Profile
+                    </Link>
+
+                    <Link
+                        href="/billing"
+                        className="p-4 border rounded-xl bg-white hover:bg-blue-50 hover:border-blue-300 hover:text-blue-600 hover:shadow-lg hover:-translate-y-1 transition-all duration-300"
+                    >
+                        Billing
+                    </Link>
+
                 </div>
 
                 {/* Recent Orders */}
@@ -107,7 +111,7 @@ const { auth, stats = {}, recentActivities = [], recentOrders = [] } = usePage()
                     <table className="w-full">
                         <thead>
                             <tr className="border-b">
-                                <th className="text-left p-3">ID</th>
+                                <th className="text-left p-3">Order Number</th>
                                 <th className="text-left p-3">Service</th>
                                 <th className="text-left p-3">Status</th>
                                 <th className="text-left p-3">Amount</th>
@@ -115,11 +119,22 @@ const { auth, stats = {}, recentActivities = [], recentOrders = [] } = usePage()
                         </thead>
 
                         <tbody>
+
+
                             {recentOrders.map((order, i) => (
                                 <tr key={i} className="border-b">
-                                    <td className="p-3">{order.id}</td>
-                                    <td className="p-3">{order.plan}</td>
-                                    <td className="p-3">{order.status}</td>
+                                    <td className="p-3">#{order.id}</td>
+                                    <td className="p-3">{order.service}</td>
+                                    <td className="p-3">
+                                        <span
+                                            className={`px-3 py-1 rounded-full text-xs font-semibold ${order.status==="paid"
+                                                ? "bg-green-100 text-green-700"
+                                                :"bg-red-100 text-red-700"
+                                                }`}
+                                        >
+                                            {order.status?.charAt(0).toUpperCase()+order.status?.slice(1)}
+                                        </span>
+                                    </td>
                                     <td className="p-3">{order.amount}</td>
                                 </tr>
                             ))}

@@ -2,8 +2,8 @@
 -- version 5.2.1
 -- https://www.phpmyadmin.net/
 --
--- Host: 127.0.0.1
--- Generation Time: Jun 11, 2026 at 07:24 AM
+-- Host: 127.0.0.1:3306
+-- Generation Time: Jun 11, 2026 at 10:19 PM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -998,9 +998,9 @@ CREATE TABLE `users` (
 INSERT INTO `users` (`id`, `name`, `email`, `email_verified_at`, `phone_number`, `company_name`, `address`, `gst_no`, `password`, `role`, `status`, `profile_pic`, `remember_token`, `created_at`, `updated_at`) VALUES
 (1, 'Ravi kumar', 'admin@gmail.com', NULL, NULL, NULL, NULL, NULL, '$2y$12$5Jf19N./wckNTc951RzupeGX6qK8XNwgx0S.QDHosuFmZxMcojDqu', 'admin', 'active', NULL, NULL, '2026-06-06 03:46:35', '2026-06-06 03:46:35'),
 (4, 'Ravi kumar', 'ravi@gmail.com', '2026-06-08 01:42:32', '9821345742', 'abc', 'dsfsf', NULL, '$2y$12$WjIP.05XEh.tn8dBN6cJe.MymnAPUkPzgNL8pXcwc/y9dN3F9RP8a', 'customer', 'active', NULL, NULL, '2026-06-08 01:42:27', '2026-06-08 01:42:32'),
-(32, 'karan', 'karan@gmail.com', '2026-06-09 23:36:40', '9821345742', NULL, NULL, NULL, '$2y$12$98CBdkWk3MkUdU5nnmjVReuBwNcn4sjim3N4mmZao.QmcDzczasdC', 'customer', 'active', NULL, NULL, '2026-06-09 23:36:40', '2026-06-09 23:36:40'),
+(32, 'Karan', 'karan@gmail.com', '2026-06-09 23:36:40', '9821345742', 'abc', 'New Delhi', NULL, '$2y$12$jasKf7G.Lr.YC2PIRVTs8u7HA2zBl5CjcKwGDF0wj5eKZIWcryAee', 'customer', 'active', NULL, NULL, '2026-06-09 23:36:40', '2026-06-11 14:27:40'),
 (33, 'Abhishek kumar', 'abhijhr003@gmail.com', '2026-06-10 04:50:39', '8981150731', NULL, NULL, NULL, '$2y$12$U2/ThoXkcZ55BSCz9cBgJ.5rpQZoTBkn.ecD2dTMyqagtNag5YPLq', 'customer', 'active', NULL, NULL, '2026-06-10 04:50:39', '2026-06-10 04:50:39'),
-(34, 'Ravi kumar', 'ravi982134@gmail.com', '2026-06-10 22:54:19', '9821345742', NULL, NULL, NULL, '$2y$12$Ccfy2iw1QY72Qw3lCnh/6.hhAD.Zb3aMgMxyzkfrm2yANDaJyYjvy', 'customer', 'active', NULL, NULL, '2026-06-10 22:54:19', '2026-06-10 22:54:19');
+(34, 'Ravi kumar', 'ravi982134@gmail.com', '2026-06-10 22:54:19', '9821345742', NULL, NULL, NULL, '$2y$12$I9d1K5H6MKKJ58rKQTN59uC1ngyEB9d.N.1ArLfaeTCblIKGF1rR.', 'customer', 'active', NULL, NULL, '2026-06-10 22:54:19', '2026-06-11 14:48:28');
 
 -- --------------------------------------------------------
 

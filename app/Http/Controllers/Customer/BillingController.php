@@ -3,17 +3,32 @@
 namespace App\Http\Controllers\Customer;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
+use App\Models\Order;
 use Inertia\Inertia;
-use Inertia\Response;
-
-
 
 class BillingController extends Controller
 {
-        public function index(): Response
+    public function billing()
     {
-        return Inertia::render('Customer/Billing');
-    }
+        $user = auth()->user();
 
+        $billings = Order::where('user_id', $user->id)
+            ->where('status', 'paid')
+            ->latest()
+            ->get();
+
+        return Inertia::render('Customer/Billing', [
+            'billings' => $billings,
+
+            'company' => [
+                'name' => $user->name,
+                'company_name' => $user->company_name,
+                'gst_number' => $user->gst_number,
+                'email' => $user->email,
+                'phone_number' => $user->phone_number,
+                'address' => $user->address,
+                'country' => $user->country ?? 'India',
+            ],
+        ]);
+    }
 }

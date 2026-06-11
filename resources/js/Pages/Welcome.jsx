@@ -62,7 +62,7 @@ export default function Welcome() {
                     {/* <Navbar /> */}
 
                     {/* MAIN */}
-                    <div className="hidden md:flex items-center justify-center min-h-screen relative overflow-hidden mb-20">
+                    <div className="flex items-center justify-center min-h-screen relative overflow-hidden mb-20">
 
                         <div className="relative w-full min-h-screen flex items-center pt-20">
 
@@ -101,11 +101,10 @@ export default function Welcome() {
                             </div>
 
                             {/* ================= ORBIT SYSTEM ================= */}
-                            <div className="absolute inset-0 flex items-center justify-center z-0">
-
+                            <div className="absolute inset-0 flex items-center justify-center z-0 overflow-hidden">
                                 {/* BIG ORBIT */}
                                 <div
-                                    className="orbit-circle big animate-orbit opacity-30 hidden md:block"
+                                    className="orbit-circle big animate-orbit opacity-20 hidden md:block"
                                     style={{ "--duration-orbit": "90s" }}
                                 >
                                     <div className="rotator">
@@ -119,12 +118,16 @@ export default function Welcome() {
 
                                 {/* MEDIUM ORBIT */}
                                 <div
-                                    className="orbit-circle medium animate-orbit-reverse opacity-50 hidden sm:block"
+                                    className="orbit-circle medium animate-orbit-reverse opacity-40"
                                     style={{ "--duration-orbit": "70s" }}
                                 >
                                     <div className="rotator">
                                         {mediumIcons.map((Icon, i) => (
-                                            <OrbitItem key={i} angle={i*60} radius={450}>
+                                            <OrbitItem
+                                                key={i}
+                                                angle={i*60}
+                                                radius={window.innerWidth<768? 180:450}
+                                            >
                                                 <Icon />
                                             </OrbitItem>
                                         ))}
@@ -133,12 +136,16 @@ export default function Welcome() {
 
                                 {/* SMALL ORBIT */}
                                 <div
-                                    className="orbit-circle small animate-orbit opacity-70"
+                                    className="orbit-circle small animate-orbit opacity-70 hidden md:block"
                                     style={{ "--duration-orbit": "50s" }}
                                 >
                                     <div className="rotator">
                                         {smallIcons.map((Icon, i) => (
-                                            <OrbitItem key={i} angle={i*90} radius={300}>
+                                            <OrbitItem
+                                                key={i}
+                                                angle={i*90}
+                                                radius={window.innerWidth<768? 120:300}
+                                            >
                                                 <Icon />
                                             </OrbitItem>
                                         ))}
@@ -153,26 +160,23 @@ export default function Welcome() {
                                 <div className="grid lg:grid-cols-2 gap-12 items-center">
 
                                     {/* LEFT */}
-                                    <div>
-                                        <h1 className="text-4xl md:text-5xl font-bold mb-6 leading-tight">
+                                    <div className="text-center lg:text-left">
+                                        <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-6 leading-tight">
                                             Reliable High Volume <span className="text-blue-600">Bulk SMS</span> Text Messaging  <br />
                                             for Businesses <span className="text-sky-600">& Organizations</span>
                                         </h1>
 
-                                        <p className="text-gray-600 mb-8 text-lg max-w-lg">
+                                        <p className="text-gray-600 mb-8 text-base md:text-lg max-w-lg mx-auto lg:mx-0">
                                             Endless solutions to meet your marketing goals. Global solutions for businesses that aim to be the pioneer.
                                         </p>
 
-                                        <div className="flex flex-wrap gap-4 mb-10">
+                                        <div className="flex justify-center lg:justify-start mb-10">
                                             <Link href="/contact-us"
                                                 className="px-6 py-3 bg-blue-600 text-white rounded-xl font-semibold shadow-md hover:scale-105 transition">
                                                 Get Started →
                                             </Link>
 
-                                            {/* <a href="/contact-us"
-                                                className="px-6 py-3 bg-white border border-gray-200 rounded-xl font-semibold hover:border-blue-600 hover:text-blue-600 transition">
-                                                Play Now
-                                            </a> */}
+
                                         </div>
 
                                         {/* STATS */}
@@ -186,7 +190,7 @@ export default function Welcome() {
                                     </div>
 
                                     {/* RIGHT */}
-                                    <div className="relative">
+                                    <div className="relative mt-10 mb-10 lg:mt-0 lg:mb-0">
 
                                         <video
                                             autoPlay
@@ -210,82 +214,8 @@ export default function Welcome() {
                         </div>
                     </div>
 
-                    <div className="md:hidden px-4 pt-10 pb-16 relative overflow-hidden">
-
-                        {/* ORBIT */}
-                        <div className="absolute inset-0 flex justify-center items-center opacity-30">
-
-                            <div
-                                className="orbit-circle animate-orbit"
-                                style={{
-                                    width: "260px",
-                                    height: "260px",
-                                    "--duration-orbit": "25s"
-                                }}
-                            >
-                                <div className="rotator">
-                                    {smallIcons.map((Icon, i) => (
-                                        <OrbitItem key={i} angle={i*90} radius={120}>
-                                            <Icon />
-                                        </OrbitItem>
-                                    ))}
-                                </div>
-                            </div>
-
-                        </div>
-
-                        {/* CONTENT */}
-                        <div className="relative z-10 text-center">
-
-                            <h1 className="text-3xl font-bold mb-4 leading-snug">
-                                Let’s <span className="text-blue-600">Reach</span> Out <br />
-                                With Smart <span className="text-orange-500">Communication</span>
-                            </h1>
 
 
-
-                            <p className="text-gray-600 mb-6 text-sm">
-                                Empower enterprises with messaging, voice & automation tools.
-                            </p>
-
-                            <div className="mb-6">
-                                <video autoPlay loop muted playsInline className="w-full rounded-xl shadow">
-                                    <source src="/videos/main.mp4" />
-                                </video>
-                            </div>
-
-                            <div className="flex flex-col gap-3 mb-8">
-                                <a href="/schedule-a-demo" className="w-full py-3 bg-blue-600 text-white rounded-xl font-semibold">
-                                    Schedule Demo →
-                                </a>
-
-                                <a href="/contact-us" className="w-full py-3 border rounded-xl font-semibold">
-                                    Talk to Sales
-                                </a>
-                            </div>
-
-                            <div className="grid grid-cols-2 gap-4">
-                                <CounterCard target={551} label="Projects" />
-                                <CounterCard target={3545} label="Customers" />
-                                <CounterCard target={7} suffix="M+" label="Leads" />
-                                <CounterCard target={15} suffix="+" label="Experience" />
-                            </div>
-
-                        </div>
-                    </div>
-
-                    {/* <div className="">
-                        <Settings />
-                    </div> */}
-                    {/* <div className="">
-                    <DemosSection />
-                </div> */}
-                    <div className="">
-                        <TeamsSection />
-                    </div>
-                    {/* <div className="">
-                    <BrandSlider/>
-                </div> */}
                     <div className="">
                         <LibrarySection />
                     </div>

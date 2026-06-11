@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link, usePage  } from "@inertiajs/react";
+import { Link, usePage } from "@inertiajs/react";
 import AuthModal from "@/Components/Auth/AuthModal";
 
 import {
@@ -33,26 +33,28 @@ import {
     MessagesSquare,
     PhoneMissed,
     LogIn, UserPlus,
-     LayoutDashboard, LogOut, User, Mic
+    LayoutDashboard, LogOut, User, Mic,
 } from "lucide-react";
+
 
 
 import {
 
     FaWhatsapp,
 
-    
+
 } from "react-icons/fa";
 
 
 
 export default function Navbar() {
-    const { auth } = usePage().props;
-    const [open, setOpen] = useState(false);
+    const { auth }=usePage().props;
+    const [open, setOpen]=useState(false);
+    const [mobileServicesOpen, setMobileServicesOpen]=useState(false);
 
-//  auth model
-const [authModal, setAuthModal] = useState(false);
-const [tab, setTab] = useState("login");
+    //  auth model
+    const [authModal, setAuthModal]=useState(false);
+    const [tab, setTab]=useState("login");
 
     // ACTIVE PATH
     const currentPath=window.location.pathname;
@@ -103,10 +105,10 @@ const [tab, setTab] = useState("login");
         setMobileLvl3((prev) => (prev===key? null:key));
     };
 
-    const dashboardRoute =
-    auth?.user?.role === "admin"
-        ? "#" // baad me route("admin.dashboard")
-        : route("dashboard");
+    const dashboardRoute=
+        auth?.user?.role==="admin"
+            ? "#" // baad me route("admin.dashboard")
+            :route("dashboard");
 
     return (
         <header className="bg-white shadow sticky top-0 z-50 ">
@@ -201,7 +203,7 @@ const [tab, setTab] = useState("login");
                                     International SMS
                                 </Link>
 
-                                  <Link
+                                <Link
                                     href="/rcs-business-messaging"
                                     className={`flex items-center gap-2 ${activeLink("/rcs-business-messaging")}`}
                                 >
@@ -210,7 +212,7 @@ const [tab, setTab] = useState("login");
                                 </Link>
 
 
-                                   <Link
+                                <Link
                                     href="/whatsapp-business-api"
                                     className={`flex items-center gap-2 ${activeLink("/whatsapp-business-api")}`}
                                 >
@@ -226,13 +228,13 @@ const [tab, setTab] = useState("login");
                                     Toll free number
                                 </Link>
 
-                             <Link
-                            href="/voice-call"
-                            className={`flex items-center gap-2 ${activeLink("/voice-call")}`}
-                        >
-                            <Mic className="text-green-500 w-6 h-6" />
-                            Voice Call
-                        </Link>
+                                <Link
+                                    href="/voice-call"
+                                    className={`flex items-center gap-2 ${activeLink("/voice-call")}`}
+                                >
+                                    <Mic className="text-green-500 w-6 h-6" />
+                                    Voice Call
+                                </Link>
 
                                 <Link
                                     href="/virtual-number"
@@ -650,118 +652,143 @@ const [tab, setTab] = useState("login");
 
 
                 {/* AUTH BUTTONS + HAMBURGER */}
-            <div className="flex items-center gap-3">
-            {auth?.user ? (
-                <div
-                    className="relative"
-                    onMouseEnter={() => setOpen(true)}
-                    onMouseLeave={() => setOpen(false)}
-                >
-                    {/* Profile */}
-                    <button className="flex items-center gap-2">
-                        {auth.user.profile_photo ? (
-                            <img
-                                src={auth.user.profile_photo}
-                                alt={auth.user.name}
-                                className="w-10 h-10 rounded-full object-cover border-2 border-blue-200"
-                            />
-                        ) : (
-                            <div className="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center">
-                                <User size={20} className="text-blue-600" />
-                            </div>
-                        )}
-
-
-                        <div className="hidden md:block text-left">
-                            <p className="text-sm font-semibold text-gray-800 leading-none">
-                                {auth.user.name}
-                            </p>
-                            <p className="text-xs text-gray-500">
-                                Account
-                            </p>
-                        </div>
-                    </button>
-
-                    {/* Dropdown */}
-                    {open && (
+                <div className="flex items-center gap-3">
+                    {auth?.user? (
                         <div
-                            className="absolute right-0 mt-2 w-52 bg-white rounded-2xl shadow-xl
-                            border border-gray-100 py-2 z-50"
+                            className="relative"
+                            onMouseEnter={() => setOpen(true)}
+                            onMouseLeave={() => setOpen(false)}
                         >
-                            <div className="px-4 py-3 border-b">
-                                <p className="font-semibold text-gray-800">
-                                    {auth.user.name}
-                                </p>
-                                <p className="text-sm text-gray-500 truncate">
-                                    {auth.user.email}
-                                </p>
-                            </div>
+                            {/* Profile */}
+                            <button className="flex items-center gap-2">
+                                {auth.user.profile_photo? (
+                                    <img
+                                        src={auth.user.profile_photo}
+                                        alt={auth.user.name}
+                                        className="w-10 h-10 rounded-full object-cover border-2 border-blue-200"
+                                    />
+                                ):(
+                                    <div className="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center">
+                                        <User size={20} className="text-blue-600" />
+                                    </div>
+                                )}
 
-                            <Link
-                                href={dashboardRoute}
-                                className="flex items-center gap-3 px-4 py-3 text-gray-700 hover:bg-gray-50"
-                            >
-                                <LayoutDashboard size={18} />
-                                Dashboard
-                            </Link>
 
-                            <Link
-                                href={route("logout")}
-                                method="post"
-                                as="button"
-                                className="w-full flex items-center gap-3 px-4 py-3 text-red-600 hover:bg-red-50"
-                            >
-                                <LogOut size={18} />
-                                Logout
-                            </Link>
+                                <div className="hidden md:block text-left">
+                                    <p className="text-sm font-semibold text-gray-800 leading-none">
+                                        {auth.user.name}
+                                    </p>
+                                    <p className="text-xs text-gray-500">
+                                        Account
+                                    </p>
+                                </div>
+                            </button>
+
+                            {/* Dropdown */}
+                            {open&&(
+                                <div
+                                    className="absolute right-0 mt-2 w-52 bg-white rounded-2xl shadow-xl
+                            border border-gray-100 py-2 z-50"
+                                >
+                                    <div className="px-4 py-3 border-b">
+                                        <p className="font-semibold text-gray-800">
+                                            {auth.user.name}
+                                        </p>
+                                        <p className="text-sm text-gray-500 truncate">
+                                            {auth.user.email}
+                                        </p>
+                                    </div>
+
+                                    <Link
+                                        href={dashboardRoute}
+                                        className="flex items-center gap-3 px-4 py-3 text-gray-700 hover:bg-gray-50"
+                                    >
+                                        <LayoutDashboard size={18} />
+                                        Dashboard
+                                    </Link>
+
+                                    <Link
+                                        href={route("logout")}
+                                        method="post"
+                                        as="button"
+                                        className="w-full flex items-center gap-3 px-4 py-3 text-red-600 hover:bg-red-50"
+                                    >
+                                        <LogOut size={18} />
+                                        Logout
+                                    </Link>
+                                </div>
+                            )}
+
                         </div>
-                    )}
-
-                </div>
-            ) : (
-                <>
-                    {/* Login */}
-                    <button onClick={() => { setTab("login");
-                            setAuthModal(true);
-                        }}
-                        className="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-xl font-semibold
-                        text-blue-600 border border-blue-500/40
-                        hover:bg-blue-50 transition-all duration-300"
-                    >
-                        <LogIn size={18} />
-                        Login
-                    </button>
-
-                    {/* Register */}
-                    <button
-                           onClick={() => {
-                                setTab("register");
+                    ):(
+                        <>
+                            {/* Login */}
+                            <button onClick={() => {
+                                setTab("login");
                                 setAuthModal(true);
                             }}
-                        className="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-semibold text-white
+                                className="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-xl font-semibold
+                        text-blue-600 border border-blue-500/40
+                        hover:bg-blue-50 transition-all duration-300"
+                            >
+                                <LogIn size={18} />
+                                Login
+                            </button>
+
+                            {/* Register */}
+                            <button
+                                onClick={() => {
+                                    setTab("register");
+                                    setAuthModal(true);
+                                }}
+                                className="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-semibold text-white
                         bg-gradient-to-r from-blue-600 to-indigo-600
                         hover:shadow-lg hover:shadow-blue-500/25
                         hover:-translate-y-0.5 transition-all duration-300"
-                    >
-                        <UserPlus size={18} />
-                        Register
-                    </button>
-                </>
-            )}
-        </div>
+                            >
+                                <UserPlus size={18} />
+                                Register
+                            </button>
+                        </>
+                    )}
+                </div>
+
+                <button
+                    onClick={toggleMobile}
+                    className="lg:hidden p-2 rounded-lg hover:bg-gray-100"
+                >
+                    {mobileOpen? <X size={24} />:<Menu size={24} />}
+                </button>
 
 
             </div>
 
             {/* MOBILE MENU */}
             <div
-                className={`lg:hidden overflow-hidden transition-all duration-300 ease-in-out ${mobileOpen
-                    ? "max-h-[3000px] opacity-100"
-                    :"max-h-0 opacity-0"
-                    }`}
+                className={`lg:hidden ${mobileOpen
+                    ? "opacity-100"
+                    :"opacity-0 pointer-events-none"
+                    } transition-all duration-300`}
             >
-                <div className="px-4 pb-6 pt-2 border-t border-gray-100 bg-white">
+                <div
+                    className="
+            fixed
+            top-[72px]
+            left-0
+            w-full
+            bg-white
+            h-[calc(100vh-72px)]
+            overflow-y-auto
+            z-[999]
+            border-t
+            border-gray-100
+            px-4
+            pb-10
+            pt-4
+        "
+                >
                     <div className="flex flex-col gap-1 font-medium">
+
                         <Link
                             href="/"
                             className={`px-3 py-2 rounded-lg ${mobileActiveLink("/")}`}
@@ -771,10 +798,80 @@ const [tab, setTab] = useState("login");
 
                         <Link
                             href="/about-us"
-                            className={`px-3 py-2 rounded-lg ${mobileActiveLink("/about")}`}
+                            className={`px-3 py-2 rounded-lg ${mobileActiveLink("/about-us")}`}
                         >
                             About Us
                         </Link>
+
+                        <div className="border-t pt-2 mt-2">
+
+                            <button
+                                onClick={() => setMobileServicesOpen(!mobileServicesOpen)}
+                                className="w-full flex items-center justify-between px-3 py-2 rounded-lg hover:bg-gray-50"
+                            >
+                                <span>Services</span>
+
+                                <ChevronDown
+                                    size={18}
+                                    className={`transition-transform ${mobileServicesOpen? "rotate-180":""
+                                        }`}
+                                />
+                            </button>
+
+                            {mobileServicesOpen&&(
+                                <div className="ml-4 flex flex-col">
+
+                                    <Link href="/promotional-sms" className="py-2">
+                                        Promotional SMS
+                                    </Link>
+
+                                    <Link href="/transactional-sms" className="py-2">
+                                        Transactional SMS
+                                    </Link>
+
+                                    <Link href="/international-sms" className="py-2">
+                                        International SMS
+                                    </Link>
+
+                                    <Link href="/rcs-business-messaging" className="py-2">
+                                        RCS Business Messaging
+                                    </Link>
+
+                                    <Link href="/whatsapp-business-api" className="py-2">
+                                        WhatsApp Business API
+                                    </Link>
+
+                                    <Link href="/toll-free-number" className="py-2">
+                                        Toll Free Number
+                                    </Link>
+
+                                    <Link href="/voice-call" className="py-2">
+                                        Voice Call
+                                    </Link>
+
+                                    <Link href="/virtual-number" className="py-2">
+                                        Virtual Number
+                                    </Link>
+
+                                    <Link href="/miss-call" className="py-2">
+                                        Missed Call
+                                    </Link>
+
+                                    <Link href="/smtp-mail" className="py-2">
+                                        SMTP Mail Solution
+                                    </Link>
+
+                                    <Link href="/lead-generation-bfsi-cpa-cpl" className="py-2">
+                                        BFSI CPA / CPL
+                                    </Link>
+
+                                    <Link href="/qrcodes" className="py-2">
+                                        QR Codes
+                                    </Link>
+
+                                </div>
+                            )}
+                        </div>
 
                         <Link
                             href="/pricing"
@@ -791,11 +888,12 @@ const [tab, setTab] = useState("login");
                         </Link>
 
                         <Link
-                            href="/contact"
-                            className={`px-3 py-2 rounded-lg ${mobileActiveLink("/contact")}`}
+                            href="/contact-us"
+                            className={`px-3 py-2 rounded-lg ${mobileActiveLink("/contact-us")}`}
                         >
                             Contact Us
                         </Link>
+
                     </div>
                 </div>
             </div>

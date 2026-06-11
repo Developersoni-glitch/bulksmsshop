@@ -1,4 +1,4 @@
-import React from "react";
+import { useState } from "react";
 import {
     Search,
     Eye,
@@ -9,15 +9,31 @@ import {
 } from "lucide-react";
 
 import CustomerLayout from "@/Layouts/CustomerLayout";
+import { motion, AnimatePresence } from "framer-motion";
 
 export default function MyOrders({ orders }) {
-    const statusColor = {
-        Completed: "bg-green-100 text-green-700",
-        Pending: "bg-yellow-100 text-yellow-700",
-        Processing: "bg-blue-100 text-blue-700",
-        Cancelled: "bg-red-100 text-red-700",
+    const statusColor={
+        paid: "bg-green-100 text-green-700 border-green-200",
+        unpaid: "bg-red-100 text-red-700 border-red-200",
     };
 
+
+    const [selectedOrder, setSelectedOrder]=useState(null);
+    const [search, setSearch]=useState("");
+    const [statusFilter, setStatusFilter]=useState("all");
+
+    const filteredOrders=orders.filter((order) => {
+        const matchesSearch=order.id
+            .toString()
+            .includes(search);
+
+        const matchesStatus=
+            statusFilter==="all"
+                ? true
+                :order.status===statusFilter;
+
+        return matchesSearch&&matchesStatus;
+    });
     return (
         <CustomerLayout title="My Orders">
             <div className="space-y-6">
@@ -41,29 +57,7 @@ export default function MyOrders({ orders }) {
                     </div>
                 </div>
 
-                {/* Stats (optional static ya DB se later) */}
-                <div className="grid gap-6 md:grid-cols-3">
-                    <div className="rounded-3xl bg-white p-6 shadow-sm border">
-                        <p className="text-sm text-gray-500">Total Orders</p>
-                        <h3 className="mt-2 text-3xl font-bold">
-                            {orders.length}
-                        </h3>
-                    </div>
 
-                    <div className="rounded-3xl bg-white p-6 shadow-sm border">
-                        <p className="text-sm text-gray-500">Completed</p>
-                        <h3 className="mt-2 text-3xl font-bold text-green-600">
-                            {orders.filter(o => o.status === "Completed").length}
-                        </h3>
-                    </div>
-
-                    <div className="rounded-3xl bg-white p-6 shadow-sm border">
-                        <p className="text-sm text-gray-500">Processing</p>
-                        <h3 className="mt-2 text-3xl font-bold text-blue-600">
-                            {orders.filter(o => o.status === "Processing").length}
-                        </h3>
-                    </div>
-                </div>
 
                 {/* Filters (same UI) */}
                 <div className="rounded-3xl bg-white border p-5 shadow-sm">
@@ -73,16 +67,20 @@ export default function MyOrders({ orders }) {
                             <input
                                 type="text"
                                 placeholder="Search Order ID..."
+                                value={search}
+                                onChange={(e) => setSearch(e.target.value)}
                                 className="w-full rounded-xl border py-3 pl-11 pr-4"
                             />
                         </div>
 
-                        <select className="rounded-xl border px-4 py-3">
-                            <option>All Status</option>
-                            <option>Completed</option>
-                            <option>Pending</option>
-                            <option>Processing</option>
-                            <option>Cancelled</option>
+                        <select
+                            value={statusFilter}
+                            onChange={(e) => setStatusFilter(e.target.value)}
+                            className="rounded-xl border px-4 py-3"
+                        >
+                            <option value="all">All Status</option>
+                            <option value="paid">Paid</option>
+                            <option value="unpaid">Unpaid</option>
                         </select>
                     </div>
                 </div>
@@ -100,7 +98,7 @@ export default function MyOrders({ orders }) {
                         <table className="w-full">
                             <thead>
                                 <tr className="bg-gray-50 border-b">
-                                    <th className="p-5 text-left">Order ID</th>
+                                    <th className="p-5 text-left">Order Number</th>
                                     <th className="p-5 text-left">Service</th>
                                     <th className="p-5 text-left">Amount</th>
                                     <th className="p-5 text-left">Date</th>
@@ -110,13 +108,13 @@ export default function MyOrders({ orders }) {
                             </thead>
 
                             <tbody>
-                                {orders.length > 0 ? (
-                                    orders.map((order) => (
+                                {filteredOrders.length>0? (
+                                    filteredOrders.map((order, i) => (
                                         <tr key={order.id} className="border-b hover:bg-gray-50">
 
                                             <td className="p-5">
                                                 <span className="rounded-lg bg-indigo-50 px-3 py-1 font-semibold text-indigo-600">
-                                                    {order.id}
+                                                    #{order.id}
                                                 </span>
                                             </td>
 
@@ -127,20 +125,27 @@ export default function MyOrders({ orders }) {
                                             <td className="p-5 text-gray-500">{order.date}</td>
 
                                             <td className="p-5">
-                                                <span className={`px-3 py-1 rounded-full text-sm ${statusColor[order.status]}`}>
-                                                    {order.status}
+                                                <span
+                                                    className={`inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold border ${statusColor[order.status]}`}
+                                                >
+                                                    {order.status
+                                                        ? order.status.charAt(0).toUpperCase()+order.status.slice(1)
+                                                        :"N/A"}
                                                 </span>
                                             </td>
 
                                             <td className="p-5 text-center">
-                                                <button className="inline-flex items-center gap-2 rounded-xl bg-indigo-50 px-4 py-2 text-indigo-600">
+                                                <button
+                                                    onClick={() => setSelectedOrder(order)}
+                                                    className="inline-flex items-center gap-2 rounded-xl bg-indigo-50 px-4 py-2 text-indigo-600 hover:bg-indigo-100 transition"
+                                                >
                                                     <Eye size={16} />
                                                     View
                                                 </button>
                                             </td>
                                         </tr>
                                     ))
-                                ) : (
+                                ):(
                                     <tr>
                                         <td colSpan="6" className="p-10 text-center text-gray-500">
                                             No orders found
@@ -154,6 +159,98 @@ export default function MyOrders({ orders }) {
                 </div>
 
             </div>
+
+            {/*
+            Modal View Orders */}
+            <AnimatePresence>
+                {selectedOrder&&(
+                    <motion.div
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        exit={{ opacity: 0 }}
+                        transition={{ duration: 0.2 }}
+                        className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/50 p-4"
+                        onClick={() => setSelectedOrder(null)}
+                    >
+                        <motion.div
+                            initial={{
+                                opacity: 0,
+                                scale: 0.9,
+                                y: 30,
+                            }}
+                            animate={{
+                                opacity: 1,
+                                scale: 1,
+                                y: 0,
+                            }}
+                            exit={{
+                                opacity: 0,
+                                scale: 0.9,
+                                y: 20,
+                            }}
+                            transition={{
+                                duration: 0.3,
+                                ease: "easeOut",
+                            }}
+                            onClick={(e) => e.stopPropagation()}
+                            className="w-full max-w-lg rounded-3xl bg-white shadow-2xl overflow-hidden"
+                        >
+                            {/* Header */}
+                            <div className="flex items-center justify-between border-b p-5">
+                                <h2 className="text-xl font-bold">
+                                    Order Details
+                                </h2>
+
+                                <button
+                                    onClick={() => setSelectedOrder(null)}
+                                    className="text-gray-500 hover:text-red-500"
+                                >
+                                    ✕
+                                </button>
+                            </div>
+
+                            {/* Body */}
+                            <div className="p-6 space-y-4">
+                                <div>
+                                    <p className="text-sm text-gray-500">Order ID</p>
+                                    <p className="font-semibold">
+                                        #{selectedOrder.id}
+                                    </p>
+                                </div>
+
+                                <div>
+                                    <p className="text-sm text-gray-500">Amount</p>
+                                    <p className="font-semibold">
+                                        {selectedOrder?.amount||0}
+                                    </p>
+                                </div>
+
+                                <div>
+                                    <p className="text-sm text-gray-500">Status</p>
+
+                                    <span
+                                        className={`inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold ${selectedOrder.status==="paid"
+                                            ? "bg-green-100 text-green-700"
+                                            :"bg-red-100 text-red-700"
+                                            }`}
+                                    >
+                                        {selectedOrder.status?.charAt(0).toUpperCase()+
+                                            selectedOrder.status?.slice(1)}
+                                    </span>
+                                </div>
+
+                                <div>
+                                    <p className="text-sm text-gray-500">Date</p>
+                                    <p className="font-semibold">
+                                        {selectedOrder.date??''}
+                                    </p>
+                                </div>
+                            </div>
+
+                        </motion.div>
+                    </motion.div>
+                )}
+            </AnimatePresence>
         </CustomerLayout>
     );
 }
