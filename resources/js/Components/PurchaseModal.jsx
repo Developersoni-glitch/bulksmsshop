@@ -1,6 +1,11 @@
-import { X, ShieldCheck, MapPin, Loader2, Mail } from "lucide-react";
+import { X, ShieldCheck, MapPin, Loader2, Mail,LogIn  } from "lucide-react";
+import Swal from "sweetalert2";
+
 
 import { motion, AnimatePresence } from "framer-motion";
+import { useEffect,useState } from "react";
+import AuthModal from "@/Components/Auth/AuthModal";
+
 
 export default function PurchaseModal({
     isOpen,
@@ -10,7 +15,7 @@ export default function PurchaseModal({
     setCustomer,
     onPay,
     loading,
-
+    authUser,
     emailVerified,
     verificationPassword,
     setVerificationPassword,
@@ -18,7 +23,52 @@ export default function PurchaseModal({
     verifyPassword,
     emailSent
 }) {
-    if (!isOpen) return null;
+    const isLoggedIn = Boolean(authUser?.id || authUser?.email);
+
+    //  auth model
+    const [authModal, setAuthModal] = useState(false);
+
+    const [tab, setTab] = useState("form");
+
+        const handlePayClick = () => {
+
+       if (!isLoggedIn) {
+            setAuthModal(true);
+            setTab("login");
+            return;
+}
+
+        // if (!emailVerified) {
+        //     Swal.fire({
+        //         icon: "warning",
+        //         title: "Verify Email First",
+        //         text: "Please verify your email before payment.",
+        //     });
+        //     return;
+        // }
+
+        onPay();
+    };
+   
+
+
+    useEffect(() => {
+        if (authUser && !customer.name) {
+            setCustomer({
+                name: authUser.name || "",
+                email: authUser.email || "",
+                mobile: authUser.phone_number || "",
+                company_name: authUser.company_name || "",
+                gst_number: authUser.gst_number || "",
+                address: authUser.address || "",
+            });
+        }
+    }, [authUser]);
+
+
+     if (!isOpen) return null;
+
+
 
     return (
         <AnimatePresence>
@@ -95,22 +145,16 @@ export default function PurchaseModal({
                                                 transition"
                                     />
 
+                                    {/* {!isLoggedIn && (
                                     <button
                                         type="button"
                                         onClick={sendVerification}
                                         disabled={
                                             loading ||
                                             !customer.email ||
-                                            !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(
-                                                customer.email,
-                                            )
+                                            !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(customer.email)
                                         }
-                                        className="absolute right-2 top-1/2 -translate-y-1/2
-                                            flex items-center gap-1.5
-                                            px-3 py-1.5 text-sm font-medium
-                                            bg-blue-600 hover:bg-blue-700
-                                            text-white rounded-lg transition
-                                            disabled:opacity-50 disabled:cursor-not-allowed"
+                                        className="absolute right-2 top-1/2 -translate-y-1/2 flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition disabled:opacity-50 disabled:cursor-not-allowed"
                                     >
                                         {loading ? (
                                             <>
@@ -124,11 +168,12 @@ export default function PurchaseModal({
                                             </>
                                         )}
                                     </button>
+                                )} */}
                                 </div>
                            
 
                             {/* Email Verification */}
-                            {emailSent && (
+                            {/* {emailSent && (
                             <div className="mt-4">
                                 <div className="flex items-stretch gap-2">
                                     <input
@@ -174,7 +219,7 @@ export default function PurchaseModal({
                                     </div>
                                 )}
                             </div>
-                            )}
+                            )} */}
 
                             <div className="grid md:grid-cols-2 gap-4">
                                 <div className="flex items-center border border-gray-200 rounded-xl overflow-hidden focus-within:ring-2 focus-within:ring-blue-200 focus-within:border-blue-500">
@@ -258,26 +303,41 @@ export default function PurchaseModal({
                             </p>
                         </div>
 
-                        <button
-                            onClick={onPay}
-                             disabled={loading || !emailVerified}
-                            className="mt-6 w-full bg-gradient-to-r from-cyan-500 to-blue-600 text-white py-3 rounded-xl font-semibold hover:scale-[1.02] active:scale-95 transition-all flex items-center justify-center gap-2"
-                        >
-                            {loading ? (
-                                <>
-                                    <Loader2 className="w-5 h-5 animate-spin" />
-                                    Processing...
-                                </>
-                            ) : (
-                                <>
-                                    <ShieldCheck className="w-5 h-5" />
-                                    Secure Payment
-                                </>
-                            )}
-                        </button>
+                <button
+                    onClick={handlePayClick}
+                    className={`mt-6 w-full py-3 rounded-xl font-semibold transition-all flex items-center justify-center gap-2
+                        ${isLoggedIn 
+                            ? "bg-gradient-to-r from-cyan-500 to-blue-600 text-white hover:scale-[1.02] active:scale-95"
+                            : "bg-slate-500 text-white hover:bg-slate-600"
+                        }`}
+                >
+                    {loading ? (
+                        <>
+                            <Loader2 className="w-5 h-5 animate-spin" />
+                            Processing...
+                        </>
+                    ) : isLoggedIn ? (
+                        <>
+                            <ShieldCheck className="w-5 h-5" />
+                            Secure Payment
+                        </>
+                    ) : (
+                        <>
+                            <LogIn className="w-5 h-5" />
+                            Login to Continue
+                        </>
+                    )}
+                </button>
                     </motion.div>
                 </motion.div>
             )}
+
+              <AuthModal
+                            open={authModal}
+                            setOpen={setAuthModal}
+                            tab={tab}
+                            setTab={setTab}
+                        />
         </AnimatePresence>
     );
 }

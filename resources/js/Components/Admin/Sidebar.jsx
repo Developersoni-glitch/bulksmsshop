@@ -1,6 +1,7 @@
 import React from 'react'
 import { Link,usePage } from '@inertiajs/react';
-import { Home, Settings,Package } from 'lucide-react';
+import { Home, Settings,Package,UserRound, MessageSquare } from 'lucide-react';
+
 
 
 const Sidebar = () => {
@@ -39,6 +40,21 @@ const isActive = (path) => url.startsWith(path);
                 Dashboard
             </Link>
 
+            
+            {/* customers */}
+         
+            <Link
+               href="/admin/customers"
+                className={`flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 group
+                ${isActive("/admin/customers")
+                    ? "bg-blue-50 text-blue-600"
+                    : "text-gray-700 hover:bg-blue-50 hover:text-blue-600"
+                }`}
+            >
+                <UserRound className="w-5 h-5 group-hover:scale-110 transition" />
+                Customers
+            </Link>
+
             {/* Orders */}
             <Link
                 href="/admin/orders"
@@ -50,6 +66,20 @@ const isActive = (path) => url.startsWith(path);
             >
                 <Package className="w-5 h-5 group-hover:scale-110 transition" />
                 Orders
+            </Link>
+
+
+               {/* Contact Form */}
+            <Link
+                href="/admin/contact-form"
+                className={`flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 group
+                ${isActive("/admin/contact-form")
+                    ? "bg-blue-50 text-blue-600"
+                    : "text-gray-700 hover:bg-blue-50 hover:text-blue-600"
+                }`}
+            >
+                <MessageSquare className="w-5 h-5 group-hover:scale-110 transition" />
+                Contact Form
             </Link>
 
             {/* Settings */}

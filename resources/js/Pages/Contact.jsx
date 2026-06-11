@@ -1,4 +1,7 @@
 import PageLayout from "@/Components/PageLayout";
+import { useForm } from "@inertiajs/react";
+import Swal from "sweetalert2";
+import { useEffect } from "react";
 import {
   MapPin,
   Phone,
@@ -16,6 +19,7 @@ import {
 
 import { motion } from "framer-motion";
 import { Link } from "@inertiajs/react";
+import { usePage } from "@inertiajs/react";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 50 },
@@ -31,6 +35,8 @@ const fadeUp = {
     },
   }),
 };
+
+
 
 const contactCards = [
   {
@@ -91,6 +97,43 @@ const features = [
 ];
 
 export default function Contact() {
+  const { flash } = usePage().props;
+  const { data, setData, post, processing, errors, reset } = useForm({
+  name: "",
+  mobile_no: "",
+  email: "",
+  subject: "",
+  message: "",
+});
+
+const submit = (e) => {
+  e.preventDefault();
+
+  post(route("SubmitContact"), {
+    onSuccess: () => reset(),
+  });
+};
+
+useEffect(() => {
+    if (flash.success) {
+        Swal.fire({
+            icon: "success",
+            title: "Success",
+            text: flash.success,
+            confirmButtonText: "OK",
+        });
+    }
+
+    if (flash.error) {
+        Swal.fire({
+            icon: "error",
+            title: "Error",
+            text: flash.error,
+            confirmButtonText: "OK",
+        });
+    }
+}, [flash]);
+
   return (
     <PageLayout title="Contact Us">
 
@@ -340,17 +383,25 @@ export default function Contact() {
                   Contact Form
                 </h3>
 
-                <form className="space-y-6">
+                <form className="space-y-6" onSubmit={submit}>
 
-                    <input
+                 <div>
+                        <input
                       type="text"
+                      value={data.name}
+                      onChange={(e) => setData("name", e.target.value)}
                       placeholder="Your Name"
                       className="w-full h-14 px-5 rounded-2xl border border-gray-200 bg-gray-50 text-gray-900 placeholder:text-gray-400 focus:border-cyan-400 outline-none"
                     />
+                    {errors.name && (
+                      <p className="text-red-500 text-sm mt-1">{errors.name}</p>
+                    )}
+                 </div>
 
+
+ <div>
                     <div className="flex items-center h-14 rounded-2xl border border-gray-200 bg-gray-50 focus-within:border-cyan-400 overflow-hidden">
-
-                        {/* Country Code */}
+                       {/* Country Code */}
                         <select
                             className="h-full px-3 bg-transparent outline-none text-gray-700 border-r border-gray-200"
                             defaultValue="+91"
@@ -363,32 +414,64 @@ export default function Contact() {
                         <input
                             type="tel"
                             placeholder="Phone Number"
+                            value={data.mobile_no}
+                            onChange={(e) => setData("mobile_no", e.target.value)}
                             className="flex-1 h-full px-5 bg-transparent text-gray-900 placeholder:text-gray-400 outline-none"
                         />
+                    
                         </div>
+                           
+                              {errors.mobile_no && (
+                            <p className="text-red-500 text-sm mt-1">{errors.mobile_no}</p>
+                          )}
+                          </div>
+                      
 
-                  <input
+                 <div>
+                    <input
                     type="email"
+                    value={data.email}
+                    onChange={(e) => setData("email", e.target.value)}
                     placeholder="Email Address"
                     className="w-full h-14 px-5 rounded-2xl border border-gray-200 bg-gray-50 text-gray-900 placeholder:text-gray-400 focus:border-cyan-400 outline-none"
                   />
+                  {errors.email && (
+                    <p className="text-red-500 text-sm mt-1">{errors.email}</p>
+                  )}
+                 </div>
 
-                  <input
+                 <div>
+                     <input
                     type="text"
                     placeholder="Subject"
+                    value={data.subject}
+                    onChange={(e) => setData("subject", e.target.value)}
+                    
                     className="w-full h-14 px-5 rounded-2xl border border-gray-200 bg-gray-50 text-gray-900 placeholder:text-gray-400 focus:border-cyan-400 outline-none"
                   />
+                  {errors.subject && (
+                    <p className="text-red-500 text-sm mt-1">{errors.subject}</p>
+                  )}
+                 </div>
 
-                  <textarea
+               <div>
+                   <textarea
                     rows="6"
                     placeholder="Write your message..."
+                    value={data.message}
+                    onChange={(e) => setData("message", e.target.value)}
                     className="w-full px-5 py-4 rounded-2xl border border-gray-200 bg-gray-50 text-gray-900 placeholder:text-gray-400 focus:border-cyan-400 outline-none resize-none"
                   ></textarea>
+                  {errors.message && (
+                  <p className="text-red-500 text-sm mt-1">{errors.message}</p>
+                )}
+               </div>
 
-                  <button
+                  <button disabled={processing}
                     type="submit"
                     className="group w-full bg-gradient-to-r from-cyan-500 to-blue-600 hover:scale-[1.02] transition-all duration-300 h-14 rounded-2xl font-semibold text-lg flex items-center justify-center gap-3 shadow-2xl text-white"
                   >
+                    {processing ? "Sending..." : "Send Message"}
                     Send Message
 
                     <Send

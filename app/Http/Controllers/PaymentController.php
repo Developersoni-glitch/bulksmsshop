@@ -28,10 +28,6 @@ public function store(Request $request)
     DB::beginTransaction();
 
     try {
-
-        // Check existing user
-        $user = User::where('email', $request->email)->first();
-
         // Create user if not exists
         if (!$user) {
 
@@ -54,11 +50,11 @@ public function store(Request $request)
         }
 
         //  EMAIL VERIFIED FLAG APPLY (IMPORTANT FIX)
-        if (session()->pull('email_verified_for_payment')) {
-            $user->update([
-                'email_verified_at' => now()
-            ]);
-        }
+        // if (session()->pull('email_verified_for_payment')) {
+        //     $user->update([
+        //         'email_verified_at' => now()
+        //     ]);
+        // }
 
         // Create order
         $order = Order::create([
@@ -69,6 +65,9 @@ public function store(Request $request)
             'razorpay_payment_id' => $request->payment_id,
         ]);
 
+
+   
+        
         DB::commit();
 
         return response()->json([
@@ -93,6 +92,8 @@ public function store(Request $request)
         ], 500);
     }
 }
+
+
 
 public function failed(Request $request)
 {
@@ -153,54 +154,6 @@ public function failed(Request $request)
 }
 
 
-public function sendPassword(Request $request)
-{
-    $request->validate([
-        'email' => 'required|email',
-    ]);
 
-    $password = Str::random(8);
-
-    session([
-        'verification_email' => $request->email,
-        'verification_password' => $password,
-    ]);
-
-    Mail::raw(
-        "Your verification password is: {$password}",
-        function ($message) use ($request) {
-            $message->to($request->email)
-                ->subject('Email Verification');
-        }
-    );
-
-    return response()->json([
-        'success' => true,
-        'message' => 'Password sent successfully',
-    ]);
-}
-
-
-public function verifyPassword(Request $request)
-{
-    if (
-        session('verification_email') === $request->email &&
-        session('verification_password') === $request->password
-    ) {
-
-        session([
-            'email_verified_for_payment' => true
-        ]);
-
-        return response()->json([
-            'success' => true,
-        ]);
-    }
-
-    return response()->json([
-        'success' => false,
-        'message' => 'Invalid password',
-    ]);
-}
 
 }

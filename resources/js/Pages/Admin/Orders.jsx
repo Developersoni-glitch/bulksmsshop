@@ -1,11 +1,13 @@
-import React, { useState } from "react";
+import React, { useState,useEffect } from "react";
 import AdminLayout from "@/Layouts/AdminLayout";
-import { Head } from "@inertiajs/react";
+import { Head,router,Link  } from "@inertiajs/react";
 import { Eye} from "lucide-react";
 
-export default function Orders({ orders }) {
+export default function Orders({ orders,filters }) {
 const [isOpen, setIsOpen] = useState(false);
 const [selectedOrder, setSelectedOrder] = useState(null);
+
+const [search, setSearch] = useState(filters?.search || "");
 
 
 const openModal = (order) => {
@@ -25,6 +27,23 @@ const statusBadge = (status) => {
     }
 };
 
+
+useEffect(() => {
+    const timeout = setTimeout(() => {
+        router.get(
+            route("admin.orders"),
+            { search },
+            {
+                preserveState: true,
+                replace: true,
+                preserveScroll: true,
+            }
+        );
+    }, 500); // 500ms delay
+
+    return () => clearTimeout(timeout);
+}, [search]);
+
     return (
         <AdminLayout>
 
@@ -32,15 +51,27 @@ const statusBadge = (status) => {
 
             <div className="p-6 space-y-6">
 
-                {/* Header */}
-                <div>
-                    <h1 className="text-2xl font-bold text-gray-800">
-                        Orders
-                    </h1>
-                    <p className="text-sm text-gray-500">
-                        Manage all customer orders here
-                    </p>
-                </div>
+    <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+
+    <div>
+        <h1 className="text-2xl font-bold text-gray-800">
+            Orders
+        </h1>
+        <p className="text-sm text-gray-500">
+            Manage all customer orders here
+        </p>
+    </div>
+
+
+                <input
+                    type="text"
+                    placeholder="Search order, customer, email..."
+                    value={search}
+                    onChange={(e) => setSearch(e.target.value)}
+                    className="w-full md:w-80 px-4 py-2 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500"
+                />
+
+            </div>
 
                 {/* Table */}
                 <div className="bg-white rounded-2xl shadow-sm overflow-x-auto">
@@ -61,33 +92,31 @@ const statusBadge = (status) => {
                             </tr>
                         </thead>
 
-                        <tbody>
-
-                            {orders.map((order, index) => (
+                     <tbody>
+                        {orders?.data?.length > 0 ? (
+                            orders.data.map((order, index) => (
                                 <tr
-                                    key={index}
+                                    key={order.id}
                                     className="border-b hover:bg-gray-50 transition"
                                 >
-
                                     <td className="p-4 text-sm text-gray-700">
-                                        
                                         #{order.order_number}
                                     </td>
 
                                     <td className="text-gray-700">
-                                        {order.name}
+                                        {order.user?.name}
                                     </td>
 
                                     <td className="text-gray-500 text-sm">
-                                        {order.email}
-                                    </td>
-
-                                     <td className="text-gray-500 text-sm">
-                                        +91-{order.mobile}
+                                        {order.user?.email}
                                     </td>
 
                                     <td className="text-gray-500 text-sm">
-                                        {order.address}
+                                        +91-{order.user?.phone_number}
+                                    </td>
+
+                                    <td className="text-gray-500 text-sm">
+                                        {order.user?.address}
                                     </td>
 
                                     <td className="text-gray-500 text-sm">
@@ -95,50 +124,93 @@ const statusBadge = (status) => {
                                     </td>
 
                                     <td className="font-semibold text-gray-800">
-                                       <td className="font-semibold text-gray-800">
                                         ₹{new Intl.NumberFormat("en-IN").format(order.amount)}
-                                    </td>
                                     </td>
 
                                     <td>
-                                       <span className={`px-3 py-1 rounded-full text-xs font-medium capitalize ${statusBadge(order.status)}`}>
+                                        <span
+                                            className={`px-3 py-1 rounded-full text-xs font-medium capitalize ${statusBadge(order.status)}`}
+                                        >
                                             {order.status}
                                         </span>
                                     </td>
 
-                                   <td className="text-gray-500 text-sm">
-                                    {new Date(order.created_at).toLocaleString("en-IN", {
-                                        day: "2-digit",
-                                        month: "short",
-                                        year: "numeric",
-                                        hour: "2-digit",
-                                        minute: "2-digit",
-                                    })}
-                                </td>
-
-                                    <td className="text-center">
-                                    <button
-                                        onClick={() => openModal(order)}
-                                        className="p-2 rounded-lg hover:bg-blue-50 text-blue-600 transition"
-                                    >
-                                        <Eye className="w-4 h-4" />
-                                    </button>
+                                    <td className="text-gray-500 text-sm">
+                                        {new Date(order.created_at).toLocaleString("en-IN", {
+                                            day: "2-digit",
+                                            month: "short",
+                                            year: "numeric",
+                                            hour: "2-digit",
+                                            minute: "2-digit",
+                                        })}
                                     </td>
 
+                                    <td className="text-center">
+                                        <button
+                                            onClick={() => openModal(order)}
+                                            className="p-2 rounded-lg hover:bg-blue-50 text-blue-600 transition"
+                                        >
+                                            <Eye className="w-4 h-4" />
+                                        </button>
+                                    </td>
                                 </tr>
-                            ))}
+                            ))
+                        ) : (
+                            <tr>
+                                <td colSpan="10" className="py-12 text-center">
+                                    <div className="flex flex-col items-center">
+                                        <p className="text-lg font-semibold text-gray-600">
+                                            No Orders Found
+                                        </p>
 
-                        </tbody>
+                                        {search && (
+                                            <p className="text-sm text-gray-400 mt-1">
+                                                No results found for "{search}"
+                                            </p>
+                                        )}
+                                    </div>
+                                </td>
+                            </tr>
+                        )}
+                    </tbody>
 
                     </table>
 
+                    {orders.last_page > 1 && (
+                        <div className="flex justify-between items-center mb-4 pl-4">
+                            <p className="text-sm text-gray-500">
+                                Showing {orders.from} to {orders.to} of {orders.total} orders
+                            </p>
+
+                            <div className="flex items-center justify-center gap-2 p-4">
+                                {orders.links.map((link, index) => (
+                                    <Link
+                                        key={index}
+                                        href={link.url || "#"}
+                                        dangerouslySetInnerHTML={{ __html: link.label }}
+                                        className={`px-3 py-2 rounded-lg border text-sm ${
+                                            link.active
+                                                ? "bg-blue-600 text-white border-blue-600"
+                                                : "bg-white text-gray-700"
+                                        } ${
+                                            !link.url
+                                                ? "opacity-50 cursor-not-allowed pointer-events-none"
+                                                : "hover:bg-gray-100"
+                                        }`}
+                                    />
+                                ))}
+                            </div>
+                        </div>
+                    )}
+
+
+                 
                 </div>
 
             </div>
 
          {/* modal orders  */}
-
-       {selectedOrder && (
+    {selectedOrder && (
     <div
         className={`fixed inset-0 z-50 flex items-center justify-center bg-black/40 transition-opacity duration-300
         ${isOpen ? "opacity-100" : "opacity-0"}`}
@@ -201,12 +273,12 @@ const statusBadge = (status) => {
              <div className="grid md:grid-cols-2 gap-4">
                    <div>
                     <p className="text-gray-500">Customer</p>
-                    <p className="font-medium">{selectedOrder.name}</p>
+                    <p className="font-medium">{selectedOrder.user?.name || "-"}</p>
                 </div>
 
                 <div>
                     <p className="text-gray-500">Email</p>
-                    <p className="font-medium">{selectedOrder.email}</p>
+                    <p className="font-medium">    {selectedOrder.user?.email || "-"}</p>
                 </div>
 
              
@@ -220,41 +292,40 @@ const statusBadge = (status) => {
                     <div>
                         <p className="text-gray-500 mb-1">Mobile Number</p>
                         <p className="font-medium">
-                            +91-{selectedOrder.mobile}
+                             +91-{selectedOrder.user?.phone_number || " "}
                         </p>
                     </div>
 
                     {/* Company Name */}
-                {selectedOrder.company_name && (
+                {selectedOrder.user?.company_name && (
                     <div>
                         <p className="text-gray-500 mb-1">Company Name</p>
                         <p className="font-medium">
-                            {selectedOrder.company_name}
+                            {selectedOrder.user.company_name}
                         </p>
                     </div>
                 )}
 
-                 </div>
+                </div> 
 
 
                     <div className="grid md:grid-cols-2 gap-4">
 
                     {/* GST No */}
-                    {selectedOrder.gst_no && (
-                        <div>
-                            <p className="text-gray-500 mb-1">GST No</p>
-                            <p className="font-medium">
-                                {selectedOrder.gst_no}
-                            </p>
-                        </div>
-                    )}
-
+                 {selectedOrder.user?.gst_no && (
+                    <div>
+                        <p className="text-gray-500 mb-1">GST No</p>
+                        <p className="font-medium">
+                            {selectedOrder.user.gst_no}
+                        </p>
+                    </div>
+                )}
                     {/* Address */}
                     {selectedOrder.address && (
                         <div>
                             <p className="text-gray-500 mb-1">Address</p>
                             <p className="font-medium break-words">
-                                {selectedOrder.address}
+                                {selectedOrder.user?.address || "-"}
                             </p>
                         </div>
                     )}
@@ -329,3 +400,4 @@ const statusBadge = (status) => {
         </AdminLayout>
     );
 }
+

@@ -11,6 +11,8 @@ import {
 
 export default function CustomerLayout({ children, title }) {
     const { url } = usePage();
+        const { auth } = usePage().props;
+
 
     const menus = [
         {
@@ -33,11 +35,7 @@ export default function CustomerLayout({ children, title }) {
             href: "/billing",
             icon: CreditCard,
         },
-        // {
-        //     name: "Support",
-        //     href: "/support",
-        //     icon: Headphones,
-        // },
+        
     ];
 
     return (
@@ -51,19 +49,19 @@ export default function CustomerLayout({ children, title }) {
                         {/* User Card */}
                         <div className="bg-gradient-to-r from-indigo-600 to-blue-600 p-6 text-white">
                             <div className="flex items-center gap-4">
-                                <div className="flex h-14 w-14 items-center justify-center rounded-full bg-white/20 text-xl font-bold">
-                                    R
-                                </div>
+                        <div className="flex h-14 w-14 items-center justify-center rounded-full bg-white/20 text-xl font-bold">
+                            {auth?.user.name.charAt(0).toUpperCase()}
+                        </div>
 
-                                <div>
-                                    <h3 className="font-semibold">
-                                        Ravi Kumar
-                                    </h3>
-                                    <p className="text-sm text-white/80">
-                                        Customer Account
-                                    </p>
-                                </div>
-                            </div>
+                        <div>
+                            <h3 className="font-semibold">
+                                {auth?.user.name}
+                            </h3>
+                            <p className="text-sm text-white/80">
+                                {auth?.user.email}
+                            </p>
+                        </div>
+                    </div>
                         </div>
 
                         {/* Menu */}

@@ -1,10 +1,12 @@
-import React, { useState } from "react";
+import React, { useState,useEffect } from "react";
 import PageLayout from "@/Components/PageLayout";
 import { motion } from "framer-motion";
 import CountUp from "react-countup";
 import PurchaseModal from "@/Components/PurchaseModal";
 import Swal from "sweetalert2";
 import InvoiceModal from "@/Components/InvoiceModal";
+import { usePage } from "@inertiajs/react";
+
 
 import {
     ArrowRight,
@@ -25,6 +27,9 @@ import {
     Mail, Server,
     ShoppingCart
 } from "lucide-react";
+
+
+
 
 
 
@@ -309,6 +314,10 @@ const [emailVerified, setEmailVerified] = useState(false);
 const [verificationPassword, setVerificationPassword] = useState("");
 const [emailSent, setEmailSent] = useState(false);
 
+const [loading, setLoading] = useState(false);
+
+const { auth } = usePage().props;
+
 
 const [customer, setCustomer] = useState({
     name: "",
@@ -318,6 +327,20 @@ const [customer, setCustomer] = useState({
     gst_number: "",
     address: ""
 });
+
+
+useEffect(() => {
+    if (auth?.user) {
+        setCustomer({
+            name: auth.user.name || "",
+            email: auth.user.email || "",
+            mobile: auth.user.phone_number || "",
+            company_name: auth.user.company_name || "",
+            address: auth.user.address || "",
+        });
+    }
+}, [auth]);
+
 
 // Reset function
 const resetForm = () => {
@@ -342,59 +365,61 @@ const handleCloseModal = () => {
 };
 
 
-const sendVerification = async () => {
-    try {
+// const sendVerification = async () => {
+//     try {
 
-        setLoading(true); 
-        const res = await axios.post('/send-password', {
-            email: customer.email,
-        });
+//         setLoading(true); 
+//         const res = await axios.post('/send-password', {
+//             email: customer.email,
+//         });
 
-        if (res.data.success) {
-             setEmailSent(true);
-            Swal.fire(
-                "Success",
-                "Password sent to your email",
-                "success"
-            );
-        }
+//         if (res.data.success) {
+//              setEmailSent(true);
+//             Swal.fire(
+//                 "Success",
+//                 "Password sent to your email",
+//                 "success"
+//             );
+//         }
 
-    } catch (error) {
-        console.error(error);
-    }
-};
+//     } catch (error) {
+//         console.error(error);
+//     }
+// };
 
 // Password verify karne ke liye
-const verifyPassword = async () => {
-    try {
-        setLoading(true); 
-        const res = await axios.post('/verify-password', {
-            email: customer.email,
-            password: verificationPassword,
-        });
+// const verifyPassword = async () => {
+//     try {
+//         setLoading(true); 
+//         const res = await axios.post('/verify-password', {
+//             email: customer.email,
+//             password: verificationPassword,
+//         });
 
-        if (res.data.success) {
-            setEmailVerified(true);
+//         if (res.data.success) {
+//             setEmailVerified(true);
 
-            Swal.fire(
-                "Success",
-                "Email verified successfully",
-                "success"
-            );
-        }
+//             Swal.fire(
+//                 "Success",
+//                 "Email verified successfully",
+//                 "success"
+//             );
+//         }
 
-    } catch (error) {
-        Swal.fire(
-            "Error",
-            "Invalid password",
-            "error"
-        );
-    }
-};
+//     } catch (error) {
+//         Swal.fire(
+//             "Error",
+//             "Invalid password",
+//             "error"
+//         );
+//     }
+// };
 
 
 
-const handlePayment = () => {
+const handlePayment = async() => {
+    const isLoggedIn = !!auth?.user?.id || !!auth?.user?.email;
+
     if (!customer.name || !customer.email || !customer.mobile || !customer.address) {
         Swal.fire({
             icon: "warning",
@@ -405,7 +430,7 @@ const handlePayment = () => {
         return;
     }
 
-     if (!emailVerified) {
+    if (!isLoggedIn && !emailVerified) {
         Swal.fire({
             icon: "warning",
             title: "Verify Email First",
@@ -415,11 +440,14 @@ const handlePayment = () => {
     }
 
     //Safe amount conversion
-    const amount = Number(
-        selectedPlan.total
-            .replace("₹", "")
-            .replaceAll(",", "")
-    );
+ const amount = Number(selectedPlan.total.replace(/[₹,]/g, ""));
+
+
+   // HERE (SESSION STORE)
+    // await axios.post("/guest/session-store", {
+    //     customer,
+    //     plan_id: selectedPlan.id,
+    // });
 
     const options = {
         key: import.meta.env.VITE_RAZORPAY_KEY,
@@ -1226,13 +1254,14 @@ const handlePayment = () => {
     customer={customer}
     setCustomer={setCustomer}
     onPay={handlePayment}
+    authUser={auth?.user} 
     loading={processing}
-     emailSent = {emailSent}
+    emailSent = {emailSent}
     emailVerified={emailVerified}
-    verificationPassword={verificationPassword}
-    setVerificationPassword={setVerificationPassword}
-    sendVerification={sendVerification}
-    verifyPassword={verifyPassword}
+    // verificationPassword={verificationPassword}
+    // setVerificationPassword={setVerificationPassword}
+    // sendVerification={sendVerification}
+    // verifyPassword={verifyPassword}
 />
 
 

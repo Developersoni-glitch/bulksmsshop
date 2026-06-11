@@ -7,23 +7,27 @@ use Illuminate\Http\Request;
 use App\Models\User;
 use App\Models\Otp;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Validation\ValidationException;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Str;
 use Illuminate\Support\Facades\Mail;
+use App\Mail\AccountCreatedMail;
+use Illuminate\Support\Facades\DB;
 
 class OtpVerificationController extends Controller
 {
     public function verifyOtp(Request $request)
     {
         $request->validate([
-            'otp' => 'required',
+            'otp' => 'required|digits:6',
         ]);
 
         $email = session('verify_email');
 
         if (!$email) {
             return response()->json([
-                'success' => false,
-                'message' => 'Verification session expired. Please register again.',
-            ], 422);
+                'message' => 'Session expired'
+            ], 400);
         }
 
         $otpRecord = Otp::where('email', $email)
@@ -31,62 +35,90 @@ class OtpVerificationController extends Controller
             ->first();
 
         if (!$otpRecord) {
-            return response()->json([
-                'success' => false,
-                'message' => 'Invalid OTP',
-            ], 422);
+            throw ValidationException::withMessages([
+                'otp' => 'Invalid OTP',
+            ]);
         }
 
-        if ($otpRecord->expires_at < now()) {
+    if ($otpRecord->expires_at < now()) {
+
+    Otp::where('email', $email)->delete();
+
+    session()->forget([
+        'register_data',
+        'verify_email',
+        'otp',
+        'otp_expires_at'
+    ]);
+
+    throw ValidationException::withMessages([
+        'otp' => 'OTP expired. Please register again.',
+    ]);
+}
+
+        $data = session('register_data');
+
+        if (!$data) {
             return response()->json([
-                'success' => false,
-                'message' => 'OTP has expired',
-            ], 422);
+                'message' => 'Registration session expired'
+            ], 400);
         }
 
-        $user = User::where('email', $email)->first();
+        // Check if user already exists
+$existingUser = User::where('email', $data['email'])->first();
 
-        if (!$user) {
-            return response()->json([
-                'success' => false,
-                'message' => 'User not found',
-            ], 404);
-        }
+if ($existingUser) {
+    return response()->json([
+        'message' => 'User already exists'
+    ], 400);
+}
+          // Generate password AFTER OTP verify
+        $password = Str::random(10);
 
-        // Email verify
-        $user->update([
+        DB::beginTransaction();
+        try {
+        // CREATE USER ONLY AFTER OTP SUCCESS
+        $user = User::create([
+            'name' => $data['name'],
+            'email' => $data['email'],
+            'phone_number' => $data['phone_number'],
+             'password' => Hash::make($password),
+            'role' => 'customer',
             'email_verified_at' => now(),
         ]);
 
-        // Send credentials email
-        Mail::raw(
-            "Welcome to our platform!\n\n".
-            "Your account has been verified successfully.\n\n".
-            "Login Credentials:\n".
-            "Email: {$user->email}\n".
-            "Password: " . session('plain_password'),
-            function ($message) use ($user) {
-                $message->to($user->email)
-                    ->subject('Your Account Credentials');
-            }
-        );
+     Mail::to($user->email)
+    ->send(new AccountCreatedMail($user, $password));
 
-        // Delete OTP
-        $otpRecord->delete();
+        // Send email AFTER USER CREATION
+        // Mail::raw(
+        //     "Welcome to our system!\n\nYour account details:\nEmail: {$user->email}\nPassword: {$password}",
+        //     function ($message) use ($user) {
+        //         $message->to($user->email)
+        //             ->subject('Account Created Successfully');
+        //     }
+        // );
 
-        // Clear temporary session values
-        session()->forget([
-            'verify_email',
-            'plain_password',
-        ]);
+          DB::commit();
 
-        // Auto login user
+        } catch (\Exception $e) {
+
+   DB::rollBack();
+
+    return response()->json([
+        'message' => $e->getMessage()
+    ], 500);
+}
+
+        // cleanup
+        Otp::where('email', $email)->delete();
+        session()->forget(['register_data', 'verify_email']);
+
         Auth::login($user);
 
-        return response()->json([
-            'success' => true,
-            'message' => 'Email verified successfully',
-            'redirect' => route('dashboard'),
-        ]);
+       return response()->json([
+    'message' => 'Account created successfully',
+    'redirect' => '/dashboard'
+]);
     }
 }

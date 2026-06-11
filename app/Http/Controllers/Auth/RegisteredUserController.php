@@ -60,44 +60,56 @@ class RegisteredUserController extends Controller
     ]
 );
 
-$plainPassword = Str::random(10);
+$otp = rand(100000, 999999);
 
-    $user = User::create([
-        'name' => $request->name,
-        'email' => $request->email,
-        'password' => Hash::make($plainPassword),
-        'phone_number' => $request->phone_number,
-        'role' => 'customer',
-        'email_verified_at' => null,
-    ]);
-
-
+    // Store temporary data in session (NOT DB)
     session([
-    'verify_email' => $user->email,
-    'plain_password' => $plainPassword,
-]);
-
-
-       $otp = rand(100000, 999999);
-
-         Otp::create([
-        'email' => $user->email,
+        'register_data' => [
+            'name' => $request->name,
+            'email' => $request->email,
+            'phone_number' => $request->phone_number,
+        ],
         'otp' => $otp,
-        'expires_at' => now()->addMinutes(10),
+        'otp_expires_at' => now()->addMinutes(10),
     ]);
 
+    // Save OTP in DB (optional but recommended)
+    Otp::updateOrCreate(
+        ['email' => $request->email],
+        [
+            'otp' => $otp,
+            'expires_at' => now()->addMinutes(10),
+        ]
+    );
 
+    
 
-    Mail::raw("Your OTP is: $otp", function ($message) use ($user) {
-        $message->to($user->email)
-            ->subject('OTP Verification');
+    try {
+
+      if (!$request->email) {
+        throw new \Exception("Email missing");
+    }
+
+    // Send OTP email
+    Mail::raw("Your OTP is: $otp", function ($message) use ($request) {
+        $message->to($request->email)
+              ->subject('OTP Verification');
     });
 
-    session(['verify_email' => $user->email]);
+    } catch (\Exception $e) {
+    return back()->withErrors([
+        'email' => 'Email send failed: ' . $e->getMessage()
+    ]);
+}
 
-    return redirect()->route('otp.verify.page');
+    session(['verify_email' => $request->email]);
 
-    }
+    return redirect()
+        ->route('otp.verify.page')
+        ->with('success', 'OTP sent to your email. Please verify.');
+}
+
+    
 
 
 

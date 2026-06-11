@@ -7,6 +7,7 @@ use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use App\Models\Order;
 
 class User extends Authenticatable
 {
@@ -18,15 +19,14 @@ class User extends Authenticatable
      *
      * @var list<string>
      */
-    // protected $fillable = [
-    //     'name',
-    //     'email',
-    //     'password',
-    //     'phone_number',
-    //     'role'
-    // ];
+
 
     protected $guarded = [];
+
+    public function orders()
+{
+    return $this->hasMany(Order::class, 'user_id');
+}
 
     /**
      * The attributes that should be hidden for serialization.

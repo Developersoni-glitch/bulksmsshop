@@ -53,12 +53,7 @@ const { auth, stats = {}, recentActivities = [], recentOrders = [] } = usePage()
                         Manage your account and orders from dashboard
                     </p>
 
-                    <Link
-                        href="/profile"
-                        className="mt-6 inline-flex items-center gap-2 rounded-xl bg-white px-5 py-3 font-semibold text-indigo-600"
-                    >
-                        View Profile <ArrowRight size={18} />
-                    </Link>
+                  
                 </div>
 
                 {/* Stats */}
