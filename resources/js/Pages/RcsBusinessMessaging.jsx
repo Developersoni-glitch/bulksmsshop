@@ -145,19 +145,22 @@ function ScrollIndicator() {
         <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ delay: 2, duration: 1 }}
-            className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 z-20"
+            transition={{ delay: 1, duration: 1 }}
+            className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 z-50"
         >
-            <span className="text-xs text-blue-200 tracking-widest uppercase">Scroll</span>
+            <span className="text-xs text-blue-500 tracking-widest uppercase">
+                Scroll
+            </span>
+
             <motion.div
-                animate={{ y: [0, 8, 0] }}
+                animate={{ y: [0, 10, 0] }}
                 transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
-                className="w-6 h-10 border-2 border-[#3b82f6]/50 rounded-full flex justify-center pt-2"
+                className="w-6 h-10 border-2 border-blue-500/50 rounded-full flex justify-center pt-2"
             >
                 <motion.div
-                    animate={{ opacity: [1, 0.3, 1], y: [0, 8, 0] }}
+                    animate={{ opacity: [1, 0.3, 1], y: [0, 10, 0] }}
                     transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
-                    className="w-1.5 h-1.5 bg-[#3b82f6] rounded-full"
+                    className="w-2 h-2 bg-blue-500 rounded-full"
                 />
             </motion.div>
         </motion.div>
@@ -405,7 +408,7 @@ export default function RcsBusinessMessaging() {
                                 initial={{ opacity: 0, scale: 0 }}
                                 animate={{ opacity: 1, scale: 1 }}
                                 transition={{ delay: 1.4, type: "spring", stiffness: 200 }}
-                                className="absolute top-1/2 -right-8 bg-white p-3 rounded-xl border border-blue-100 shadow-xl hidden lg:block"                            >
+                                className="absolute top-1/3 -right-4 bg-white p-3 rounded-xl border border-blue-100 shadow-xl hidden lg:block"                            >
                                 Trending 2026
                             </motion.div>
 
@@ -464,7 +467,7 @@ export default function RcsBusinessMessaging() {
                     </svg>
                 </div>
                 {/* Scroll Indicator */}
-                <ScrollIndicator />
+                {/* <ScrollIndicator /> */}
             </section>
 
             {/* Sub-components */}

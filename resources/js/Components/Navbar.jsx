@@ -33,8 +33,16 @@ import {
     MessagesSquare,
     PhoneMissed,
     LogIn, UserPlus,
-     LayoutDashboard, LogOut, User
+     LayoutDashboard, LogOut, User, Mic
 } from "lucide-react";
+
+
+import {
+
+    FaWhatsapp,
+
+    
+} from "react-icons/fa";
 
 
 
@@ -206,7 +214,7 @@ const [tab, setTab] = useState("login");
                                     href="/whatsapp-business-api"
                                     className={`flex items-center gap-2 ${activeLink("/whatsapp-business-api")}`}
                                 >
-                                    <Globe className="text-emerald-500" />
+                                    <FaWhatsapp className="text-emerald-500 text-[25px]" />
                                     WhatsApp Business API
                                 </Link>
 
@@ -218,13 +226,13 @@ const [tab, setTab] = useState("login");
                                     Toll free number
                                 </Link>
 
-                                <Link
-                                    href="/voice-call"
-                                    className={`flex items-center gap-2 ${activeLink("/voice-call")}`}
-                                >
-                                    <Voicemail className="text-green-500" />
-                                    Voice Call
-                                </Link>
+                             <Link
+                            href="/voice-call"
+                            className={`flex items-center gap-2 ${activeLink("/voice-call")}`}
+                        >
+                            <Mic className="text-green-500 w-6 h-6" />
+                            Voice Call
+                        </Link>
 
                                 <Link
                                     href="/virtual-number"

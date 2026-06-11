@@ -9,47 +9,38 @@ export default function Testimonials() {
     const swiperRef=useRef(null);
     const [activeIndex, setActiveIndex]=useState(0);
 
-    const reviews=[
-        {
-            name: "Mr. Rajul Awasthi",
-            // role: "Corporate Client",
-            text: "We are currently using miss call service, virtual numbers from bulk sms shop, i would appreciate the service &amp; the support they are providing on time as well as off time",
-            img: "assets/img/avatar.png"
-        },
-        {
-            name: "Mr. Hari Shankar.",
-            // role: "CEO",
-            text: "Thanks to the great sms service which I should say is much better than our old service provider. The response time is excellent, the flexibility they have in their service is remarkably excellent....",
-            img: "assets/img/avatar.png"
-        },
-        {
-            name: "Mr. Jatin Podar",
-            // role: "Director",
-            text: "Really appreciating the team spirit of bulk sms shop team, especially my account manager who is helping us to enhance our brand’s image, even we are occasionally doing different affiliate activities suggested by these people. Its being more than 5 years associated with these people, we are satisfied with the services",
-            img: "assets/img/avatar.png"
-        },
-        {
-            name: "B.Budhiraja",
-            // role: "Manager",
-            text: "The service delivery has been awesome &amp; has yielded us good results. We have used this service for marketing campaigns and even tracked using responses, yes we achieved impressive results.",
-            img: "assets/img/avatar.png"
-        },
-        {
-            name: " Mr. Chetan Kumar",
-            // role: "Manager",
-            text: "The service delivery has been awesome &amp; has yielded us good results. We have used this service for marketing campaigns and even tracked using responses, yes we achieved impressive results.",
-            img: "assets/img/client-avatar2.jpg"
-        },
-
-        {
-            name: " Mr. Chetan Kumar",
-            // role: "Manager",
-            text: "Many thanks to the my account manager who is managing our organisation’s affiliate sms campaigns for different locations, we are happily enjoying the responses as never we are disappointed with the calls. Thanks once again and best of luck bulk sms shop team",
-            img: "assets/img/avatar.png"
-        },
-
-    ];
-
+            const reviews = [
+            {
+                name: "Mr. Rajul Awasthi",
+                text: "We are currently using miss call service...",
+                img: "https://randomuser.me/api/portraits/men/32.jpg"
+            },
+            {
+                name: "Mr. Hari Shankar",
+                text: "Thanks to the great sms service...",
+                img: "https://randomuser.me/api/portraits/men/45.jpg"
+            },
+            {
+                name: "Mr. Jatin Podar",
+                text: "Really appreciating the team spirit...",
+                img: "https://randomuser.me/api/portraits/men/12.jpg"
+            },
+            {
+                name: "B. Budhiraja",
+                text: "The service delivery has been awesome...",
+                img: "https://randomuser.me/api/portraits/men/22.jpg"
+            },
+            {
+                name: "Mr. Chetan Kumar",
+                text: "We are happily enjoying the responses...",
+                img: "https://randomuser.me/api/portraits/men/52.jpg"
+            },
+            {
+                name: "Mr. Chetan Kumar",
+                text: "Many thanks to my account manager...",
+                img: "https://randomuser.me/api/portraits/men/60.jpg"
+            },
+            ];
     return (
         <section className="relative py-24 overflow-hidden bg-white">
 

@@ -38,42 +38,6 @@ import {
 
 } from "lucide-react";
 
-// const templeted = [
-//   {
-//     icon: <MessageSquareCode size={30} />,
-//     title: "BULK SMS",
-//     desc: "It's the requirment of the todays trend to use promotional sms for branding, marketing, advertising etc.",
-//     color: "from-cyan-500 to-blue-600",
-//   },
-
-//   {
-//     icon: <XLineTop size={30} />,
-//     title: "FREE XL PLUGIN",
-//     desc: "Its very easy to download and install this unique xl-plugin software and send personalise sms to your customers with their name from excel sheet.",
-//     color: "from-green-500 to-emerald-600",
-//   },
-
-//   {
-//     icon: <PhoneCall size={30} />,
-//     title: "LOW PRICE GUARANTEE",
-//     desc: "Bulk SMS Shop assures the lowest price in the industry matching is quality of services.",
-//     color: "from-pink-500 to-purple-600",
-//   },
-
-//   {
-//     icon: <AirplayIcon size={30} />,
-//     title: "MULTIPLE GATEWAYS",
-//     desc: "Our tech team uses multiple gateways to delivery smses so as to maintain the que's and to reduce the delivery time frame.",
-//     color: "from-orange-500 to-red-500",
-//   },
-
-//     {
-//     icon: <MessageCircle size={30} />,
-//     title: "SMS VALIDITY",
-//     desc: "Happy to say that we offer life time validity to our customers, now you can consume these sms upto your wish, we will not credit back any sms from your account.",
-//     color: "from-orange-500 to-red-500",
-//   },
-// ];
 
 
 const features = [
@@ -97,26 +61,18 @@ const features = [
     title: "Free API Integration",
     desc: "Integrate SMS services into websites, software, mobile apps, and business systems."
   },
-//   {
-//     icon: <DollarSign size={30} />,
-//     title: "Pay Only For Credits",
-//     desc: "Simple pricing model where you pay only for SMS credits consumed."
-//   },
+
   {
     icon: <ShieldCheck size={30} />,
     title: "IP Authentication",
     desc: "Whitelist or block IP addresses to secure your SMS platform access."
   },
-//   {
-//     icon: <Smartphone size={30} />,
-//     title: "Website & Excel Login",
-//     desc: "Access your account through a web panel or Excel plugin for easy SMS management."
-//   },
-  {
-    icon: <BarChart3 size={30} />,
-    title: "Excel Plugin Support",
-    desc: "Send personalized Transactional SMS directly from Excel sheets."
-  },
+
+  // {
+  //   icon: <BarChart3 size={30} />,
+  //   title: "Excel Plugin Support",
+  //   desc: "Send personalized Transactional SMS directly from Excel sheets."
+  // },
   {
     icon: <Calendar size={30} />,
     title: "SMS Scheduling",
@@ -137,11 +93,7 @@ const features = [
     title: "Duplicate Removal",
     desc: "Automatically removes duplicate numbers to reduce SMS costs and improve efficiency."
   },
-//   {
-//     icon: <MessageCircle size={30} />,
-//     title: "160 Characters Per SMS",
-//     desc: "Supports up to 160 characters in a single Transactional SMS."
-//   },
+
   {
     icon: <Globe size={30} />,
     title: "365 Days Availability",
@@ -414,81 +366,7 @@ const TransactionalSMS = () => {
 
         </section>
 
-        {/* Template based */}
-        {/* <section className="py-24 bg-gray-50">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center max-w-6xl mx-auto">
-
-
-              <h2 className="text-4xl lg:text-5xl font-black text-gray-900 leading-tight capitalize">
-               Template Based Transactional <span className=" text-blue-600">
-                Bulk SMS
-                </span>
-
-              </h2>
-                     <p className="text-gray-600 mt-3 max-w-8xl text-sm md:text-base mx-auto leading-relaxed">
-                  Our SMS Panel is a fully featured to match users requirement, One can send transactional sms 24 x 7 to any registered user with an opt-in proof which belongs to Indian mobile operator. It is very easy to understand the utlities of Web Panel. All information related to sender id's , Bulk Uploads, Group Management, .CSV Upload is mentioned on the Important Information Area
-
-
-                </p>
-
-            </div>
-
-            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8 mt-20">
-
-              {templeted.map((item, index) => (
-                <motion.div
-                  key={index}
-                  initial={{
-                    opacity: 0,
-                    y: 50,
-                  }}
-                  whileInView={{
-                    opacity: 1,
-                    y: 0,
-                  }}
-                  transition={{
-                    duration: 0.6,
-                    delay: index * 0.1,
-                  }}
-                  viewport={{ once: true }}
-                  whileHover={{
-                    y: -10,
-                  }}
-                  className="bg-white border border-gray-200 rounded-[32px] p-8 shadow-lg relative overflow-hidden"
-                >
-
-                  <div className="absolute inset-0 bg-gradient-to-br from-cyan-50 to-blue-50 opacity-60" />
-
-                  <div className="relative z-10">
-
-                    <div
-                      className={`w-16 h-16 rounded-2xl bg-gradient-to-r ${item.color} text-white flex items-center justify-center shadow-lg`}
-                    >
-                      {item.icon}
-                    </div>
-
-                    <h3 className="text-2xl font-black text-gray-900 mt-8">
-                      {item.title}
-                    </h3>
-
-                    <p className="text-gray-600 leading-relaxed mt-5">
-                      {item.desc}
-                    </p>
-
-                  </div>
-
-                </motion.div>
-              ))}
-
-            </div>
-
-          </div>
-
-        </section> */}
-
-
-
+        
            {/* Features */}
                 <section className="py-24 bg-gray-50">
 
@@ -505,7 +383,7 @@ const TransactionalSMS = () => {
                       </h2>
 
                       <p className="text-gray-600 mt-3 max-w-8xl text-sm md:text-base mx-auto leading-relaxed">
-                       Transactional SMS are the SMSes which are sent to your specific customer (which have opted to recieve information) to pass on information necessary for using your product or services. As per the TRAI transactional bulk sms can only be by passed verifying the Pre-approval of message templates. These can be acknowledgement to the actions performed by a user on any app / website. Any online transaction, school information, banking updates or any informative message. Such messages are delivered to all users weather registered under TRAI DND list or not. These messages are supposed to work 24×7, and are supposed to be delivered instantly to confirm or validate certain transactions or registrations so are supposed to be delivered within seconds.
+                       Transactional SMS are the SMSes which are sent to your specific customer (which have opted to recieve information) to pass on information necessary for using your product or services. As per the TRAI transactional Bulk SMS can only be by passed verifying the Pre-approval of message templates. These can be acknowledgement to the actions performed by a user on any app / website. Any online transaction, school information, banking updates or any informative message. Such messages are delivered to all users weather registered under TRAI DND list or not. These messages are supposed to work 24×7, and are supposed to be delivered instantly to confirm or validate certain transactions or registrations so are supposed to be delivered within seconds.
                          </p>
                     </div>
 

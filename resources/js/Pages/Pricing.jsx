@@ -29,10 +29,6 @@ import {
 } from "lucide-react";
 
 
-
-
-
-
 const smsPlans=[
     {
         title: "10,000 SMS",
@@ -87,7 +83,7 @@ const smsPlans=[
 const emails=[
     {
         title: "1,00,000 Email",
-        price: "₹0.6 / Email",
+        price: "₹0.06 / Email",
         total: "₹7,080",
         features: [
             "Validity 1 Year",
@@ -97,8 +93,8 @@ const emails=[
 
     {
         title: "2,00,000 Email",
-        price: "₹0.5 / Email",
-        total: "₹111,800",
+        price: "₹0.05 / Email",
+        total: "₹11,800",
         features: [
             "Validity 1 Year",
         ],
@@ -108,7 +104,7 @@ const emails=[
 
     {
         title: "5,00,000 Email",
-        price: "₹0.4 / Email",
+        price: "₹0.04 / Email",
         total: "₹23,600",
         features: [
 
@@ -119,7 +115,7 @@ const emails=[
 
     {
         title: "10,00,000 Email",
-        price: "₹0.3 / Email",
+        price: "₹0.03 / Email",
         total: "₹35,400",
         features: [
             "Validity 1 Year",
@@ -130,8 +126,8 @@ const emails=[
 const smtpEmails=[
     {
         title: "1,00,000 SMTP",
-        price: "₹0.8/ SMTP",
-        total: "₹94,400",
+        price: "₹0.08/ SMTP",
+        total: "₹9,440",
         features: [
             "Validity 1 Year",
 
@@ -363,58 +359,6 @@ const handleCloseModal = () => {
     resetForm();
     setShowModal(false);
 };
-
-
-// const sendVerification = async () => {
-//     try {
-
-//         setLoading(true); 
-//         const res = await axios.post('/send-password', {
-//             email: customer.email,
-//         });
-
-//         if (res.data.success) {
-//              setEmailSent(true);
-//             Swal.fire(
-//                 "Success",
-//                 "Password sent to your email",
-//                 "success"
-//             );
-//         }
-
-//     } catch (error) {
-//         console.error(error);
-//     }
-// };
-
-// Password verify karne ke liye
-// const verifyPassword = async () => {
-//     try {
-//         setLoading(true); 
-//         const res = await axios.post('/verify-password', {
-//             email: customer.email,
-//             password: verificationPassword,
-//         });
-
-//         if (res.data.success) {
-//             setEmailVerified(true);
-
-//             Swal.fire(
-//                 "Success",
-//                 "Email verified successfully",
-//                 "success"
-//             );
-//         }
-
-//     } catch (error) {
-//         Swal.fire(
-//             "Error",
-//             "Invalid password",
-//             "error"
-//         );
-//     }
-// };
-
 
 
 const handlePayment = async() => {
@@ -854,7 +798,7 @@ const handlePayment = async() => {
                             </h2>
 
                             <p className="mt-4 text-gray-600 max-w-2xl mx-auto text-lg">
-                                Reach thousands of customers instantly with reliable, scalable, and cost effective bulk email campaigns.
+                                Reach thousands of customers instantly with reliable, scalable, and cost effective Bulk Email campaigns.
                             </p>
                         </div>
 

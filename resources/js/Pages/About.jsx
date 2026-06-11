@@ -16,7 +16,8 @@ import {
     Clock3,
     Sparkles,
     Target,
-    Rocket
+    Rocket,
+    Briefcase
 } from "lucide-react";
 import CountUp from "react-countup";
 
@@ -91,14 +92,13 @@ export default function About() {
             color: "text-green-500",
             border: "border-green-100",
         },
-        {
-            icon: <Smartphone size={30} />,
-            number: 17,
-            // suffix: "+",
-            label: "Years Experience",
-            color: "text-blue-500",
-            border: "border-blue-100",
-        },
+                {
+                icon: <Briefcase size={30} />,
+                number: 17,
+                label: "Years Experience",
+                color: "text-blue-500",
+                border: "border-blue-100",
+            }
     ];
 
     const benefits = [
@@ -520,7 +520,7 @@ export default function About() {
                     </div>
 
                     {/* Cards */}
-                    <div className="grid lg:grid-cols-2 gap-8">
+                    <div className="grid lg:grid-cols-2 gap-8 max-w-7xl mx-auto">
                         {/* Mission Card */}
                         <div className="group bg-white rounded-3xl p-10 border border-slate-100 shadow-lg hover:shadow-2xl transition-all duration-500 hover:-translate-y-2">
                             <div className="w-20 h-20 rounded-3xl bg-gradient-to-r from-cyan-500 to-blue-600 flex items-center justify-center text-white shadow-lg mb-8 transition-all duration-300 group-hover:scale-110 group-hover:rotate-6">
@@ -531,8 +531,8 @@ export default function About() {
                                 Our Mission
                             </h3>
 
-                            <p className="text-gray-600 leading-8 text-lg">
-                                Our mission is to deliver our bulk sms and other
+                            <p className="text-gray-600 leading-8 text-[17px]">
+                                Our mission is to deliver our Bulk SMS and other
                                 services to as many corporate and individuals in
                                 our country with the strong service backend. Our
                                 eye is not in becoming No.1 in the industry but
@@ -559,7 +559,7 @@ export default function About() {
                                 Our Vision
                             </h3>
 
-                            <p className="text-gray-600 leading-8 text-lg">
+                            <p className="text-gray-600 leading-8 text-[17px]">
                               Our Group of Companies are having a single vision in the industry to "Deliver the Best Of Our Services" which always helps in a regular growth in business.
                                 We've been supporting WordPress since the beginning.
                                 Perfect for large sites or agencies managing multiple clients.

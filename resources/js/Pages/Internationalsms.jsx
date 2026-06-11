@@ -118,52 +118,6 @@ export default function InternationalSMS() {
   }
 ];
 
-//   const stats = [
-//     {
-//       icon: <Users size={30} />,
-//       number: 190,
-//       suffix: "+",
-//       label: "Countries Covered",
-//       color: "text-cyan-500",
-//       border: "border-cyan-100",
-//     },
-
-//     {
-//       icon: <Send size={30} />,
-//       number: 50,
-//       suffix: "M+",
-//       label: "Messages Sent",
-//       color: "text-blue-500",
-//       border: "border-blue-100",
-//     },
-
-//     {
-//       icon: <Zap size={30} />,
-//       number: 99.9,
-//       suffix: "%",
-//       label: "Delivery Rate",
-//       color: "text-yellow-500",
-//       border: "border-yellow-100",
-//     },
-
-//     {
-//       icon: <Clock3 size={30} />,
-//       number: 24,
-//       suffix: "/7",
-//       label: "Support",
-//       color: "text-green-500",
-//       border: "border-green-100",
-//     },
-//   ];
-
-//   const benefits = [
-//     "International Promotional SMS",
-//     "Global Transactional SMS",
-//     "International OTP Delivery",
-//     "Real-Time Delivery Reports",
-//     "Bulk International Messaging",
-//     "Affordable Worldwide SMS Pricing",
-//   ];
 
   return (
     <PageLayout title="International SMS">
@@ -323,62 +277,7 @@ export default function InternationalSMS() {
 
       </section>
 
-      {/* STATS */}
-      {/* <section className="py-20 bg-gray-50">
-
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-6">
-
-            {stats.map((item, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 40 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ delay: index * 0.1 }}
-                viewport={{ once: true }}
-                whileHover={{ y: -8 }}
-                className={`bg-white border ${item.border} rounded-3xl p-8 text-center shadow-lg`}
-              >
-
-                <motion.div
-                  animate={{
-                    y: [0, -5, 0],
-                  }}
-                  transition={{
-                    duration: 2,
-                    repeat: Infinity,
-                  }}
-                  className={`${item.color} flex justify-center mb-4`}
-                >
-                  {item.icon}
-                </motion.div>
-
-                <h3 className="text-4xl font-black text-gray-900">
-
-                  <CountUp
-                    end={item.number}
-                    duration={3}
-                    decimals={item.number % 1 !== 0 ? 1 : 0}
-                  />
-
-                  {item.suffix}
-
-                </h3>
-
-                <p className="text-gray-500 mt-2">
-                  {item.label}
-                </p>
-
-              </motion.div>
-            ))}
-
-          </div>
-
-        </div>
-
-      </section> */}
-
+    
                {/* Features */}
                       <section className="py-24 bg-gray-50">
 
@@ -386,17 +285,20 @@ export default function InternationalSMS() {
 
                           <div className="text-center">
 
-                            <h2 className="text-4xl lg:text-6xl font-black text-gray-900">
+                     <h2 className="text-4xl lg:text-6xl font-black text-gray-900">
+                      Features Of{" "}
+                      <span className="text-blue-600">
+                        International SMS
+                      </span>
+                    </h2>
 
-                              Features Of <span className="text-blue-600">
-                                Transactional SMS
-                              </span>
-
-                            </h2>
-
-                            <p className="text-gray-600 mt-3 max-w-8xl text-sm md:text-base mx-auto leading-relaxed">
-                           At bulk SMS shop we provide you most reliable way to reach your international clients within fraction of second through reliable routes with easey api integration. With reporting weekly /daily to ensure delivery.                               </p>
-                          </div>
+                    <p className="text-gray-600 mt-3 max-w-4xl text-sm md:text-base mx-auto leading-relaxed">
+                      Bulk SMS Shop provides a reliable International SMS service that helps you connect with your global customers instantly. 
+                      Our high-quality routes ensure fast delivery across countries with maximum uptime and minimum latency. 
+                      Easy API integration allows seamless connection with your applications, CRM, or software. 
+                      You also get real-time delivery reports, detailed analytics, and daily/weekly tracking to monitor campaign performance effectively.
+                    </p>
+                    </div>
 
                           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mt-16">
 

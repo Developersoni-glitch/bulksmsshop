@@ -20,62 +20,89 @@ import {
 import { Link } from '@inertiajs/react';
 
 export default function LibrarySection() {
-   const channels = [
+const channels = [
   [
-      {
+    {
       icon: FaSms,
       link: "/promotional-sms",
+      sound: "/assets/img/sound/button-1.mp3",
     },
-
-     {
+    {
       icon: FaFacebookMessenger,
       link: "/international-sms",
+      sound: "/assets/img/sound/button-2.mp3",
     },
-  
-
-     {
+    {
       icon: FaGoogle,
       link: "/rcs-business-messaging",
+      sound: "/assets/img/sound/button-3.mp3",
     },
-
-   
   ],
+
   [
-       {
+    {
       icon: FaWhatsapp,
       link: "/whatsapp-business-api",
+        sound: "/assets/img/sound/button-6.mp3",
     },
-
-      {
+    {
       icon: FaPhoneVolume,
       link: "/voice-call",
+       sound: "/assets/img/sound/button-5.mp3",
     },
-     {
+    {
       icon: FaEnvelope,
       link: "/smtp-mail",
+       sound: "/assets/img/sound/button-6.mp3",
     },
-    
-    
   ],
-  [
-     {
-      icon: FaUniversity,
-      link: "lead-generation-bfsi-cpa-cpl",
-    },
 
-     {
+  [
+    {
+      icon: FaUsers,
+      link: "/lead-generation",
+       sound: "/assets/img/sound/button-1.mp3",
+    },
+    {
+      icon: FaUniversity,
+      link: "/lead-generation-bfsi-cpa-cpl",
+       sound: "/assets/img/sound/button-2.mp3",
+    },
+    {
       icon: FaQrcode,
       link: "/qrcodes",
+       sound: "/assets/img/sound/button-3.mp3",
     },
-    
-   
-    {
-      icon:  FaUsers,
-      link: "/lead-generation",
-    },
-  
   ],
 ];
+
+
+let currentAudio = null;
+
+const playSound = (src) => {
+  try {
+    if (!src) return;
+
+    // stop previous sound
+    if (currentAudio) {
+      currentAudio.pause();
+      currentAudio.currentTime = 0;
+    }
+
+    currentAudio = new Audio(src);
+    currentAudio.volume = 0.4;
+
+    const playPromise = currentAudio.play();
+
+    if (playPromise !== undefined) {
+      playPromise.catch(() => {
+        // autoplay restriction safe fallback
+      });
+    }
+  } catch (error) {
+    console.log("Sound error:", error);
+  }
+};
 
     return (
         <section className="relative py-20 bg-white overflow-hidden">
@@ -117,32 +144,23 @@ export default function LibrarySection() {
                     <div className="flex flex-col items-center lg:items-start space-y-8">
 
                  {/* ICONS */}
-            <div className="space-y-5">
-                {channels.map((row, i) => (
-                    <div
-                        key={i}
-                        className="flex gap-8 justify-center lg:justify-start"
-                    >
-                        {row.map((item, j) => {
-                            const Icon = item.icon;
-
-                            return (
-                                <a
-                                    key={j}
-                                    href={item.link}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="w-14 h-14 flex items-center justify-center rounded-2xl
-                                    bg-white shadow-md border border-blue-100
-                                    hover:bg-blue-600 hover:scale-110 transition-all duration-300 group"
-                                >
-                                    <Icon className="text-blue-600 text-2xl group-hover:text-white" />
-                                </a>
-                            );
-                        })}
-                    </div>
-                ))}
-            </div>
+                    <div className="space-y-5">
+                                {channels.map((row, i) => (
+                                    <div key={i} className="flex gap-6">
+                                    {row.map((item, j) => (
+                                        <Link
+                                        key={j}
+                                        href={item.link}
+                                        onMouseEnter={() => playSound(item.sound)} 
+                                        onClick={() => playSound(item.sound)}        
+                                        className="p-4 rounded-xl transition-all hover:scale-110 active:scale-95"
+                                        >
+                                        <item.icon size={28} className="text-blue-500" />
+                                        </Link>
+                                    ))}
+                                    </div>
+                                ))}
+                                </div>
 
                         {/* CTA */}
                         <div className="text-center lg:text-left">

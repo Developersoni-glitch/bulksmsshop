@@ -17,9 +17,11 @@ class ContactInquiryMail extends Mailable
     /**
      * Create a new message instance.
      */
-    public function __construct()
+    public $contact;
+
+    public function __construct(array $contact)
     {
-        //
+        $this->contact = $contact;
     }
 
     /**
@@ -27,8 +29,8 @@ class ContactInquiryMail extends Mailable
      */
     public function envelope(): Envelope
     {
-        return new Envelope(
-            subject: 'Contact Inquiry Mail',
+          return new Envelope(
+            subject: '📩 New Contact Form Inquiry',
         );
     }
 
@@ -38,7 +40,7 @@ class ContactInquiryMail extends Mailable
     public function content(): Content
     {
         return new Content(
-            view: 'view.name',
+            view: 'emails.contact-inquiry',
         );
     }
 

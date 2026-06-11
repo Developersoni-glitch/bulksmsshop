@@ -11,23 +11,42 @@ export default function TeamsSection() {
             btnName: "Learn More"
         },
         {
-            title: "Education & Institutions",
+            title: "EdTech",
             desc: "Keep students, parents, and staff informed with quick alerts, announcements, OTP verification, and important communication updates.",
             img: "assets/img/cate/education.jpg",
             btnName: "Explore More"
         },
         {
-            title: "Healthcare & Clinics",
+            title: "Healthcare",
             desc: "Deliver appointment reminders, patient notifications, reports, and emergency alerts with secure and reliable messaging services.",
             img: "assets/img/cate/healthcare.jpg",
             btnName: "Discover Solutions"
         },
         {
-            title: "Customer Engagement",
-            desc: "Build stronger customer relationships through automated conversations, personalized messaging, and real-time communication support.",
-            img: "assets/img/cate/customer engagement.jpg",
-            btnName: "Get Started"
-        }
+        title: "BFSI",
+        desc: "Deliver secure and instant communication solutions for Banking, Financial Services & Insurance sector. Enable OTPs, transaction alerts",
+        img: "https://images.pexels.com/photos/4386373/pexels-photo-4386373.jpeg",
+        btnName: "Get Started"
+    },
+
+        //   {
+        //     title: "Logistics",
+        //     desc: "Build stronger customer relationships through automated conversations, personalized messaging, and real-time communication support.",
+        //     img: "assets/img/cate/customer engagement.jpg",
+        //     btnName: "Get Started"
+        // },
+        //    {
+        //     title: "Government",
+        //     desc: "Build stronger customer relationships through automated conversations, personalized messaging, and real-time communication support.",
+        //     img: "assets/img/cate/customer engagement.jpg",
+        //     btnName: "Get Started"
+        // },
+        //   {
+        //     title: "Gaming",
+        //     desc: "Build stronger customer relationships through automated conversations, personalized messaging, and real-time communication support.",
+        //     img: "assets/img/cate/customer engagement.jpg",
+        //     btnName: "Get Started"
+        // }
     ];
 
     return (

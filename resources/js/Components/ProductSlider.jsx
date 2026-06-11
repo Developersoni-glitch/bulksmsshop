@@ -129,14 +129,14 @@ export default function ProductSlider() {
                             >
 
                                 {/* ICON */}
-                                <div className="flex justify-center mt-4">
-                                    <div className="w-36 h-36 flex items-center justify-center bg-gray-50 rounded-2xl group-hover:bg-blue-50 transition">
-                                        <img
-                                            src={item.img}
-                                            className="w-20 h-20 object-contain"
-                                        />
-                                    </div>
-                                </div>
+                           <div className="flex justify-center mt-4">
+                            <div className="w-full h-[130px] flex items-center justify-center rounded-2xl transition overflow-hidden">
+                                <img
+                                    src={item.img}
+                                    className="w-full h-full object-contain"
+                                />
+                            </div>
+                        </div>
 
                                 {/* TEXT */}
                                 <div className="mt-6">

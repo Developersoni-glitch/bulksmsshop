@@ -76,7 +76,7 @@ const { auth, stats = {}, recentActivities = [], recentOrders = [] } = usePage()
                 </div>
 
                 {/* Recent Activity */}
-                <div className="rounded-3xl bg-white p-6 shadow-sm">
+                {/* <div className="rounded-3xl bg-white p-6 shadow-sm">
                     <h2 className="text-xl font-bold mb-4">
                         Recent Activity
                     </h2>
@@ -88,7 +88,7 @@ const { auth, stats = {}, recentActivities = [], recentOrders = [] } = usePage()
                             </div>
                         ))}
                     </div>
-                </div>
+                </div> */}
 
                 {/* Quick Actions */}
                 <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -118,7 +118,7 @@ const { auth, stats = {}, recentActivities = [], recentOrders = [] } = usePage()
                             {recentOrders.map((order, i) => (
                                 <tr key={i} className="border-b">
                                     <td className="p-3">{order.id}</td>
-                                    <td className="p-3">{order.service}</td>
+                                    <td className="p-3">{order.plan}</td>
                                     <td className="p-3">{order.status}</td>
                                     <td className="p-3">{order.amount}</td>
                                 </tr>
