@@ -7,7 +7,7 @@ import "swiper/css";
 
 export default function TeamsSection() {
 
-    const teams=[
+    const teams = [
         {
             title: "E-commerce & Retail",
             desc: "Send instant order updates, promotional offers, and customer notifications that improve shopping experiences",
@@ -27,27 +27,27 @@ export default function TeamsSection() {
             btnName: "Discover Solutions"
         },
         {
-        title: "BFSI",
-        desc: "Deliver secure and instant communication solutions for Banking, Financial Services & Insurance sector. Enable OTPs, transaction alerts",
-        img: "assets/img/cate/BFSI.jpg",
-        btnName: "Get Started"
-    },
+            title: "BFSI",
+            desc: "Deliver secure and instant communication solutions for Banking, Financial Services & Insurance sector. Enable OTPs, transaction alerts",
+            img: "assets/img/cate/BFSI.jpg",
+            btnName: "Get Started"
+        },
 
-           {
-        title: "Logistics",
-        desc: "Deliver secure and instant communication solutions for Banking, Financial Services & Insurance sector. Enable OTPs, transaction alerts",
-        img: "assets/img/cate/Logistics.jpg",
-        btnName: "Get Started"
-    },
+        {
+            title: "Logistics",
+            desc: "Deliver secure and instant communication solutions for Banking, Financial Services & Insurance sector. Enable OTPs, transaction alerts",
+            img: "assets/img/cate/Logistics.jpg",
+            btnName: "Get Started"
+        },
 
- 
 
-            {
-        title: "Gaming",
-        desc: "Deliver secure and instant communication solutions for Banking, Financial Services & Insurance sector. Enable OTPs, transaction alerts",
-        img: "assets/img/cate/Gaming.jpg",
-        btnName: "Get Started"
-    },
+
+        {
+            title: "Gaming",
+            desc: "Deliver secure and instant communication solutions for Banking, Financial Services & Insurance sector. Enable OTPs, transaction alerts",
+            img: "assets/img/cate/Gaming.jpg",
+            btnName: "Get Started"
+        },
 
         //   {
         //     title: "Logistics",
@@ -96,61 +96,61 @@ export default function TeamsSection() {
                         Trusted Communication Solutions for Every Industry
                     </h2>
                     <p className="text-gray-700 mt-4 max-w-2xl mx-auto">
-                       Empowering businesses with scalable messaging technology designed to improve customer engagement, automate communication, and drive business growth.
+                        Empowering businesses with scalable messaging technology designed to improve customer engagement, automate communication, and drive business growth.
                     </p>
                 </div>
 
                 {/* CARDS */}
                 <Swiper
-    modules={[Autoplay]}
-    spaceBetween={30}
-    slidesPerView={1}
-    loop={true}
-    autoplay={{
-        delay: 2500,
-        disableOnInteraction: false,
-        pauseOnMouseEnter: true,
-    }}
-    breakpoints={{
-        640: {
-            slidesPerView: 2,
-        },
-        1024: {
-            slidesPerView: 4,
-        },
-    }}
->
-    {teams.map((item, i) => (
-        <SwiperSlide key={i}>
-            <motion.div
-                whileHover={{ y: -10 }}
-                className="group bg-white/90 backdrop-blur-xl border border-white/40 rounded-3xl overflow-hidden shadow-md hover:shadow-2xl transition h-full"
-            >
-                {/* IMAGE */}
-                <div className="h-44 overflow-hidden">
-                    <img
-                        src={item.img}
-                        alt={item.title}
-                        className="w-full h-full object-cover group-hover:scale-110 transition duration-500"
-                    />
-                </div>
+                    modules={[Autoplay]}
+                    spaceBetween={30}
+                    slidesPerView={1}
+                    loop={true}
+                    autoplay={{
+                        delay: 2500,
+                        disableOnInteraction: false,
+                        pauseOnMouseEnter: true,
+                    }}
+                    breakpoints={{
+                        640: {
+                            slidesPerView: 2,
+                        },
+                        1024: {
+                            slidesPerView: 4,
+                        },
+                    }}
+                >
+                    {teams.map((item, i) => (
+                        <SwiperSlide key={i}>
+                            <motion.div
+                                whileHover={{ y: -10 }}
+                                className="group bg-white/90 backdrop-blur-xl border border-white/40 rounded-3xl overflow-hidden shadow-md hover:shadow-2xl transition h-full"
+                            >
+                                {/* IMAGE */}
+                                <div className="h-44 overflow-hidden">
+                                    <img
+                                        src={item.img}
+                                        alt={item.title}
+                                        className="w-full h-full object-cover group-hover:scale-110 transition duration-500"
+                                    />
+                                </div>
 
-                {/* TEXT */}
-                <div className="p-5 flex flex-col justify-between min-h-[200px]">
-                    <div>
-                        <h3 className="text-lg font-semibold text-gray-900 group-hover:text-blue-700 transition">
-                            {item.title}
-                        </h3>
+                                {/* TEXT */}
+                                <div className="p-5 flex flex-col justify-between min-h-[200px]">
+                                    <div>
+                                        <h3 className="text-lg font-semibold text-gray-900 group-hover:text-blue-700 transition">
+                                            {item.title}
+                                        </h3>
 
-                        <p className="text-sm text-gray-700 mt-3">
-                            {item.desc}
-                        </p>
-                    </div>
-                </div>
-            </motion.div>
-        </SwiperSlide>
-    ))}
-</Swiper>
+                                        <p className="text-sm text-gray-700 mt-3">
+                                            {item.desc}
+                                        </p>
+                                    </div>
+                                </div>
+                            </motion.div>
+                        </SwiperSlide>
+                    ))}
+                </Swiper>
             </div>
 
             {/* BOTTOM WAVE (DIFFERENT COLOR SO IT IS VISIBLE) */}

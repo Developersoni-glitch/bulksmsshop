@@ -103,6 +103,7 @@ export default function ProductSlider() {
                 </div>
 
                 {/* SLIDER */}
+                
                 <Swiper
                     modules={[Autoplay, FreeMode]}
                     slidesPerView={"auto"}
@@ -114,6 +115,8 @@ export default function ProductSlider() {
                         delay: 0,
                         disableOnInteraction: false
                     }}
+                        
+
                 >
 
                     {products.concat(products).map((item, i) => (
