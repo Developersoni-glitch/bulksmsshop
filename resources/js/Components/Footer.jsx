@@ -45,8 +45,8 @@ const topLinks=[
         href: "/dlt-guideline",
     },
     {
-        name: "Pricing",
-        href: "/pricing",
+        name: "Integrations",
+        href: "/integrations",
     },
 ];
 

@@ -67,6 +67,22 @@ export default function About() {
         },
     ];
 
+
+    const startDate = new Date("2009-12-23");
+const today = new Date();
+
+let yearsExperience = today.getFullYear() - startDate.getFullYear();
+
+const monthDiff = today.getMonth() - startDate.getMonth();
+
+if (
+    monthDiff < 0 ||
+    (monthDiff === 0 && today.getDate() < startDate.getDate())
+) {
+    yearsExperience--;
+}
+
+    
     const stats = [
         {
             icon: <Users size={30} />,
@@ -94,7 +110,7 @@ export default function About() {
         },
                 {
                 icon: <Briefcase size={30} />,
-                number: 17,
+                number: yearsExperience,
                 label: "Years Experience",
                 color: "text-blue-500",
                 border: "border-blue-100",

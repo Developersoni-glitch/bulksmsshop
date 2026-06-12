@@ -16,6 +16,7 @@
             <p>A new message has been submitted from your website.</p>
 
             <table style="width:100%;border-collapse:collapse;">
+
                 <tr>
                     <td style="padding:10px;font-weight:bold;">Name</td>
                     <td style="padding:10px;">{{ $contact['name'] }}</td>
@@ -32,9 +33,20 @@
                 </tr>
 
                 <tr style="background:#f8fafc;">
-                    <td style="padding:10px;font-weight:bold;">Subject</td>
-                    <td style="padding:10px;">{{ $contact['subject'] }}</td>
+                    <td style="padding:10px;font-weight:bold;">Designation</td>
+                    <td style="padding:10px;">{{ $contact['designation'] ?? 'N/A' }}</td>
                 </tr>
+
+                <tr>
+                    <td style="padding:10px;font-weight:bold;">Company Name</td>
+                    <td style="padding:10px;">{{ $contact['company'] ?? 'N/A' }}</td>
+                </tr>
+
+                <tr style="background:#f8fafc;">
+                    <td style="padding:10px;font-weight:bold;">Product Interest</td>
+                    <td style="padding:10px;">{{ $contact['product_interest'] ?? 'N/A' }}</td>
+                </tr>
+
             </table>
 
             <div style="margin-top:20px;padding:15px;background:#f8fafc;border-radius:8px;">

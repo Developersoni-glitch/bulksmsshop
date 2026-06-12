@@ -98,41 +98,43 @@ const features = [
 
 export default function Contact() {
   const { flash } = usePage().props;
-  const { data, setData, post, processing, errors, reset } = useForm({
-  name: "",
-  mobile_no: "",
-  email: "",
-  subject: "",
-  message: "",
+const { data, setData, post, processing, errors, reset } = useForm({
+    name: "",
+    mobile_no: "",
+    email: "",
+    designation: "",
+    company: "",
+    product_interest: "",
+    message: "",
 });
 
-const submit = (e) => {
-  e.preventDefault();
+  const submit = (e) => {
+    e.preventDefault();
 
-  post(route("SubmitContact"), {
-    onSuccess: () => reset(),
-  });
-};
+    post(route("SubmitContact"), {
+      onSuccess: () => reset(),
+    });
+  };
 
-useEffect(() => {
+  useEffect(() => {
     if (flash.success) {
-        Swal.fire({
-            icon: "success",
-            title: "Success",
-            text: flash.success,
-            confirmButtonText: "OK",
-        });
+      Swal.fire({
+        icon: "success",
+        title: "Success",
+        text: flash.success,
+        confirmButtonText: "OK",
+      });
     }
 
     if (flash.error) {
-        Swal.fire({
-            icon: "error",
-            title: "Error",
-            text: flash.error,
-            confirmButtonText: "OK",
-        });
+      Swal.fire({
+        icon: "error",
+        title: "Error",
+        text: flash.error,
+        confirmButtonText: "OK",
+      });
     }
-}, [flash]);
+  }, [flash]);
 
   return (
     <PageLayout title="Contact Us">
@@ -198,8 +200,8 @@ useEffect(() => {
               </h1>
 
               <p className="text-gray-600 text-lg leading-relaxed mt-8 max-w-2xl">
-               Everyday is a new day for us and we work really hard to satisfy our customers everywhere.
-                   Please send us your queries and feel happy with our quick response customer care service
+                Everyday is a new day for us and we work really hard to satisfy our customers everywhere.
+                Please send us your queries and feel happy with our quick response customer care service
               </p>
 
 
@@ -385,8 +387,9 @@ useEffect(() => {
 
                 <form className="space-y-6" onSubmit={submit}>
 
-                 <div>
-                        <input
+                  {/* NAME */}
+                  <div>
+                    <input
                       type="text"
                       value={data.name}
                       onChange={(e) => setData("name", e.target.value)}
@@ -396,83 +399,135 @@ useEffect(() => {
                     {errors.name && (
                       <p className="text-red-500 text-sm mt-1">{errors.name}</p>
                     )}
-                 </div>
+                  </div>
 
-
- <div>
+                  {/* PHONE */}
+                  <div>
                     <div className="flex items-center h-14 rounded-2xl border border-gray-200 bg-gray-50 focus-within:border-cyan-400 overflow-hidden">
-                       {/* Country Code */}
-                        <select
-                            className="h-full px-3 bg-transparent outline-none text-gray-700 border-r border-gray-200"
-                            defaultValue="+91"
-                        >
-                            <option value="+91">+91</option>
 
-                        </select>
+                      <select
+                        className="h-full px-3 bg-transparent outline-none text-gray-700 border-r border-gray-200"
+                        defaultValue="+91"
+                      >
+                        <option value="+91">+91</option>
+                      </select>
 
-                        {/* Mobile Input */}
-                        <input
-                            type="tel"
-                            placeholder="Phone Number"
-                            value={data.mobile_no}
-                            onChange={(e) => setData("mobile_no", e.target.value)}
-                            className="flex-1 h-full px-5 bg-transparent text-gray-900 placeholder:text-gray-400 outline-none"
-                        />
-                    
-                        </div>
-                           
-                              {errors.mobile_no && (
-                            <p className="text-red-500 text-sm mt-1">{errors.mobile_no}</p>
-                          )}
-                          </div>
-                      
+                      <input
+                        type="tel"
+                        placeholder="Phone Number"
+                        value={data.mobile_no}
+                        onChange={(e) => setData("mobile_no", e.target.value)}
+                        className="flex-1 h-full px-5 bg-transparent text-gray-900 placeholder:text-gray-400 outline-none"
+                      />
+                    </div>
 
-                 <div>
+                    {errors.mobile_no && (
+                      <p className="text-red-500 text-sm mt-1">{errors.mobile_no}</p>
+                    )}
+                  </div>
+
+                  {/* EMAIL */}
+                  <div>
                     <input
-                    type="email"
-                    value={data.email}
-                    onChange={(e) => setData("email", e.target.value)}
-                    placeholder="Email Address"
-                    className="w-full h-14 px-5 rounded-2xl border border-gray-200 bg-gray-50 text-gray-900 placeholder:text-gray-400 focus:border-cyan-400 outline-none"
-                  />
-                  {errors.email && (
-                    <p className="text-red-500 text-sm mt-1">{errors.email}</p>
-                  )}
-                 </div>
+                      type="email"
+                      value={data.email}
+                      onChange={(e) => setData("email", e.target.value)}
+                      placeholder="Email Address"
+                      className="w-full h-14 px-5 rounded-2xl border border-gray-200 bg-gray-50 text-gray-900 placeholder:text-gray-400 focus:border-cyan-400 outline-none"
+                    />
+                    {errors.email && (
+                      <p className="text-red-500 text-sm mt-1">{errors.email}</p>
+                    )}
+                  </div>
 
-                 <div>
-                     <input
-                    type="text"
-                    placeholder="Subject"
-                    value={data.subject}
-                    onChange={(e) => setData("subject", e.target.value)}
-                    
-                    className="w-full h-14 px-5 rounded-2xl border border-gray-200 bg-gray-50 text-gray-900 placeholder:text-gray-400 focus:border-cyan-400 outline-none"
-                  />
-                  {errors.subject && (
-                    <p className="text-red-500 text-sm mt-1">{errors.subject}</p>
-                  )}
-                 </div>
+                  {/* DESIGNATION */}
+                  <div>
+                    <input
+                      type="text"
+                      value={data.designation}
+                      onChange={(e) => setData("designation", e.target.value)}
+                      placeholder="Designation (e.g. Manager, Developer)"
+                      className="w-full h-14 px-5 rounded-2xl border border-gray-200 bg-gray-50 text-gray-900 placeholder:text-gray-400 focus:border-cyan-400 outline-none"
+                    />
+                    {errors.designation && (
+                      <p className="text-red-500 text-sm mt-1">{errors.designation}</p>
+                    )}
+                  </div>
 
-               <div>
-                   <textarea
-                    rows="6"
-                    placeholder="Write your message..."
-                    value={data.message}
-                    onChange={(e) => setData("message", e.target.value)}
-                    className="w-full px-5 py-4 rounded-2xl border border-gray-200 bg-gray-50 text-gray-900 placeholder:text-gray-400 focus:border-cyan-400 outline-none resize-none"
-                  ></textarea>
-                  {errors.message && (
-                  <p className="text-red-500 text-sm mt-1">{errors.message}</p>
-                )}
-               </div>
+                  {/* COMPANY NAME */}
+                  <div>
+                    <input
+                      type="text"
+                      value={data.company}
+                      onChange={(e) => setData("company", e.target.value)}
+                      placeholder="Company Name"
+                      className="w-full h-14 px-5 rounded-2xl border border-gray-200 bg-gray-50 text-gray-900 placeholder:text-gray-400 focus:border-cyan-400 outline-none"
+                    />
+                    {errors.company && (
+                      <p className="text-red-500 text-sm mt-1">{errors.company}</p>
+                    )}
+                  </div>
 
-                  <button disabled={processing}
+                  {/* PRODUCT INTEREST */}
+                  <div>
+              <select
+                value={data.product_interest}
+                onChange={(e) => setData("product_interest", e.target.value)}
+                className="w-full h-14 px-5 rounded-2xl border border-gray-200 bg-gray-50 text-gray-900 focus:border-cyan-400 outline-none"
+            >
+                <option value="">Select Product Interest</option>
+
+                <option value="Promotional SMS">Promotional SMS</option>
+                <option value="International SMS">Transactional SMS</option>
+                <option value="International SMS">International SMS</option>
+
+                <option value="RCS Business Messaging">RCS Business Messaging</option>
+                <option value="WhatsApp Business API">WhatsApp Business API</option>
+
+                <option value="Toll Free Number">Toll Free Number</option>
+                <option value="Voice Call">Voice Call</option>
+                <option value="Virtual Number">Virtual Number</option>
+
+                <option value="Missed Call">Missed Call</option>
+                <option value="smtp mail">SMTP Mail Solution</option>
+
+                <option value="Lead generation BFSI CPA / CPL">
+                    BFSI CPA / CPL
+                </option>
+
+                <option value="QR Codes">QR Codes</option>
+            </select>
+                    {errors.product_interest && (
+                      <p className="text-red-500 text-sm mt-1">
+                        {errors.product_interest}
+                      </p>
+                    )}
+                  </div>
+
+                  {/* MESSAGE */}
+                  <div>
+                    <textarea
+                      rows="6"
+                      placeholder="Write your message..."
+                      value={data.message}
+                      onChange={(e) => setData("message", e.target.value)}
+                      className="w-full px-5 py-4 rounded-2xl border border-gray-200 bg-gray-50 text-gray-900 placeholder:text-gray-400 focus:border-cyan-400 outline-none resize-none"
+                    ></textarea>
+
+                    {errors.message && (
+                      <p className="text-red-500 text-sm mt-1">
+                        {errors.message}
+                      </p>
+                    )}
+                  </div>
+
+                  {/* SUBMIT BUTTON */}
+                  <button
+                    disabled={processing}
                     type="submit"
                     className="group w-full bg-gradient-to-r from-cyan-500 to-blue-600 hover:scale-[1.02] transition-all duration-300 h-14 rounded-2xl font-semibold text-lg flex items-center justify-center gap-3 shadow-2xl text-white"
                   >
                     {processing ? "Sending..." : "Send Message"}
-                    Send Message
 
                     <Send
                       className="group-hover:translate-x-1 transition-transform"

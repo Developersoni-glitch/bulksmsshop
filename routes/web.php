@@ -50,14 +50,14 @@ Route::get('/whatsapp-business-api', fn () => Inertia::render('WhatsAppBusinessA
 Route::get('/qrcodes', fn () => Inertia::render('QrCodes'));
 Route::get('/pricing', fn () => Inertia::render('Pricing'));
 Route::get('/payment', fn () => Inertia::render('Payment'));
+Route::get('/integrations', fn () => Inertia::render('Integrations'));
+
 
 // Fronted contact us page
 Route::get('/contact-us', [PageController::class, 'ContactUs'])
     ->name('ContactUs');
 
 Route::post('/contact-us', [PageController::class, 'SubmitContact'])->name('SubmitContact');
-
-// Route::get('/contact-us', fn () => Inertia::render('Contact'));
 
 Route::get('/about-us', fn () => Inertia::render(component: 'About'));
 Route::get('/terms-conditions', fn () => Inertia::render(component: 'TermsConditions'));
@@ -82,7 +82,6 @@ Route::post('/payment/failed', [PaymentController::class, 'failed']);
 Route::post('/send-password', [PaymentController::class, 'sendPassword']);
 Route::post('/verify-password', [PaymentController::class, 'verifyPassword']);
 
-// Route::post('/guest/session-store', [PaymentController::class, 'storeSession']);
 
 /* ----------------------Customers Routes------------------------- */
 Route::get('/verify-otp', function () {

@@ -28,45 +28,45 @@
                     <!-- Body -->
                     <tr>
                         <td style="padding:40px;">
+                        <h2 style="margin-top:0;color:#111827;font-size:24px;">
+                            Hello {{ ucfirst($contact->name) }} 👋
+                        </h2>
 
-                            <h2 style="margin-top:0;color:#111827;font-size:24px;">
-                                Hello {{ $contact->name }} 👋
-                            </h2>
+                        <p style="color:#4b5563;font-size:16px;line-height:28px;">
+                            Thank you for contacting Bulk SMS Shop.
+                            We have successfully received your inquiry and our team will get back to you shortly.
+                        </p>
 
-                            <p style="color:#4b5563;font-size:16px;line-height:28px;">
-                                Thank you for reaching out to us.
-                                We have successfully received your inquiry and
-                                our support team will review it shortly.
+                        <div style="background:#f9fafb;border:1px solid #e5e7eb;border-radius:12px;padding:20px;margin:30px 0;">
+
+                            <h3 style="margin-top:0;color:#111827;">
+                                Your Request
+                            </h3>
+
+                            <p style="margin:8px 0;color:#374151;">
+                                <strong>Name:</strong> {{ $contact->name }}
                             </p>
 
-                            <div style="background:#f9fafb;border:1px solid #e5e7eb;border-radius:12px;padding:20px;margin:30px 0;">
-
-                                <h3 style="margin-top:0;color:#111827;">
-                                    Inquiry Details
-                                </h3>
-
-                                <p style="margin:8px 0;color:#374151;">
-                                    <strong>Name:</strong>
-                                    {{ $contact->name }}
-                                </p>
-
-                                <p style="margin:8px 0;color:#374151;">
-                                    <strong>Email:</strong>
-                                    {{ $contact->email }}
-                                </p>
-
-                                <p style="margin:8px 0;color:#374151;">
-                                    <strong>Subject:</strong>
-                                    {{ $contact->subject }}
-                                </p>
-
-                            </div>
-
-                            <p style="color:#4b5563;font-size:16px;line-height:28px;">
-                                Our team usually responds within 24 hours.
-                                We appreciate your interest in our services.
+                            <p style="margin:8px 0;color:#374151;">
+                                <strong>Email:</strong> {{ $contact->email }}
                             </p>
 
+                            @if(!empty($contact->product_interest))
+                                <p style="margin:8px 0;color:#374151;">
+                                    <strong>Interested In:</strong>
+                                    {{ $contact->product_interest }}
+                                </p>
+                            @endif
+
+                        </div>
+
+                        <p style="color:#4b5563;font-size:16px;line-height:28px;">
+                            Our team usually responds within 24 business hours.
+                        </p>
+
+                        <p style="color:#4b5563;font-size:16px;line-height:28px;">
+                            Thank you for choosing Bulk SMS Shop.
+                        </p>
                           
                         </td>
                     </tr>

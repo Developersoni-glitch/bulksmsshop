@@ -18,23 +18,27 @@ public function ContactUs()
     return Inertia::render('Contact');
 }
 
-  public function SubmitContact(Request $request)
-    {
-        $request->validate([
-            'name' => 'required',
-            'mobile_no' => 'required',
-            'email' => 'required|email',
-            'subject' => 'required',
-            'message' => 'required',
-        ]);
+public function SubmitContact(Request $request)
+{
+    $request->validate([
+        'name' => 'required',
+        'mobile_no' => 'required',
+        'email' => 'required|email',
+        'designation' => 'nullable|string',
+        'company' => 'nullable|string',
+        'product_interest' => 'nullable|string',
+        'message' => 'required',
+    ]);
 
-          try {
+    try {
 
-       $contact = ContactForm::create([
+        $contact = ContactForm::create([
             'name' => $request->name,
             'mobile_no' => $request->mobile_no,
             'email' => $request->email,
-            'subject' => $request->subject,
+            'designation' => $request->designation,
+            'company' => $request->company,
+            'product_interest' => $request->product_interest,
             'message' => $request->message,
         ]);
 
@@ -44,19 +48,19 @@ public function ContactUs()
                 'name' => $request->name,
                 'mobile_no' => $request->mobile_no,
                 'email' => $request->email,
-                'subject' => $request->subject,
+                'designation' => $request->designation,
+                'company' => $request->company,
+                'product_interest' => $request->product_interest,
                 'message' => $request->message,
             ]));
 
-
-            // Customer mail
-                Mail::to($contact->email)
+        // Customer mail
+        Mail::to($contact->email)
             ->send(new ContactThankYouMail($contact));
 
         return back()->with('success', 'Message sent successfully!');
 
-         } catch (\Throwable $e) {
-               dd($e->getMessage());
+    } catch (\Throwable $e) {
 
         return back()->withErrors([
             'error' => 'Something went wrong: ' . $e->getMessage()

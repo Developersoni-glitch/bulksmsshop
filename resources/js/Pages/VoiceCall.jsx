@@ -252,7 +252,7 @@ export default function VoiceCall() {
             </section>
 
             {/* STATS */}
-            <section className="py-20 bg-gray-50">
+            {/* <section className="py-20 bg-gray-50">
 
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
@@ -306,7 +306,7 @@ export default function VoiceCall() {
 
                 </div>
 
-            </section>
+            </section> */}
 
             {/* ABOUT */}
             <section className="py-24 bg-white">
@@ -405,51 +405,7 @@ export default function VoiceCall() {
 
             </section>
 
-            {/* CTA */}
-            {/* <section className="py-24 bg-slate-100 relative overflow-hidden">
-
-                <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-
-                    <motion.div
-                        initial={{ opacity: 0, y: 50 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.6 }}
-                        viewport={{ once: true }}
-                        className="rounded-[40px] bg-gradient-to-r from-cyan-500 via-blue-600 to-indigo-700 p-12 lg:p-16 text-center shadow-[0_0_80px_rgba(34,211,238,0.25)]"
-                    >
-
-                        <h2 className="text-4xl lg:text-6xl font-black text-white leading-tight">
-                            Ready To Start Voice Campaigns?
-                        </h2>
-
-                        <p className="text-cyan-100 text-lg mt-6 max-w-2xl mx-auto leading-relaxed">
-                            Connect with customers instantly using scalable cloud
-                            voice communication solutions built for modern businesses.
-                        </p>
-
-                        <div className="flex flex-wrap justify-center gap-5 mt-10">
-
-                            <Link
-                                href="/contact"
-                                className="bg-white text-blue-600 px-8 py-4 rounded-2xl font-bold hover:scale-105 transition-all duration-300 shadow-xl"
-                            >
-                                Contact Us
-                            </Link>
-
-                            <Link
-                                href="/pricing"
-                                className="border border-white/30 text-white px-8 py-4 rounded-2xl font-bold hover:bg-white/10 transition-all duration-300"
-                            >
-                                View Pricing
-                            </Link>
-
-                        </div>
-
-                    </motion.div>
-
-                </div>
-
-            </section> */}
+            
 
         </PageLayout>
     );

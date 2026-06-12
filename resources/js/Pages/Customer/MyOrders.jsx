@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import {
     Search,
     Eye,
@@ -12,28 +12,52 @@ import CustomerLayout from "@/Layouts/CustomerLayout";
 import { motion, AnimatePresence } from "framer-motion";
 
 export default function MyOrders({ orders }) {
-    const statusColor={
+
+    // ================= STATES =================
+    const [currentPage, setCurrentPage] = useState(1);
+    const [selectedOrder, setSelectedOrder] = useState(null);
+    const [search, setSearch] = useState("");
+    const [statusFilter, setStatusFilter] = useState("all");
+
+    const itemsPerPage = 5;
+
+    // ================= STATUS COLORS =================
+    const statusColor = {
         paid: "bg-green-100 text-green-700 border-green-200",
         unpaid: "bg-red-100 text-red-700 border-red-200",
     };
 
+    // ================= FILTERED ORDERS =================
+    const filteredOrders = orders.filter((order) => {
 
-    const [selectedOrder, setSelectedOrder]=useState(null);
-    const [search, setSearch]=useState("");
-    const [statusFilter, setStatusFilter]=useState("all");
-
-    const filteredOrders=orders.filter((order) => {
-        const matchesSearch=order.id
+        const matchesSearch = order.id
             .toString()
             .includes(search);
 
-        const matchesStatus=
-            statusFilter==="all"
+        const matchesStatus =
+            statusFilter === "all"
                 ? true
-                :order.status===statusFilter;
+                : order.status === statusFilter;
 
-        return matchesSearch&&matchesStatus;
+        return matchesSearch && matchesStatus;
     });
+
+    // ================= PAGINATION =================
+    const totalPages = Math.ceil(filteredOrders.length / itemsPerPage);
+
+    const startIndex = (currentPage - 1) * itemsPerPage;
+
+    const paginatedOrders = filteredOrders.slice(
+        startIndex,
+        startIndex + itemsPerPage
+    );
+
+    // ================= RESET PAGE ON FILTER =================
+    useEffect(() => {
+        setCurrentPage(1);
+    }, [search, statusFilter]);
+
+
     return (
         <CustomerLayout title="My Orders">
             <div className="space-y-6">
@@ -108,8 +132,8 @@ export default function MyOrders({ orders }) {
                             </thead>
 
                             <tbody>
-                                {filteredOrders.length>0? (
-                                    filteredOrders.map((order, i) => (
+                                {paginatedOrders.length > 0 ? (
+                                    paginatedOrders.map((order) => (
                                         <tr key={order.id} className="border-b hover:bg-gray-50">
 
                                             <td className="p-5">
@@ -129,8 +153,8 @@ export default function MyOrders({ orders }) {
                                                     className={`inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold border ${statusColor[order.status]}`}
                                                 >
                                                     {order.status
-                                                        ? order.status.charAt(0).toUpperCase()+order.status.slice(1)
-                                                        :"N/A"}
+                                                        ? order.status.charAt(0).toUpperCase() + order.status.slice(1)
+                                                        : "N/A"}
                                                 </span>
                                             </td>
 
@@ -145,7 +169,7 @@ export default function MyOrders({ orders }) {
                                             </td>
                                         </tr>
                                     ))
-                                ):(
+                                ) : (
                                     <tr>
                                         <td colSpan="6" className="p-10 text-center text-gray-500">
                                             No orders found
@@ -154,6 +178,47 @@ export default function MyOrders({ orders }) {
                                 )}
                             </tbody>
                         </table>
+
+                        {totalPages > 1 && (
+                            <div className="flex justify-between items-center mt-4">
+
+                                <button
+                                    onClick={() => setCurrentPage((p) => Math.max(p - 1, 1))}
+                                    disabled={currentPage === 1}
+                                    className="px-4 py-2 border rounded-lg disabled:opacity-50"
+                                >
+                                    Previous
+                                </button>
+
+                                <div className="flex gap-2">
+                                    {Array.from({ length: totalPages }, (_, i) => (
+                                        <button
+                                            key={i}
+                                            onClick={() => setCurrentPage(i + 1)}
+                                            className={`px-3 py-1 border rounded-lg ${currentPage === i + 1
+                                                    ? "bg-indigo-600 text-white"
+                                                    : ""
+                                                }`}
+                                        >
+                                            {i + 1}
+                                        </button>
+                                    ))}
+                                </div>
+
+                                <button
+                                    onClick={() =>
+                                        setCurrentPage((p) =>
+                                            Math.min(p + 1, totalPages)
+                                        )
+                                    }
+                                    disabled={currentPage === totalPages}
+                                    className="px-4 py-2 border rounded-lg disabled:opacity-50"
+                                >
+                                    Next
+                                </button>
+
+                            </div>
+                        )}
                     </div>
 
                 </div>
@@ -163,7 +228,7 @@ export default function MyOrders({ orders }) {
             {/*
             Modal View Orders */}
             <AnimatePresence>
-                {selectedOrder&&(
+                {selectedOrder && (
                     <motion.div
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
@@ -221,7 +286,7 @@ export default function MyOrders({ orders }) {
                                 <div>
                                     <p className="text-sm text-gray-500">Amount</p>
                                     <p className="font-semibold">
-                                        {selectedOrder?.amount||0}
+                                        {selectedOrder?.amount || 0}
                                     </p>
                                 </div>
 
@@ -229,12 +294,12 @@ export default function MyOrders({ orders }) {
                                     <p className="text-sm text-gray-500">Status</p>
 
                                     <span
-                                        className={`inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold ${selectedOrder.status==="paid"
+                                        className={`inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold ${selectedOrder.status === "paid"
                                             ? "bg-green-100 text-green-700"
-                                            :"bg-red-100 text-red-700"
+                                            : "bg-red-100 text-red-700"
                                             }`}
                                     >
-                                        {selectedOrder.status?.charAt(0).toUpperCase()+
+                                        {selectedOrder.status?.charAt(0).toUpperCase() +
                                             selectedOrder.status?.slice(1)}
                                     </span>
                                 </div>
@@ -242,7 +307,7 @@ export default function MyOrders({ orders }) {
                                 <div>
                                     <p className="text-sm text-gray-500">Date</p>
                                     <p className="font-semibold">
-                                        {selectedOrder.date??''}
+                                        {selectedOrder.date ?? ''}
                                     </p>
                                 </div>
                             </div>

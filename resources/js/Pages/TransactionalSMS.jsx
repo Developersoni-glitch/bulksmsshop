@@ -268,7 +268,7 @@ const TransactionalSMS = () => {
 
 
                 {/* STATS */}
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-5 mt-14">
+                {/* <div className="grid grid-cols-2 md:grid-cols-4 gap-5 mt-14">
 
                   {stats.map((item, index) => (
                     <motion.div
@@ -302,7 +302,7 @@ const TransactionalSMS = () => {
                     </motion.div>
                   ))}
 
-                </div>
+                </div> */}
 
               </motion.div>
 

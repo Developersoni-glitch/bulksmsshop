@@ -334,7 +334,7 @@ export default function RcsBusinessMessaging() {
 
 
                             {/* Stats Row */}
-                            <motion.div
+                            {/* <motion.div
                                 initial={{ opacity: 0 }}
                                 animate={{ opacity: 1 }}
                                 transition={{ delay: 1.6 }}
@@ -353,7 +353,7 @@ export default function RcsBusinessMessaging() {
                                       <CounterCard target={3} suffix="x" label="More Engagement" />
                                 <CounterCard target={190} suffix="+" label="Network Coverage" />
                                 <CounterCard target={100} suffix="M+" label="Messages Delivered" />
-                            </motion.div>
+                            </motion.div> */}
                         </motion.div>
 
                         {/* RIGHT VIDEO */}

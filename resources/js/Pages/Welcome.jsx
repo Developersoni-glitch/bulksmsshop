@@ -54,6 +54,20 @@ export default function Welcome() {
         FaLock, FaUser, FaBell
     ];
 
+    const startDate = new Date("2009-12-23");
+            const today = new Date();
+
+            let years = today.getFullYear() - startDate.getFullYear();
+
+            const monthDiff = today.getMonth() - startDate.getMonth();
+
+            if (
+                monthDiff < 0 ||
+                (monthDiff === 0 && today.getDate() < startDate.getDate())
+            ) {
+                years--;
+            }
+
 
     return (
         <>
@@ -184,7 +198,7 @@ export default function Welcome() {
                                             <CounterCard target={551} label="Completed Projects" />
                                             <CounterCard target={3545} label="Satisfied Customers" />
                                             <CounterCard target={7} suffix="M+" label="Leads Delivered" />
-                                            <CounterCard target={17} label="Years of Experience" />
+                                            <CounterCard target={years} label="Years of Experience" />
                                         </div>
 
                                     </div>

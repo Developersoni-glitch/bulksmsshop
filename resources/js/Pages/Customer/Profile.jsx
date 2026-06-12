@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { User, Mail, Phone, MapPin, Shield, Edit3 } from "lucide-react";
+import { User, Mail, Phone, MapPin, Shield, Edit3,Building2,Receipt } from "lucide-react";
 import { usePage } from "@inertiajs/react";
 import CustomerLayout from "@/Layouts/CustomerLayout";
 import { motion, AnimatePresence } from "framer-motion";
@@ -181,6 +181,7 @@ export default function Profile() {
                                 </div>
                             </div>
 
+                  {auth?.user?.phone_number && (
                             <div>
                                 <label className="text-sm text-gray-500">
                                     Mobile Number
@@ -191,7 +192,10 @@ export default function Profile() {
                                     <span>+91-{auth?.user?.phone_number}</span>
                                 </div>
                             </div>
+                              )}
 
+
+                           {auth?.user?.address && (
                             <div>
                                 <label className="text-sm text-gray-500">
                                     Location
@@ -202,7 +206,36 @@ export default function Profile() {
                                     <span>{auth?.user?.address}</span>
                                 </div>
                             </div>
-                        </div>
+                        )}
+
+
+                            {auth?.user?.company_name && (
+                                <div>
+                                    <label className="text-sm text-gray-500">
+                                        Company Name
+                                    </label>
+
+                                    <div className="mt-2 flex items-center gap-3 rounded-2xl border p-4">
+                                        <Building2 size={18} className="text-indigo-600" />
+                                        <span>{auth?.user?.company_name}</span>
+                                    </div>
+                                </div>
+                            )}
+
+
+                       {auth?.user?.gst_no && (
+                            <div>
+                                <label className="text-sm text-gray-500">
+                                    GST Number
+                                </label>
+
+                                <div className="mt-2 flex items-center gap-3 rounded-2xl border p-4">
+                                    <Receipt size={18} className="text-indigo-600" />
+                                    <span>{auth?.user?.gst_no}</span>
+                                </div>
+                            </div>
+                        )}
+                         </div>
                     </div>
 
                     {/* Account Summary */}

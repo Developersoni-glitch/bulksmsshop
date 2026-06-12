@@ -196,7 +196,7 @@ export default function SmtpMailSolution() {
 
 
                             {/* STATS */}
-                            <div className="mt-14 grid grid-cols-2 gap-6 md:grid-cols-4">
+                            {/* <div className="mt-14 grid grid-cols-2 gap-6 md:grid-cols-4">
 
                                 <div>
                                     <Counter end={99} suffix="%" />
@@ -226,7 +226,7 @@ export default function SmtpMailSolution() {
                                     </p>
                                 </div>
 
-                            </div>
+                            </div> */}
 
                         </motion.div>
 

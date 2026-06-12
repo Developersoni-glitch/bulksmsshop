@@ -322,7 +322,7 @@ useEffect(() => {
 
 
                             {/* STATS */}
-                            <div className="mt-14 grid grid-cols-2 gap-6 md:grid-cols-4">
+                            {/* <div className="mt-14 grid grid-cols-2 gap-6 md:grid-cols-4">
 
                                 <div>
                                     <Counter end={100} suffix="M+" />
@@ -356,7 +356,7 @@ useEffect(() => {
                                     </p>
                                 </div>
 
-                            </div>
+                            </div> */}
 
                         </motion.div>
 

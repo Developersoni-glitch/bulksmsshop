@@ -53,26 +53,6 @@ const Promotional = [
     color: "from-pink-500 to-purple-600",
   },
 
-//   {
-//     icon: <MessageSquareCode size={30} />,
-//     title: "BULK SMS",
-//     desc: "It's the requirment of the todays trend to use promotional sms for branding, marketing, advertising etc.",
-//     color: "from-orange-500 to-red-500",
-//   },
-
-//    {
-//     icon: <XLineTop size={30} />,
-//     title: "FREE XL PLUGIN",
-//     desc: "Its very easy to download and install this unique xl-plugin software and send personalise sms to your customers with their name from excel sheet.",
-//     color: "from-cyan-500 to-blue-600",
-//   },
-
-//    {
-//     icon: <PhoneCall size={30} />,
-//     title: "LOW PRICE GUARANTEE",
-//     desc: "Bulk SMS Shop assures the lowest price in the industry matching is quality of services.",
-//     color: "from-green-500 to-emerald-600",
-//   },
 
      {
     icon: <AirplayIcon size={30} />,
@@ -269,7 +249,7 @@ const PromotionalSms = () => {
 
          
                 {/* STATS */}
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-5 mt-14">
+                {/* <div className="grid grid-cols-2 md:grid-cols-4 gap-5 mt-14">
 
                   {stats.map((item, index) => (
                     <motion.div
@@ -299,7 +279,7 @@ const PromotionalSms = () => {
                     </motion.div>
                   ))}
 
-                </div>
+                </div> */}
 
               </motion.div>
 
