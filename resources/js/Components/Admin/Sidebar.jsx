@@ -16,11 +16,13 @@ const isActive = (path) => url.startsWith(path);
     {/* Logo */}
     <div className="h-16 flex items-center justify-center border-b bg-gradient-to-r from-blue-50 to-purple-50">
 
-        <img
+        <Link href="/">
+            <img
             src="/assets/img/logo.png"
             alt="logo"
             className="h-10 object-contain"
         />
+        </Link>
 
     </div>
 

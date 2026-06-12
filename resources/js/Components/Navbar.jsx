@@ -107,7 +107,7 @@ export default function Navbar() {
 
     const dashboardRoute=
         auth?.user?.role==="admin"
-            ? "#" // baad me route("admin.dashboard")
+            ? route("admin.dashboard") // baad me route("admin.dashboard")
             :route("dashboard");
 
     return (

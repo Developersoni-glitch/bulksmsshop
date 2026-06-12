@@ -130,7 +130,7 @@ Route::prefix('admin')->group(function () {
     // Protected Admin Routes
     Route::middleware(['admin'])->group(function () {
 
-        Route::get('/dashboard', [DashboardController::class, 'Dashboard']);
+        Route::get('/dashboard', [DashboardController::class, 'Dashboard'])->name('admin.dashboard');
 
         Route::get('/orders', [OrderController::class, 'index'])->name('admin.orders');
         Route::get('/customers', [CustomerController::class, 'customers'])

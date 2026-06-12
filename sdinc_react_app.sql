@@ -2,8 +2,8 @@
 -- version 5.2.1
 -- https://www.phpmyadmin.net/
 --
--- Host: 127.0.0.1:3306
--- Generation Time: Jun 11, 2026 at 10:19 PM
+-- Host: 127.0.0.1:3307
+-- Generation Time: Jun 12, 2026 at 12:42 PM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -218,6 +218,9 @@ CREATE TABLE `contact_forms` (
   `name` varchar(255) DEFAULT NULL,
   `mobile_no` varchar(255) DEFAULT NULL,
   `email` varchar(255) DEFAULT NULL,
+  `designation` varchar(255) DEFAULT NULL,
+  `company` varchar(255) DEFAULT NULL,
+  `product_interest` varchar(255) DEFAULT NULL,
   `subject` text DEFAULT NULL,
   `message` longtext DEFAULT NULL,
   `created_at` timestamp NULL DEFAULT NULL,
@@ -228,9 +231,21 @@ CREATE TABLE `contact_forms` (
 -- Dumping data for table `contact_forms`
 --
 
-INSERT INTO `contact_forms` (`id`, `name`, `mobile_no`, `email`, `subject`, `message`, `created_at`, `updated_at`) VALUES
-(1, 'Ravi kumar', '9821345742', 'ravi@gmail.com', 'subject', 'message', '2026-06-10 23:45:11', '2026-06-10 23:45:11'),
-(2, 'Ravi kumar', '9821345742', 'ravi@gmail.com', 'subject', 'subject', '2026-06-10 23:48:50', '2026-06-10 23:48:50');
+INSERT INTO `contact_forms` (`id`, `name`, `mobile_no`, `email`, `designation`, `company`, `product_interest`, `subject`, `message`, `created_at`, `updated_at`) VALUES
+(1, 'Ravi kumar', '9821345742', 'ravi@gmail.com', NULL, NULL, NULL, 'subject', 'message', '2026-06-10 23:45:11', '2026-06-10 23:45:11'),
+(2, 'Ravi kumar', '9821345742', 'ravi@gmail.com', NULL, NULL, NULL, 'subject', 'subject', '2026-06-10 23:48:50', '2026-06-10 23:48:50'),
+(3, 'Ravi kumar', '9821345742', 'ravi982134@gmail.com', NULL, NULL, NULL, 'new subject', 'new subject', '2026-06-11 01:52:33', '2026-06-11 01:52:33'),
+(4, 'Ravi kumar', '9821345742', 'ravi982134@gmail.com', NULL, NULL, NULL, 'new subject', 'new subject', '2026-06-11 01:52:51', '2026-06-11 01:52:51'),
+(5, 'karan', '9821345742', 'karan@gmail.com', NULL, NULL, NULL, 'jarab', 'sfs', '2026-06-11 01:54:35', '2026-06-11 01:54:35'),
+(6, 'Ravi kumar', '9821345742', 'ravi@gmail.com', NULL, NULL, NULL, 'subject', 'subject', '2026-06-11 01:55:43', '2026-06-11 01:55:43'),
+(7, 'karan', '9821345742', 'karan@gmail.com', NULL, NULL, NULL, 'test', 'test', '2026-06-11 01:57:07', '2026-06-11 01:57:07'),
+(8, 'karan', '9821345742', 'karan@gmail.com', NULL, NULL, NULL, 'test', 'test', '2026-06-11 01:57:11', '2026-06-11 01:57:11'),
+(9, 'karan', '9821345742', 'karan@gmail.com', NULL, NULL, NULL, 'test', 'test', '2026-06-11 01:58:38', '2026-06-11 01:58:38'),
+(10, 'karan', '9821345742', 'karan@gmail.com', NULL, NULL, NULL, 'test', 'test', '2026-06-11 01:58:42', '2026-06-11 01:58:42'),
+(11, 'karan', '982134574', 'karan@gmail.com', NULL, NULL, NULL, 'test', 'test', '2026-06-11 02:00:51', '2026-06-11 02:00:51'),
+(12, 'karan', '9821345742', 'karan@gmail.com', NULL, NULL, NULL, 'test', 'test', '2026-06-11 02:02:03', '2026-06-11 02:02:03'),
+(13, 'karan', '9821345742', 'karan@gmail.com', NULL, NULL, NULL, 'test', 'test', '2026-06-11 02:05:28', '2026-06-11 02:05:28'),
+(14, 'Ravi kumar', '9821345742', 'ravi@gmail.com', 'devloper', 'abc', 'Toll Free Number', NULL, 'message', '2026-06-11 23:30:25', '2026-06-11 23:30:25');
 
 -- --------------------------------------------------------
 
@@ -513,7 +528,8 @@ INSERT INTO `migrations` (`id`, `migration`, `batch`) VALUES
 (18, '2026_06_05_082940_create_orders_table', 2),
 (19, '2026_06_06_045749_create_contact_forms_table', 2),
 (20, '2026_06_08_051938_update_users_table', 2),
-(21, '2026_06_08_104104_create_otps_table', 3);
+(21, '2026_06_08_104104_create_otps_table', 3),
+(22, '2026_06_11_112752_add_extra_fields_to_contact_forms_table', 4);
 
 -- --------------------------------------------------------
 
@@ -998,9 +1014,9 @@ CREATE TABLE `users` (
 INSERT INTO `users` (`id`, `name`, `email`, `email_verified_at`, `phone_number`, `company_name`, `address`, `gst_no`, `password`, `role`, `status`, `profile_pic`, `remember_token`, `created_at`, `updated_at`) VALUES
 (1, 'Ravi kumar', 'admin@gmail.com', NULL, NULL, NULL, NULL, NULL, '$2y$12$5Jf19N./wckNTc951RzupeGX6qK8XNwgx0S.QDHosuFmZxMcojDqu', 'admin', 'active', NULL, NULL, '2026-06-06 03:46:35', '2026-06-06 03:46:35'),
 (4, 'Ravi kumar', 'ravi@gmail.com', '2026-06-08 01:42:32', '9821345742', 'abc', 'dsfsf', NULL, '$2y$12$WjIP.05XEh.tn8dBN6cJe.MymnAPUkPzgNL8pXcwc/y9dN3F9RP8a', 'customer', 'active', NULL, NULL, '2026-06-08 01:42:27', '2026-06-08 01:42:32'),
-(32, 'Karan', 'karan@gmail.com', '2026-06-09 23:36:40', '9821345742', 'abc', 'New Delhi', NULL, '$2y$12$jasKf7G.Lr.YC2PIRVTs8u7HA2zBl5CjcKwGDF0wj5eKZIWcryAee', 'customer', 'active', NULL, NULL, '2026-06-09 23:36:40', '2026-06-11 14:27:40'),
+(32, 'karan', 'karan@gmail.com', '2026-06-09 23:36:40', '9821345742', NULL, NULL, NULL, '$2y$12$98CBdkWk3MkUdU5nnmjVReuBwNcn4sjim3N4mmZao.QmcDzczasdC', 'customer', 'active', NULL, NULL, '2026-06-09 23:36:40', '2026-06-09 23:36:40'),
 (33, 'Abhishek kumar', 'abhijhr003@gmail.com', '2026-06-10 04:50:39', '8981150731', NULL, NULL, NULL, '$2y$12$U2/ThoXkcZ55BSCz9cBgJ.5rpQZoTBkn.ecD2dTMyqagtNag5YPLq', 'customer', 'active', NULL, NULL, '2026-06-10 04:50:39', '2026-06-10 04:50:39'),
-(34, 'Ravi kumar', 'ravi982134@gmail.com', '2026-06-10 22:54:19', '9821345742', NULL, NULL, NULL, '$2y$12$I9d1K5H6MKKJ58rKQTN59uC1ngyEB9d.N.1ArLfaeTCblIKGF1rR.', 'customer', 'active', NULL, NULL, '2026-06-10 22:54:19', '2026-06-11 14:48:28');
+(34, 'Ravi kumar', 'ravi982134@gmail.com', '2026-06-10 22:54:19', '9821345742', NULL, NULL, NULL, '$2y$12$Ccfy2iw1QY72Qw3lCnh/6.hhAD.Zb3aMgMxyzkfrm2yANDaJyYjvy', 'customer', 'active', NULL, NULL, '2026-06-10 22:54:19', '2026-06-10 22:54:19');
 
 -- --------------------------------------------------------
 
@@ -1208,7 +1224,7 @@ ALTER TABLE `base`
 -- AUTO_INCREMENT for table `contact_forms`
 --
 ALTER TABLE `contact_forms`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=15;
 
 --
 -- AUTO_INCREMENT for table `failed_jobs`
@@ -1226,7 +1242,7 @@ ALTER TABLE `jobs`
 -- AUTO_INCREMENT for table `migrations`
 --
 ALTER TABLE `migrations`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=22;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=23;
 
 --
 -- AUTO_INCREMENT for table `orders`
