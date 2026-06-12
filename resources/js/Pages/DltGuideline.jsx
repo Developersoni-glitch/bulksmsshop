@@ -70,7 +70,7 @@ const DltGuideline=() => {
                                 </a>
 
                                 <div className="px-6 py-3 rounded-xl border border-gray-200 bg-white font-medium">
-                                    Registration Fee ₹5900
+                                    Service Charges ₹1,000 + GST
                                 </div>
                             </div>
                         </div>
@@ -355,7 +355,7 @@ const DltGuideline=() => {
                     </h2>
 
                     <p className="mt-4 text-black">
-                        SMS DEALS INC Mobile
+                        SMS DEALS INC
                     </p>
 
                 </div>

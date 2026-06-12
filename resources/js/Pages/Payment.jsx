@@ -105,11 +105,11 @@ const features=[
     //     desc: "Transparent pricing structure with easy payment options for businesses of all sizes.",
     // },
 
-    {
-        icon: <Headphones size={28} />,
-        title: "24x7 Customer Support",
-        desc: "Our support team is available anytime to assist with billing and payment related queries.",
-    },
+    // {
+    //     icon: <Headphones size={28} />,
+    //     title: "24x7 Customer Support",
+    //     desc: "Our support team is available anytime to assist with billing and payment related queries.",
+    // },
 ];
 
 // const stats=[
@@ -299,7 +299,7 @@ const Payment=() => {
                 </section> */}
 
                 {/* ABOUT PAYMENT SECTION */}
-                <section className="py-24 bg-white">
+                <section className="pb-8 bg-white">
 
                     <div className="max-w-7xl mx-auto px-6">
 
@@ -331,7 +331,7 @@ const Payment=() => {
                                     services instantly with safe online transactions.
                                 </p>
 
-                                <div className="space-y-5 mt-10 mb-20">
+                                {/* <div className="space-y-5 mt-10 mb-20">
 
                                     {[
                                         "100% Secure Transactions",
@@ -361,10 +361,10 @@ const Payment=() => {
                                         </motion.div>
                                     ))}
 
-                                </div>
+                                </div> */}
 
 
-                                 <div className="mt- rounded-[40px] overflow-hidden border border-gray-200 bg-white p-5 shadow-[0_20px_80px_rgba(0,0,0,0.08)]">
+                                 <div className=" rounded-[40px] overflow-hidden border border-gray-200 bg-white p-5 shadow-[0_20px_80px_rgba(0,0,0,0.08)]">
 
                                 <img
                                     src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?q=80&w=1400&auto=format&fit=crop"

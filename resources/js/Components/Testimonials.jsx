@@ -44,15 +44,7 @@ export default function Testimonials() {
     return (
         <section className="relative py-24 overflow-hidden bg-white">
 
-            {/* TOP BLUR BLEND (MAIN FIX) */}
-            {/* <div className="absolute top-0 left-0 w-full h-40 bg-gradient-to-b from-white via-white/ to-transparent backdrop-blur-2xl" /> */}
-
-            {/* BACKGROUND GRADIENT BASE */}
-            {/* <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,#eef2ff,transparent_55%)]" /> */}
-
-            {/* BIG FLOATING BLURS */}
-            {/* <div className="absolute -top-32 -left-32 w-[500px] h-[500px] bg-blue-200/30 blur-3xl rounded-full animate-pulse" />
-            <div className="absolute -bottom-32 -right-32 w-[500px] h-[500px] bg-purple-200/30 blur-3xl rounded-full animate-pulse" /> */}
+         
 
             {/* BOTTOM SMOOTH WAVE BLEND */}
             <div className="absolute bottom-0 left-0 w-full overflow-hidden leading-none">
@@ -160,7 +152,7 @@ export default function Testimonials() {
                             className="group relative overflow-hidden rounded-full border border-blue-500 px-8 py-3 font-medium text-blue-600 transition-all duration-500 hover:text-white hover:shadow-[0_0_25px_rgba(59,130,246,0.6)]"
                         >
                             <span className="relative z-10 flex items-center gap-2">
-                                See All Reviews
+                                See All Reviews on Google
                                 <span className="transition-transform duration-300 group-hover:translate-x-1">
                                     →
                                 </span>

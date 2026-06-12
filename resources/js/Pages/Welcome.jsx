@@ -232,8 +232,7 @@ export default function Welcome() {
                         <TeamsSection/>
                     </div>
 
-                    
-
+                
                     <div className="">
                         <LibrarySection />
                     </div>
