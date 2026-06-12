@@ -97,7 +97,7 @@ Route::post('/verify-otp', [OtpVerificationController::class, 'verifyOtp']);
 //     return Inertia::render('Dashboard');
 // })->middleware(['auth', 'verified'])->name('dashboard');
 
-Route::middleware('auth')->group(function () {
+Route::middleware(['auth'])->group(function () {
 
     Route::get('/dashboard', [CustomerDashboard::class, 'index'])
         ->name('dashboard');

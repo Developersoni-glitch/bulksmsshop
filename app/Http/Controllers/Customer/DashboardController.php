@@ -23,12 +23,7 @@ class DashboardController extends Controller
                 'total_spent' => $orders->where('status', 'paid')->sum('amount'),
             ],
 
-            // 'recentActivities' => [
-            //     'Order #' . ($orders->first()->order_number ?? '----') . ' updated',
-            //     'Profile updated successfully',
-            //     'Payment received',
-            //     'New notification received',
-            // ],
+  
 
             'recentOrders' => $orders->take(3)->map(function ($order) {
                 return [

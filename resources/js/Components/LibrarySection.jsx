@@ -37,13 +37,13 @@ const channels = [
        {
       icon: FaGoogle,
       link: "/rcs-business-messaging",
-      sound: "/assets/sound/button-3.mp3",
+      sound: "/assets/sound/what.mp3",
     },
 
    {
       icon: FaWhatsapp,
       link: "/whatsapp-business-api",
-        sound: "/assets/sound/what.mp3",
+       sound: "/assets/sound/what.mp3",
     },
  
   ],
@@ -53,13 +53,13 @@ const channels = [
       {
       icon: Phone,
       link: "/toll-free-number",
-        sound: "/assets/sound/button-6.mp3",
+        sound: "/assets/sound/what.mp3",
     },
 
          {
       icon: Mic,
       link: "/voice-call",
-        sound: "/assets/sound/button-6.mp3",
+        sound: "/assets/sound/what.mp3",
     },
 
         {
@@ -75,19 +75,19 @@ const channels = [
      {
       icon: FaEnvelope,
       link: "/smtp-mail",
-       sound: "/assets/img/sound/button-6.mp3",
+        sound: "/assets/sound/sms.mp3",
     },
 
     
     {
       icon: FaUniversity,
       link: "/lead-generation-bfsi-cpa-cpl",
-       sound: "/assets/img/sound/button-2.mp3",
+         sound: "/assets/sound/sms.mp3",
     },
     {
       icon: FaQrcode,
       link: "/qrcodes",
-       sound: "/assets/img/sound/button-3.mp3",
+         sound: "/assets/sound/sms.mp3",
     },
   ],
 ];
