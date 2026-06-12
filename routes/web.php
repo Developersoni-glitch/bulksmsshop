@@ -45,6 +45,9 @@ Route::get('/voice-call', fn () => Inertia::render('VoiceCall'));
 Route::get('/virtual-number', fn () => Inertia::render('VirtualNumber'));
 Route::get('/miss-call', fn () => Inertia::render('MissedCall'));
 Route::get('/lead-generation-bfsi-cpa-cpl', fn () => Inertia::render('LeadGenerationBFSI'));
+Route::get('/lead-generation', fn () => Inertia::render('LeadGeneration'));
+Route::get('/affiliate-campaigns', fn () => Inertia::render('AffiliateCampaigns'));
+
 Route::get('/smtp-mail', fn () => Inertia::render('SmtpMailSolution'));
 Route::get('/whatsapp-business-api', fn () => Inertia::render('WhatsAppBusinessAPI'));
 Route::get('/qrcodes', fn () => Inertia::render('QrCodes'));

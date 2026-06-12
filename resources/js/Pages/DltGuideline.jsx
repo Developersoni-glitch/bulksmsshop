@@ -77,7 +77,7 @@ const DltGuideline=() => {
 
                         <div>
                             <img
-                                src="/assets/img/delta.png"
+                                src="/assets/img/DLT Guideline.png"
                                 alt="DLT Registration"
                                 className="w-full max-w-xl mx-auto"
                             />

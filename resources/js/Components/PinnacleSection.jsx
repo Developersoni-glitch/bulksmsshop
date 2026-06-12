@@ -1,7 +1,9 @@
 import React from "react";
 import { Link } from '@inertiajs/react';
+import { motion } from "framer-motion";
 
 export default function PinnacleSection() {
+    const letters = "sations".split("");
     return (
         <section className="relative pt-32 pb-24 px-4 bg-white overflow-hidden">
 
@@ -29,10 +31,37 @@ export default function PinnacleSection() {
 
                     {/* LEFT CONTENT */}
                     <div className="text-center lg:text-left">
+{/* 
+                <h1 className="text-5xl md:text-7xl font-black leading-tight text-slate-900">
+                    Turn Conver
 
+                    {letters.map((letter, index) => (
+                        <motion.span
+                            key={index}
+                            className="inline-block bg-gradient-to-r from-cyan-500 to-blue-600 bg-clip-text text-transparent"
+                            animate={{
+                                y: [0, -12, 0],
+                                scale: [1, 1.15, 1],
+                            }}
+                            transition={{
+                                duration: 1.2,
+                                delay: index * 0.1,
+                                repeat: Infinity,
+                                repeatDelay: 0.5,
+                            }}
+                        >
+                            {letter}
+                        </motion.span>
+                    ))}
+
+                    {" "}Into Conversions
+                </h1> */}
+
+                        <img src="/assets/img/converstion.png" className="w-[270px]"  />
                         <h2 className="text-3xl md:text-[34px] font-bold text-gray-900 leading-tight">
-                          Turn Conversations Into Conversions{" "}
-                             <br/>
+                          {/* Turn Conversations Into Conversions{" "} */}
+                        
+                            
                             <span className="text-3xlmd:text-5xl bg-gradient-to-r from-blue-500 to-indigo-600 text-transparent bg-clip-text font-extrabold">
                                 Bulk SMS Shop
                             </span>

@@ -136,8 +136,8 @@ const smtpEmails=[
 
     {
         title: "2,00,000 SMTP",
-        price: "₹0.7/ SMTP",
-        total: "₹1,65,200",
+        price: "₹0.07/ SMTP",
+        total: "₹16,520",
         features: [
             "Validity 1 Year",
         ],
@@ -147,8 +147,8 @@ const smtpEmails=[
 
     {
         title: "5,00,000 SMTP",
-        price: "₹0.6/ SMTP",
-        total: "₹3,54,000",
+        price: "₹0.06/ SMTP",
+        total: "₹35,400",
         features: [
 
             "Validity 1 Year",
@@ -158,8 +158,8 @@ const smtpEmails=[
 
     {
         title: "10,00,000 SMTP",
-        price: "₹0.5/ SMTP",
-        total: "₹5,90,000",
+        price: "₹0.05/ SMTP",
+        total: "₹59,000",
         features: [
             "Validity 1 Year",
         ],

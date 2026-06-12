@@ -314,23 +314,7 @@ export default function MissedCall() {
                             </div>
 
                             {/* Floating Cards */}
-                            <motion.div
-                                animate={{ y: [-10, 10, -10] }}
-                                transition={{ repeat: Infinity, duration: 4 }}
-                                className="absolute -left-6 top-20 rounded-2xl bg-white px-4 py-3 shadow-xl"
-                            >
-                                <p className="text-xs text-gray-500">Leads Today</p>
-                                <h4 className="font-bold text-cyan-600">+523</h4>
-                            </motion.div>
-
-                            <motion.div
-                                animate={{ y: [10, -10, 10] }}
-                                transition={{ repeat: Infinity, duration: 4 }}
-                                className="absolute -right-6 bottom-20 rounded-2xl bg-white px-4 py-3 shadow-xl"
-                            >
-                                <p className="text-xs text-gray-500">SMS Sent</p>
-                                <h4 className="font-bold text-green-600">2.4K</h4>
-                            </motion.div>
+                       
                         </motion.div>
 
                     </div>

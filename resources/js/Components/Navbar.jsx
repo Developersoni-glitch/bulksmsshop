@@ -199,7 +199,7 @@ export default function Navbar() {
                                     href="/international-sms"
                                     className={`flex items-center gap-2 ${activeLink("/international-sms")}`}
                                 >
-                                    <MessageCirclePlus className="text-blue-500" />
+                                    <Globe className="text-blue-500" />
                                     International SMS
                                 </Link>
 

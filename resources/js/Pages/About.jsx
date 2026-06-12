@@ -112,6 +112,7 @@ if (
                 icon: <Briefcase size={30} />,
                 number: yearsExperience,
                 label: "Years Experience",
+                 suffix: "+",
                 color: "text-blue-500",
                 border: "border-blue-100",
             }

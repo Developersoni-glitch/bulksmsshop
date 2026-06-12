@@ -215,7 +215,7 @@ export default function AffiliateCampaigns() {
                             </div>
 
                             {/* STATS */}
-                            <div className="mt-14 grid grid-cols-2 gap-6 md:grid-cols-4">
+                            {/* <div className="mt-14 grid grid-cols-2 gap-6 md:grid-cols-4">
 
                                 <div>
                                     <Counter end={500} suffix="+" />
@@ -249,7 +249,7 @@ export default function AffiliateCampaigns() {
                                     </p>
                                 </div>
 
-                            </div>
+                            </div> */}
 
                         </motion.div>
 

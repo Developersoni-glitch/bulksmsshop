@@ -1,5 +1,9 @@
 import React from "react";
 import { motion } from "framer-motion";
+import { Swiper, SwiperSlide } from "swiper/react";
+import { Autoplay } from "swiper/modules";
+
+import "swiper/css";
 
 export default function TeamsSection() {
 
@@ -7,25 +11,41 @@ export default function TeamsSection() {
         {
             title: "E-commerce & Retail",
             desc: "Send instant order updates, promotional offers, and customer notifications that improve shopping experiences",
-            img: "assets/img/cate/ecommerce.jpg",
+            img: "assets/img/cate/E-Commerce and retail.jpg",
             btnName: "Learn More"
         },
         {
             title: "EdTech",
             desc: "Keep students, parents, and staff informed with quick alerts, announcements, OTP verification, and important communication updates.",
-            img: "assets/img/cate/education.jpg",
+            img: "assets/img/cate/Edtech.jpg",
             btnName: "Explore More"
         },
         {
             title: "Healthcare",
             desc: "Deliver appointment reminders, patient notifications, reports, and emergency alerts with secure and reliable messaging services.",
-            img: "assets/img/cate/healthcare.jpg",
+            img: "assets/img/cate/Health care.jpg",
             btnName: "Discover Solutions"
         },
         {
         title: "BFSI",
         desc: "Deliver secure and instant communication solutions for Banking, Financial Services & Insurance sector. Enable OTPs, transaction alerts",
-        img: "https://images.pexels.com/photos/4386373/pexels-photo-4386373.jpeg",
+        img: "assets/img/cate/BFSI.jpg",
+        btnName: "Get Started"
+    },
+
+           {
+        title: "Logistics",
+        desc: "Deliver secure and instant communication solutions for Banking, Financial Services & Insurance sector. Enable OTPs, transaction alerts",
+        img: "assets/img/cate/Logistics.jpg",
+        btnName: "Get Started"
+    },
+
+ 
+
+            {
+        title: "Gaming",
+        desc: "Deliver secure and instant communication solutions for Banking, Financial Services & Insurance sector. Enable OTPs, transaction alerts",
+        img: "assets/img/cate/Gaming.jpg",
         btnName: "Get Started"
     },
 
@@ -81,50 +101,56 @@ export default function TeamsSection() {
                 </div>
 
                 {/* CARDS */}
-                <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
-
-                    {teams.map((item, i) => (
-                        <motion.div
-                            key={i}
-                            whileHover={{ y: -10 }}
-                            initial={{ opacity: 0, y: 30 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.4, delay: i*0.1 }}
-                            className="group bg-white/90 backdrop-blur-xl border border-white/40 rounded-3xl overflow-hidden shadow-md hover:shadow-2xl transition"
-                        >
-
-                            {/* IMAGE */}
-                            <div className="h-44 overflow-hidden">
-                                <img
-                                    src={item.img}
-                                    alt={item.title}
-                                    className="w-full h-full object-cover group-hover:scale-110 transition duration-500"
-                                />
-                            </div>
-
-                            {/* TEXT */}
-                            <div className="p-5 flex flex-col justify-between min-h-[200px]">
-
-                                <div>
-                                    <h3 className="text-lg font-semibold text-gray-900 group-hover:text-blue-700 transition">
-                                        {item.title}
-                                    </h3>
-
-                                    <p className="text-sm text-gray-700 mt-3">
-                                        {item.desc}
-                                    </p>
-                                </div>
-
-                                {/* BUTTON */}
-                                {/* <button className="mt-6 w-full py-2.5 rounded-xl font-semibold bg-white text-blue-700 border border-blue-200 hover:bg-blue-600 hover:text-white transition cursor-pointer">
-                                    {item.btnName} →
-                                </button> */}
-
-                            </div>
-                        </motion.div>
-                    ))}
-
+                <Swiper
+    modules={[Autoplay]}
+    spaceBetween={30}
+    slidesPerView={1}
+    loop={true}
+    autoplay={{
+        delay: 2500,
+        disableOnInteraction: false,
+        pauseOnMouseEnter: true,
+    }}
+    breakpoints={{
+        640: {
+            slidesPerView: 2,
+        },
+        1024: {
+            slidesPerView: 4,
+        },
+    }}
+>
+    {teams.map((item, i) => (
+        <SwiperSlide key={i}>
+            <motion.div
+                whileHover={{ y: -10 }}
+                className="group bg-white/90 backdrop-blur-xl border border-white/40 rounded-3xl overflow-hidden shadow-md hover:shadow-2xl transition h-full"
+            >
+                {/* IMAGE */}
+                <div className="h-44 overflow-hidden">
+                    <img
+                        src={item.img}
+                        alt={item.title}
+                        className="w-full h-full object-cover group-hover:scale-110 transition duration-500"
+                    />
                 </div>
+
+                {/* TEXT */}
+                <div className="p-5 flex flex-col justify-between min-h-[200px]">
+                    <div>
+                        <h3 className="text-lg font-semibold text-gray-900 group-hover:text-blue-700 transition">
+                            {item.title}
+                        </h3>
+
+                        <p className="text-sm text-gray-700 mt-3">
+                            {item.desc}
+                        </p>
+                    </div>
+                </div>
+            </motion.div>
+        </SwiperSlide>
+    ))}
+</Swiper>
             </div>
 
             {/* BOTTOM WAVE (DIFFERENT COLOR SO IT IS VISIBLE) */}

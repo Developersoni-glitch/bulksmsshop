@@ -127,7 +127,7 @@ const showcaseFeatures = [
 
     {
         title: "Your Logo",
-        image: "assets/img/whatsapp page/logo (4).png",
+        image: "assets/img/whatsapp page/logo (5).png",
         description: "Display your business logo inside WhatsApp profile."
     },
     {

@@ -102,7 +102,7 @@ const features = [
   {
     icon: <LogsIcon size={30} />,
     title: "Multiple Login Options",
-    desc: "Access your SMS panel through the web portal or Excel plugin."
+    desc: "Access your SMS panel through the website portal"
   },
 
 

@@ -195,10 +195,10 @@ export default function Welcome() {
 
                                         {/* STATS */}
                                         <div className="grid grid-cols-2 md:grid-cols-4 gap-5">
-                                            <CounterCard target={551} label="Completed Projects" />
-                                            <CounterCard target={3545} label="Satisfied Customers" />
+                                            <CounterCard target={551} suffix="+" label="Completed Projects" />
+                                            <CounterCard target={3545} suffix="+" label="Satisfied Customers" />
                                             <CounterCard target={7} suffix="M+" label="Leads Delivered" />
-                                            <CounterCard target={years} label="Years of Experience" />
+                                            <CounterCard target={years} suffix="+" label="Years of Experience" />
                                         </div>
 
                                     </div>
@@ -228,7 +228,11 @@ export default function Welcome() {
                         </div>
                     </div>
 
+                     <div className="">
+                        <TeamsSection/>
+                    </div>
 
+                    
 
                     <div className="">
                         <LibrarySection />

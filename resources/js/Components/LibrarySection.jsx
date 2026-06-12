@@ -17,6 +17,12 @@ import {
      FaUsers
     
 } from "react-icons/fa";
+
+import {
+
+    Mic,PhoneMissed,Phone 
+
+} from "lucide-react";
 import { Link } from '@inertiajs/react';
 
 export default function LibrarySection() {
@@ -25,44 +31,54 @@ const channels = [
     {
       icon: FaSms,
       link: "/promotional-sms",
-      sound: "/assets/img/sound/button-1.mp3",
+      sound: "/assets/sound/sms.mp3",
     },
-    {
-      icon: FaFacebookMessenger,
-      link: "/international-sms",
-      sound: "/assets/img/sound/button-2.mp3",
-    },
-    {
+
+       {
       icon: FaGoogle,
       link: "/rcs-business-messaging",
-      sound: "/assets/img/sound/button-3.mp3",
+      sound: "/assets/sound/button-3.mp3",
     },
+
+   {
+      icon: FaWhatsapp,
+      link: "/whatsapp-business-api",
+        sound: "/assets/sound/what.mp3",
+    },
+ 
   ],
 
   [
-    {
-      icon: FaWhatsapp,
-      link: "/whatsapp-business-api",
-        sound: "/assets/img/sound/button-6.mp3",
+
+      {
+      icon: Phone,
+      link: "/toll-free-number",
+        sound: "/assets/sound/button-6.mp3",
     },
-    {
-      icon: FaPhoneVolume,
+
+         {
+      icon: Mic,
       link: "/voice-call",
-       sound: "/assets/img/sound/button-5.mp3",
+        sound: "/assets/sound/button-6.mp3",
     },
-    {
+
+        {
+      icon: PhoneMissed,
+      link: "/miss-call",
+       sound: "/assets/sound/button-5.mp3",
+    },
+
+  ],
+
+  [
+
+     {
       icon: FaEnvelope,
       link: "/smtp-mail",
        sound: "/assets/img/sound/button-6.mp3",
     },
-  ],
 
-  [
-    {
-      icon: FaUsers,
-      link: "/lead-generation",
-       sound: "/assets/img/sound/button-1.mp3",
-    },
+    
     {
       icon: FaUniversity,
       link: "/lead-generation-bfsi-cpa-cpl",
@@ -172,7 +188,7 @@ const playSound = (src) => {
                                 href="/contact-us"
                                 className="inline-block px-6 py-3 bg-blue-600 text-white rounded-xl shadow-md hover:bg-blue-700 hover:scale-105 transition"
                             >
-                                Try Now
+                                Reach Us
                             </Link>
                         </div>
                     </div>

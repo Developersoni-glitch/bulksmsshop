@@ -15,7 +15,7 @@ import {
 const features=[
     {
         icon: <Mail size={24} />,
-        title: "Bulk SMTP Mail",
+        title: "SMTP Mail",
         content:
             "Send transactional and promotional emails instantly with high-speed SMTP infrastructure designed for reliability and large-scale delivery.",
     },
