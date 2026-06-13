@@ -79,7 +79,7 @@ export default function PinnacleSection() {
 
                             <video
                                 className="w-full h-full object-cover"
-                                src="/videos/Copy of tree_animation_gtech (2).mp4"
+                                src="/videos/Copy of tree_animation_gtech (3).mp4"
                                 autoPlay
                                 loop
                                 muted

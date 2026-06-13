@@ -4,7 +4,7 @@ import "@fortawesome/fontawesome-free/css/all.min.css";
 import { Link } from "@inertiajs/react";
 
 
-const products=[
+const products = [
     {
         name: "WhatsApp Business API",
         link: "/whatsapp-business-api",
@@ -27,7 +27,7 @@ const products=[
     },
 ];
 
-const topLinks=[
+const topLinks = [
     {
         name: "About Us",
         href: "/about-us",
@@ -50,7 +50,7 @@ const topLinks=[
     },
 ];
 
-const socialLinks=[
+const socialLinks = [
     {
         icon: "fab fa-facebook-f",
         color: "hover:bg-[#1877F2] hover:shadow-blue-500/40",
@@ -226,52 +226,78 @@ export default function Footer() {
 
                     {/* CONTACT */}
                     <div>
-                        <h4 className="mb-6 text-2xl font-bold text-gray-800">
+                          <h4 className="mb-6 text-2xl font-bold text-gray-800">
                             Contact
                         </h4>
+                        
+                     
+
+                                   {/* RIGHT SIDE ICONS */}
+                                {/* <div className="flex items-center gap-2">
+
+                                  <img src="/assets/img/stamps/1.png" className="h-16 w-16 opacity-70 hover:opacity-100 transition" />
+                                    <img src="/assets/img/stamps/3.png" className="h-16 w-16 opacity-70 hover:opacity-100 transition" />
+
+                                      <img src="/assets/img/stamps/4.png" className="h-16 w-16 opacity-70 hover:opacity-100 transition" />
+                                 <img src="/assets/img/stamps/5.png" className="h-16 w-16 opacity-70 hover:opacity-100 transition" />
+                                </div> */}
+                      
 
                         <ul className="space-y-3">
 
                             {/* PHONE */}
-                            <li className="flex items-center gap-4">
-                                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-r from-cyan-500 to-blue-600 text-white shadow-lg">
-                                    <i className="fas fa-phone-alt text-lg rotate-90"></i>
+                            <li>
+
+                                <div className="flex items-center gap-4">
+
+                                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-r from-cyan-500 to-blue-600 text-white shadow-lg">
+                                        <i className="fas fa-phone-alt text-lg rotate-90"></i>
+                                    </div>
+
+                                    <div>
+                                        <p className="mb-1 text-[0.96rem] font-medium text-gray-700">
+                                            Call Us
+                                        </p>
+
+                                        <a
+                                            href="tel:+919810699052"
+                                            className="text-[0.96rem] font-semibold text-gray-700 transition hover:text-blue-600"
+                                        >
+                                            +91-9810699052
+                                        </a>
+                                    </div>
+
                                 </div>
 
-                                <div>
-                                    <p className="mb-1 text-[0.96rem] font-medium text-gray-700">
-                                        Call Us
-                                    </p>
-
-                                    <a
-                                        href="tel:+919810699052"
-                                        className="text-[0.96rem] font-semibold text-gray-700 transition hover:text-blue-600"
-                                    >
-                                        +91-9810699052
-                                    </a>
-                                </div>
+                     
 
                             </li>
 
+
                             {/* EMAIL */}
-                            <li className="flex items-center gap-4">
+                            <li >
 
-                                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-r from-pink-500 to-purple-600 text-white shadow-lg">
-                                    <i className="fas fa-envelope text-lg"></i>
+                                <div className="flex items-center gap-4">
+
+                                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-r from-pink-500 to-purple-600 text-white shadow-lg">
+                                        <i className="fas fa-envelope text-lg"></i>
+                                    </div>
+
+                                    <div>
+                                        <p className="mb-1 text-[0.96rem] font-medium text-gray-600">
+                                            Email
+                                        </p>
+
+                                        <a
+                                            href="mailto:info@bulksmsshop.in"
+                                            className="text-[0.96rem] font-semibold text-gray-700 transition hover:text-blue-600"
+                                        >
+                                            info@bulksmsshop.in
+                                        </a>
+                                    </div>
+
                                 </div>
 
-                                <div>
-                                    <p className="mb-1 text-[0.96rem] font-medium text-gray-600">
-                                        Email
-                                    </p>
-
-                                    <a
-                                        href="mailto:info@gtechwebmarketing.com"
-                                        className="text-[0.96rem] font-semibold text-gray-700  transition hover:text-blue-600"
-                                    >
-                                        info@bulksmsshop.in
-                                    </a>
-                                </div>
 
                             </li>
 
@@ -316,6 +342,15 @@ export default function Footer() {
                         © {new Date().getFullYear()} G Tech Web Marketing. All Rights Reserved.
                     </p>
 
+                        <div className="flex gap-4">
+                            <img src="/assets/img/stamps/1.png" className="h-12 w-12 opacity-70 hover:opacity-100 transition cursor-pointer" />
+                                    <img src="/assets/img/stamps/2.png" className="h-12 w-12 opacity-70 hover:opacity-100 transition cursor-pointer" />
+                                <img src="/assets/img/stamps/3.png" className="h-12 w-12 opacity-70 hover:opacity-100 transition cursor-pointer" />
+
+                                      <img src="/assets/img/stamps/4.png" className="h-12 w-12 opacity-70 hover:opacity-100 transition cursor-pointer" />
+                                 <img src="/assets/img/stamps/5.png" className="h-12 w-12 opacity-70 hover:opacity-100 transition cursor-pointer" />
+                    </div>
+
                     <div className="flex items-center gap-6">
 
                         <Link href="/terms-conditions" className="transition hover:text-blue-600">
@@ -326,10 +361,12 @@ export default function Footer() {
                             Privacy Policy
                         </Link>
 
-                        <Link href="/sitemap" className="transition hover:text-blue-600">
+                        {/* <Link href="/sitemap" className="transition hover:text-blue-600">
                             Sitemap
-                        </Link>
+                        </Link> */}
                     </div>
+
+                
                 </div>
             </div>
         </footer>

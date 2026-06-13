@@ -11,7 +11,7 @@ import {
     BellRing,
 } from "lucide-react";
 
-const sections=[
+const sections = [
     {
         icon: <Shield size={24} />,
         title: "Information Collection",
@@ -120,10 +120,10 @@ export default function PrivacyPolicy() {
                     />
 
                     {/* GRID */}
-                    <div className="absolute inset-0 bg-[linear-gradient(rgba(0,0,0,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(0,0,0,0.03)_1px,transparent_1px)] bg-[size:80px_80px]" />
+                    <div className="absolute inset-0 bg-[linear-gradient(rgba(0,0,0,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(56, 56, 56, 0.03)_1px,transparent_1px)] bg-[size:80px_80px]" />
 
                     {/* TOP WAVE */}
-                    <motion.div
+                    {/* <motion.div
                         animate={{
                             x: [0, 60, 0],
                         }}
@@ -151,40 +151,55 @@ export default function PrivacyPolicy() {
                                 </linearGradient>
                             </defs>
                         </svg>
-                    </motion.div>
+                    </motion.div> */}
 
                 </div>
 
                 {/* HERO */}
-                <section className="relative z-10 px-4 pt-32 pb-10">
+                <section className="relative z-10 px-4 pt-32">
 
-                    <div className="mx-auto max-w-6xl text-center">
+                    <div className="mx-auto max-w-7xl text-center">
 
                         <motion.div
                             initial={{ opacity: 0, y: 40 }}
                             whileInView={{ opacity: 1, y: 0 }}
                             transition={{ duration: 0.7 }}
+
                         >
 
+                            {/* BADGE */}
                             <span className="inline-flex items-center rounded-full border border-cyan-500/20 bg-cyan-500/10 px-5 py-2 text-sm font-semibold text-cyan-700 backdrop-blur-xl">
                                 Data Protection & Privacy
                             </span>
 
+                            {/* TITLE */}
                             <h1 className="mt-6 text-5xl font-black leading-tight text-gray-900 md:text-7xl">
                                 Privacy
                                 <span className="bg-gradient-to-r from-cyan-600 to-blue-700 bg-clip-text text-transparent">
-                                    {" "}
-                                    Policy
+                                    {" "}Policy
                                 </span>
                             </h1>
 
-                            <p className="mx-auto mt-6 max-w-3xl text-lg leading-8 text-gray-600">
-                                Your privacy matters to us. This Privacy Policy
-                                explains how G Tech Web Marketing Pvt. Ltd.
-                                collects, uses, stores, and protects your
-                                information while using our communication and
-                                digital services.
-                            </p>
+                            {/* DESCRIPTION BOX */}
+                            <div className="mt-3 p-8 ">
+
+                                <p className="text-gray-700 text-[15px] leading-8 text-center">
+                                    As a process of this business, users/members are required to share personal details for registration and account activation with BULKSMSSHOP. We may collect personal information and documents for service delivery and account management.
+
+                                    <br /><br />
+
+                                    We update users via SMS or email regarding account activity, TRAI notices, and operator updates. Our team may access accounts for support, delivery checks, and accounting purposes.
+
+                                    <br /><br />
+
+                                    Users can request updates via email at <b>info@bulksmsshop.in</b>. We use security measures to protect user data and prevent unauthorized access.
+
+                                    <br /><br />
+
+                                    Users must report any suspicious activity immediately. This Privacy Policy may be updated anytime without prior notice, so users should review it regularly.
+                                </p>
+
+                            </div>
 
                         </motion.div>
 
@@ -192,91 +207,50 @@ export default function PrivacyPolicy() {
 
                 </section>
 
-                {/* CONTENT */}
-                <section className="relative z-10 px-4 py-24">
 
-                    <div className="mx-auto max-w-7xl">
+                {/* LEGAL & POLICY CONTENT */}
+                <section className="relative z-10 px-4 py-20">
 
-                        <div className="grid gap-8 md:grid-cols-2 xl:grid-cols-3">
+                    <div className="mx-auto max-w-7xl space-y-10">
 
-                            {sections.map((item, index) => (
-                                <motion.div
-                                    key={index}
-                                    initial={{ opacity: 0, y: 40 }}
-                                    whileInView={{ opacity: 1, y: 0 }}
-                                    transition={{
-                                        duration: 0.5,
-                                        delay: index*0.1,
-                                    }}
-                                    whileHover={{
-                                        y: -10,
-                                        scale: 1.02,
-                                    }}
-                                    className="group relative overflow-hidden rounded-[32px] border border-black/5 bg-white/70 p-8 backdrop-blur-2xl shadow-[0_10px_60px_rgba(0,0,0,0.08)] transition-all duration-500 hover:border-cyan-500/20 hover:bg-white"
-                                >
 
-                                    {/* HOVER GLOW */}
-                                    <div className="absolute inset-0 bg-gradient-to-br from-cyan-100/40 to-blue-100/40 opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
-
-                                    {/* ICON */}
-                                    <div className="relative z-10 flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-r from-cyan-500 to-blue-600 text-white shadow-[0_10px_40px_rgba(0,0,0,0.15)]">
-                                        {item.icon}
-                                    </div>
-
-                                    {/* TITLE */}
-                                    <h3 className="relative z-10 mt-6 text-2xl font-bold text-gray-900">
-                                        {item.title}
-                                    </h3>
-
-                                    {/* TEXT */}
-                                    <p className="relative z-10 mt-4 text-[15px] leading-7 text-gray-600">
-                                        {item.content}
-                                    </p>
-
-                                </motion.div>
-                            ))}
-
-                        </div>
-
-                        {/* NOTICE SECTION */}
+                        {/* REFUND POLICY */}
                         <motion.div
-                            initial={{ opacity: 0, y: 50 }}
+                            initial={{ opacity: 0, y: 40 }}
                             whileInView={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.7 }}
-                            className="relative mt-20 overflow-hidden rounded-[40px] border border-black/5 bg-gradient-to-r from-cyan-50 to-blue-50 p-10 shadow-[0_10px_60px_rgba(0,0,0,0.08)]"
+                            transition={{ duration: 0.6 }}
+                            className="rounded-[30px] border border-black/5 bg-gradient-to-r from-cyan-50 to-blue-50 p-10 "
                         >
-
-                            {/* INNER GLOW */}
-                            <div className="absolute -top-20 -right-20 h-60 w-60 rounded-full bg-cyan-300/20 blur-[100px]" />
-
-                            <h2 className="relative z-10 text-4xl font-black text-gray-900">
-                                Your Privacy Matters
+                            <h2 className="text-3xl font-black text-gray-900">
+                                Refund & Cancellation Policy
                             </h2>
 
-                            <p className="relative z-10 mt-6 text-lg leading-8 text-gray-600">
-                                We are committed to protecting customer data and
-                                maintaining transparency in how information is
-                                handled. By using our services, you consent to
-                                the collection and use of information as
-                                described in this Privacy Policy.
+                            <p className="mt-6 text-gray-700 leading-8 text-[15px]">
+                                Before starting any relationship with us we advise you to test our services. We do not offer any refund once the transaction has been completed unless agreed by the Company. If approved, refunds will be processed within 60–90 days. Deduction includes monthly fee (pro-rata), SMS charges, and 15% processing charges.
                             </p>
+                        </motion.div>
 
-                            <div className="relative z-10 mt-10 flex flex-wrap gap-4">
+                        {/* LEGAL INFO */}
+                        <motion.div
+                            initial={{ opacity: 0, y: 40 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            transition={{ duration: 0.6 }}
+                            className="rounded-[30px] border border-black/5 bg-gradient-to-r from-cyan-50 to-blue-50 p-10 "
 
-                                <div className="rounded-2xl border border-cyan-400/20 bg-cyan-400/10 px-5 py-3 text-sm font-semibold text-cyan-700">
-                                    Secure Platform
-                                </div>
+                        >
+                            <h2 className="text-3xl font-black text-gray-900">
+                                Company Legal Information
+                            </h2>
 
-                                <div className="rounded-2xl border border-blue-400/20 bg-blue-400/10 px-5 py-3 text-sm font-semibold text-blue-700">
-                                    Encrypted Data
-                                </div>
-
-                                <div className="rounded-2xl border border-green-400/20 bg-green-400/10 px-5 py-3 text-sm font-semibold text-green-700">
-                                    Trusted Services
-                                </div>
-
+                            <div className="mt-6 space-y-2 text-gray-700 text-[15px] leading-7">
+                                <p><b>Company:</b> GTECH WEB MARKETING PRIVATE LIMITED</p>
+                                <p><b>CIN:</b> U72300DL2009PTC197279</p>
+                                <p><b>Year of Incorporation:</b> 2009</p>
+                                <p><b>PAN:</b> AADCG6248E</p>
+                                <p><b>GST:</b> 07AADCG6248E2ZO</p>
+                                <p><b>MSME:</b> DL11D0010592</p>
+                                <p><b>Telemarketer ID:</b> 110200001281 (SMS DEALS INC.)</p>
                             </div>
-
                         </motion.div>
 
                     </div>

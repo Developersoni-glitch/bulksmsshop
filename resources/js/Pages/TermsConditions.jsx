@@ -11,7 +11,7 @@ import {
     CheckCircle2,
 } from "lucide-react";
 
-const sections=[
+const sections = [
     {
         icon: <ShieldCheck size={24} />,
         title: "Acceptable Usage",
@@ -54,6 +54,69 @@ const sections=[
         content:
             "All services are valid for a maximum of 365 days. Expired accounts may lose access to messages, logs, and remaining credits as per telecom policies.",
     },
+];
+
+const termsFullContent = [
+    {
+        title: "Terms Overview",
+        content:
+            "The Terms & Conditions specifies the actions permitted by Company to its users of our services, including SMS and other services which may be introduced in future. Company reserves the right to modify the policy at any time. All subscribers must follow acceptable usage policies as updated from time to time."
+    },
+    {
+        title: "Illegal Use",
+        content:
+            "Company services may only be used for lawful purposes. Transmission or storage of illegal, copyrighted, defamatory, obscene, or unauthorized material is strictly prohibited."
+    },
+    {
+        title: "Subscriber Conduct",
+        content:
+            "Subscribers must not transmit unlawful, abusive, threatening, defamatory, obscene, or infringing content. Any misuse or spam activity is strictly prohibited. Users are responsible for all content shared via the platform."
+    },
+    {
+        title: "System & Network Security",
+        content:
+            "Unauthorized access, hacking attempts, scanning, interference, viruses, or system abuse is strictly prohibited. Such actions may lead to legal consequences and account termination."
+    },
+    {
+        title: "Indemnification",
+        content:
+            "Subscribers agree to indemnify and hold harmless the Company from any claims, damages, or legal issues arising from misuse of services."
+    },
+    {
+        title: "SMS Policy",
+        content:
+            "Unsolicited SMS, spam messages, fake sender IDs, and violation of TRAI rules are strictly prohibited. Users must comply with IT Act 2000 and telecom regulations."
+    },
+    {
+        title: "Service Responsibility",
+        content:
+            "Company is not responsible for delivery delays, message failures, internet issues, server problems, or external network interruptions."
+    },
+    {
+        title: "Cost & Billing Policy",
+        content:
+            "Users are charged per SMS as per agreed rates plus applicable taxes. Billing is based on SMS delivery reports. GST and telecom charges may apply."
+    },
+    {
+        title: "Refund Policy",
+        content:
+            "No refund is provided once services are activated unless approved by the Company. Approved refunds may take 60–90 days after request."
+    },
+    {
+        title: "Account Validity",
+        content:
+            "All services are valid for 365 days. After expiry, services, logs, and credits will be permanently deactivated."
+    },
+    {
+        title: "Termination Policy",
+        content:
+            "Company reserves the right to suspend or terminate accounts for violation of terms, spam activity, or illegal usage without prior notice."
+    },
+    {
+        title: "Legal Compliance",
+        content:
+            "Users must comply with all applicable Indian laws, TRAI regulations, and IT Act 2000. Any violation is solely the user's responsibility."
+    }
 ];
 
 export default function TermsConditions() {
@@ -181,10 +244,7 @@ export default function TermsConditions() {
                             </h1>
 
                             <p className="mx-auto mt-6 max-w-3xl text-lg leading-8 text-gray-600">
-                                These Terms & Conditions govern the use of our
-                                services, messaging platform, digital
-                                communication tools, and all related products
-                                provided by G Tech Web Marketing Pvt. Ltd.
+                                These Terms & Conditions govern the purchase and use of our Bulk SMS services. By accessing or using our messaging platform, communication tools, and related services, you agree to comply with the terms outlined herein.
                             </p>
 
                         </motion.div>
@@ -193,91 +253,26 @@ export default function TermsConditions() {
 
                 </section>
 
-                {/* CONTENT */}
-                <section className="relative z-10 px-4 py-24">
+                {/* FULL TERMS CONTENT */}
+                <section className="mt-20 grid gap-8 md:grid-cols-2 max-w-7xl mx-auto">
 
-                    <div className="mx-auto max-w-7xl">
-
-                        <div className="grid gap-8 md:grid-cols-2 xl:grid-cols-3">
-
-                            {sections.map((item, index) => (
-                                <motion.div
-                                    key={index}
-                                    initial={{ opacity: 0, y: 40 }}
-                                    whileInView={{ opacity: 1, y: 0 }}
-                                    transition={{
-                                        duration: 0.5,
-                                        delay: index*0.1,
-                                    }}
-                                    whileHover={{
-                                        y: -10,
-                                    }}
-                                    className="group relative overflow-hidden rounded-[32px] border border-black/5 bg-white/70 p-8 backdrop-blur-2xl shadow-[0_10px_60px_rgba(0,0,0,0.08)] transition-all duration-500 hover:border-cyan-500/20 hover:bg-white"
-                                >
-
-                                    {/* GLOW */}
-                                    <div className="absolute inset-0 bg-gradient-to-br from-cyan-100/40 to-blue-100/40 opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
-
-                                    {/* ICON */}
-                                    <div className="relative z-10 flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-r from-cyan-500 to-blue-600 text-white shadow-[0_10px_40px_rgba(0,0,0,0.15)]">
-                                        {item.icon}
-                                    </div>
-
-                                    {/* TITLE */}
-                                    <h3 className="relative z-10 mt-6 text-2xl font-bold text-gray-900">
-                                        {item.title}
-                                    </h3>
-
-                                    {/* TEXT */}
-                                    <p className="relative z-10 mt-4 text-[15px] leading-7 text-gray-600">
-                                        {item.content}
-                                    </p>
-
-                                </motion.div>
-                            ))}
-
-                        </div>
-
-                        {/* IMPORTANT NOTICE */}
+                    {termsFullContent.map((item, index) => (
                         <motion.div
-                            initial={{ opacity: 0, y: 50 }}
+                            key={index}
+                            initial={{ opacity: 0, y: 40 }}
                             whileInView={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.7 }}
-                            className="mt-20 rounded-[40px] border border-black/5 bg-gradient-to-r from-cyan-50 to-blue-50 p-10 shadow-[0_10px_60px_rgba(0,0,0,0.08)]"
+                            transition={{ duration: 0.5, delay: index * 0.1 }}
+                            className="rounded-[28px] border border-black/5 bg-white/70 p-8 shadow-lg backdrop-blur-xl mb-8"
                         >
+                            <h3 className="text-xl font-bold text-gray-900">
+                                {item.title}
+                            </h3>
 
-                            <h2 className="text-4xl font-black text-gray-900">
-                                Important Notice
-                            </h2>
-
-                            <p className="mt-6 text-lg leading-8 text-gray-600">
-                                By using our services, you acknowledge and agree
-                                to comply with all applicable telecom
-                                regulations, messaging guidelines, and company
-                                policies. Any misuse of the platform may result
-                                in suspension or permanent termination of
-                                services without prior notice.
+                            <p className="mt-4 text-[15px] leading-7 text-gray-600">
+                                {item.content}
                             </p>
-
-                            <div className="mt-10 flex flex-wrap gap-4">
-
-                                <div className="rounded-2xl border border-cyan-400/20 bg-cyan-400/10 px-5 py-3 text-sm font-semibold text-cyan-700">
-                                    TRAI Compliant
-                                </div>
-
-                                <div className="rounded-2xl border border-blue-400/20 bg-blue-400/10 px-5 py-3 text-sm font-semibold text-blue-700">
-                                    Secure Messaging
-                                </div>
-
-                                <div className="rounded-2xl border border-green-400/20 bg-green-400/10 px-5 py-3 text-sm font-semibold text-green-700">
-                                    Data Protection
-                                </div>
-
-                            </div>
-
                         </motion.div>
-
-                    </div>
+                    ))}
 
                 </section>
 
