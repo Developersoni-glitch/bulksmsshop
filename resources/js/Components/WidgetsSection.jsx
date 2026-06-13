@@ -50,7 +50,7 @@ export default function StatsSection() {
     ];
 
     return (
-        <section className="relative sm:py-24 px-4 overflow-hidden bg-white">
+        <section className="relative sm:pb-20 sm:pt-18  px-4 overflow-hidden bg-white">
 
             {/* BACKGROUND LAYERS */}
             <div className="absolute inset-0">

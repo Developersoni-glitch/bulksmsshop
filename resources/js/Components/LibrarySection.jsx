@@ -31,19 +31,19 @@ const channels = [
     {
       icon: FaSms,
       link: "/promotional-sms",
-      sound: "/assets/sound/sms.mp3",
+      sound: "/assets/sound/1.mp3",
     },
 
        {
       icon: FaGoogle,
       link: "/rcs-business-messaging",
-      sound: "/assets/sound/what.mp3",
+      sound: "/assets/sound/2.mp3",
     },
 
    {
       icon: FaWhatsapp,
       link: "/whatsapp-business-api",
-       sound: "/assets/sound/what.mp3",
+       sound: "/assets/sound/3.mp3",
     },
  
   ],
@@ -53,19 +53,19 @@ const channels = [
       {
       icon: Phone,
       link: "/toll-free-number",
-        sound: "/assets/sound/what.mp3",
+        sound: "/assets/sound/4.mp3",
     },
 
          {
       icon: Mic,
       link: "/voice-call",
-        sound: "/assets/sound/what.mp3",
+        sound: "/assets/sound/5.mp3",
     },
 
         {
       icon: PhoneMissed,
       link: "/miss-call",
-       sound: "/assets/sound/button-5.mp3",
+       sound: "/assets/sound/6.mp3",
     },
 
   ],

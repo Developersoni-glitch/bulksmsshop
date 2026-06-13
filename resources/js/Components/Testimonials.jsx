@@ -42,10 +42,9 @@ export default function Testimonials() {
             },
             ];
     return (
-        <section className="relative py-24 overflow-hidden bg-white">
+        <section className="relative py-20 overflow-hidden bg-white">
 
-         
-
+        
             {/* BOTTOM SMOOTH WAVE BLEND */}
             <div className="absolute bottom-0 left-0 w-full overflow-hidden leading-none">
                 <svg
