@@ -36,7 +36,7 @@ export default function ProductSlider() {
         },
         {
             title: "Toll Free Number",
-            img: "/assets/img/toll-number.png",
+             img: "/assets/img/services/toll free.png",
             desc: "A toll free number is a telephone number that does not cost the person making the call. The recipient of the call usually a business or customer care pays for the call received.it is beneficial for long distance",
             link: "/toll-free-number"
         },
@@ -56,14 +56,14 @@ export default function ProductSlider() {
 
         {
             title: "WhatsApp Business API",
-            img: "https://www.pinnacle.in/wp-content/uploads/2022/05/whatsapp-blue.svg",
+            img: "/assets/img/services/Whatsapp business api.png",
             desc: "A user should 1st consent to receive messages in WhatsApp by opting into them via a 3rd party channel. this will be any channel your business uses to speak with individuals nowadays",
             link: "/whatsapp-business-api-solution"
         },
 
         {
             title: "RCS Business Messaging",
-            img: "/assets/img/RCS.png",
+            img: "/assets/img/services/RCS Business MEssaging.png",
             desc: "RCS (Rich Communication Services) is the next evolution of SMS. It enables businesses to send interactive messages including images, videos, buttons, and real-time updates",
             link: "/rcs-business-messaging"
         },
