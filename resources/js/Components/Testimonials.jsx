@@ -105,7 +105,7 @@ export default function Testimonials() {
                                         }`}>
 
                                         {/* CARD */}
-                                        <div className="relative bg-white rounded-3xl shadow-xl p-8 text-center border border-gray-100 hover:shadow-2xl transition">
+                                        <div className="mb-6 relative bg-white rounded-3xl shadow-xl p-8 text-center border border-gray-100 hover:shadow-2xl transition">
 
                                             <Quote className="absolute top-6 right-6 text-blue-100 w-10 h-10" />
 

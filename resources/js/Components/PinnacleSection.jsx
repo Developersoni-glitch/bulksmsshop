@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 export default function PinnacleSection() {
     const letters = "sations".split("");
     return (
-        <section className="relative pt-32 pb-24 px-4 bg-white overflow-hidden">
+        <section className="relative pt-6 pb-24 px-4 bg-white overflow-hidden">
 
             {/* TOP BLENDED BACKGROUND */}
             <div className="absolute inset-0">
@@ -25,57 +25,43 @@ export default function PinnacleSection() {
             <div className="absolute -bottom-24 -left-24 w-96 h-96 bg-indigo-300/20 blur-3xl rounded-full animate-pulse" />
 
             {/* CONTENT */}
-            <div className="max-w-7xl mx-auto relative z-10">
+            <div className="max-w-7xl mx-auto relative z-10 pt-8">
 
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-14 items-center">
-
                     {/* LEFT CONTENT */}
                     <div className="text-center lg:text-left">
-{/* 
-                <h1 className="text-5xl md:text-7xl font-black leading-tight text-slate-900">
-                    Turn Conver
 
-                    {letters.map((letter, index) => (
-                        <motion.span
-                            key={index}
-                            className="inline-block bg-gradient-to-r from-cyan-500 to-blue-600 bg-clip-text text-transparent"
-                            animate={{
-                                y: [0, -12, 0],
-                                scale: [1, 1.15, 1],
-                            }}
-                            transition={{
-                                duration: 1.2,
-                                delay: index * 0.1,
-                                repeat: Infinity,
-                                repeatDelay: 0.5,
-                            }}
-                        >
-                            {letter}
-                        </motion.span>
-                    ))}
+                        {/* IMAGE + WITH (responsive stack) */}
+                        <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
 
-                    {" "}Into Conversions
-                </h1> */}
+                            <img
+                                src="/assets/img/converstion.png"
+                                className="w-[200px] sm:w-[240px] md:w-[270px] object-contain"
+                                alt="conversion"
+                            />
 
-                        <img src="/assets/img/converstion.png" className="w-[270px]"  />
-                        <h2 className="text-3xl md:text-[34px] font-bold text-gray-900 leading-tight">
-                          {/* Turn Conversations Into Conversions{" "} */}
-                        
-                            
-                            <span className="text-3xlmd:text-5xl bg-gradient-to-r from-blue-500 to-indigo-600 text-transparent bg-clip-text font-extrabold">
+                            <span className="text-4xl sm:text-6xl md:text-6xl bg-gradient-to-r from-blue-500 to-indigo-600 text-transparent bg-clip-text font-extrabold">
+                                With
+                            </span>
+
+                        </div>
+
+                        {/* TITLE */}
+                       <span className="text-3xl md:text-[58px] mt-3  bg-gradient-to-r from-blue-500 to-indigo-600 text-transparent bg-clip-text font-extrabold">
                                 Bulk SMS Shop
                             </span>
-                        </h2>
 
+                        {/* PARAGRAPH */}
                         <p className="mt-6 text-lg font-medium text-gray-600">
                             Reliable messaging solutions designed to help businesses connect faster, engage better, and grow smarter.
                         </p>
 
                         <p className="mt-3 text-gray-500 leading-relaxed max-w-xl mx-auto lg:mx-0">
-                         Bulk SMS Shop empowers brands with advanced communication tools including Bulk SMS, OTP SMS, WhatsApp API, RCS Messaging, and marketing automation solutions - all built to improve customer engagement and business performance.
+                            Bulk SMS Shop empowers brands with advanced communication tools including Bulk SMS, OTP SMS, WhatsApp API, RCS Messaging, and marketing automation solutions - all built to improve customer engagement and business performance.
                         </p>
 
-                        <div className="mt-4">
+                        {/* BUTTON */}
+                        <div className="mt-6">
                             <Link
                                 href="/about-us"
                                 className="inline-flex items-center gap-2 px-7 py-3 rounded-xl bg-black text-white font-semibold hover:bg-blue-600 transition"

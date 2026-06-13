@@ -37,7 +37,7 @@ export default function DigitalizationOfDocument() {
     ];
 
     return (
-        <PageLayout title="Digitalization of Document">
+        <PageLayout title="Digitalization of Document - BULK SMS SHOP">
 
             {/* HERO SECTION */}
             <section className="py-20 bg-gradient-to-br from-blue-50 via-white to-indigo-50">

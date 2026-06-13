@@ -124,7 +124,7 @@ export default function TeamsSection() {
                         <SwiperSlide key={i}>
                             <motion.div
                                 whileHover={{ y: -10 }}
-                                className="group bg-white/90 backdrop-blur-xl border border-white/40 rounded-3xl overflow-hidden shadow-md hover:shadow-2xl transition h-full"
+                                className="my-8 group bg-white/90 backdrop-blur-xl border border-white/40 rounded-3xl overflow-hidden shadow-md hover:shadow-2xl transition h-full"
                             >
                                 {/* IMAGE */}
                                 <div className="h-44 overflow-hidden">

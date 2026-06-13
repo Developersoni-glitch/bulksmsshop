@@ -57,7 +57,7 @@ export default function Frequently() {
             </div>
 
             {/* CONTENT */}
-            <div className="max-w-4xl mx-auto relative z-20">
+            <div className="max-w-7xl mx-auto relative z-20">
 
                 {/* HEADING */}
                 <div className="text-center mb-16">

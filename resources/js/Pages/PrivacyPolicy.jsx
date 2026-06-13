@@ -58,7 +58,7 @@ const sections=[
 
 export default function PrivacyPolicy() {
     return (
-        <PageLayout title="Privacy Policy">
+        <PageLayout title="Privacy Policy - BULK SMS SHOP">
 
             <div className="relative overflow-hidden bg-white text-gray-900">
 

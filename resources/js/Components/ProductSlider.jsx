@@ -23,7 +23,7 @@ export default function ProductSlider() {
 
         {
             title: "International SMS",
-            img: "/assets/img/text-message.png",
+            img: "/assets/img/services/international sms.png",
             desc: "International SMS is the best way to send and receive instant , reliable communication from your overseas clients. We send International SMS to countries world wide. SMS knows no bound",
             link: "/international-sms"
         },
@@ -128,7 +128,7 @@ export default function ProductSlider() {
                                 w-full h-[460px] p-6 rounded-3xl
                                 bg-white border border-gray-100
                                 shadow-sm hover:shadow-xl
-                                transition-all duration-500"
+                                transition-all duration-500 mb-8"
                             >
 
                                 {/* ICON */}

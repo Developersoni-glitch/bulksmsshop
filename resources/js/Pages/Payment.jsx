@@ -1,4 +1,4 @@
-import React from "react";
+import { useEffect } from "react";
 import PageLayout from "@/Components/PageLayout";
 import { motion } from "framer-motion";
 
@@ -21,7 +21,7 @@ import {
     Sparkles,
 } from "lucide-react";
 
-const paymentMethods=[
+const paymentMethods = [
     {
         icon: <Wallet size={32} />,
         title: "UPI Payment",
@@ -47,7 +47,7 @@ const paymentMethods=[
     },
 ];
 
-const bankDetails=[
+const bankDetails = [
     {
         label: "Company Name",
         value: "G Tech Web Marketing Pvt. Ltd.",
@@ -74,7 +74,7 @@ const bankDetails=[
     },
 ];
 
-const features=[
+const features = [
     {
         icon: <ShieldCheck size={28} />,
         title: "100% Secure Transactions",
@@ -138,14 +138,48 @@ const features=[
 //     },
 // ];
 
-const Payment=() => {
+const Payment = () => {
+
+useEffect(() => {
+    const form = document.getElementById("razorpay-payment-form");
+
+    if (!form) return;
+
+    if (form.children.length > 0) return;
+
+    const script = document.createElement("script");
+    script.src = "https://checkout.razorpay.com/v1/payment-button.js";
+    script.async = true;
+    script.setAttribute(
+        "data-payment_button_id",
+        "pl_H4iRMdd2kYcI31"
+    );
+
+    form.appendChild(script);
+
+    return () => {
+        form.innerHTML = "";
+    };
+}, []);
+
+
+const openRazorpay = () => {
+    const razorpayBtn = document.querySelector(
+        "#razorpay-payment-form .razorpay-payment-button"
+    );
+
+    if (razorpayBtn) {
+        razorpayBtn.click();
+    }
+};
+
     return (
-        <PageLayout title="Payment">
+        <PageLayout title="Payment - BULK SMS SHOP">
 
             <div className="bg-white overflow-hidden">
 
                 {/* HERO SECTION */}
-                <section className="relative overflow-hidden py-24 lg:py-32">
+                <section className="relative overflow-hidden py-24 ">
 
                     {/* BACKGROUND */}
                     <div className="absolute inset-0 overflow-hidden">
@@ -299,7 +333,7 @@ const Payment=() => {
                 </section> */}
 
                 {/* ABOUT PAYMENT SECTION */}
-                <section className="pb-8 bg-white">
+                <section className="pb-8 bg-white py-10">
 
                     <div className="max-w-7xl mx-auto px-6">
 
@@ -318,7 +352,7 @@ const Payment=() => {
                                     Why Choose Our Payment System
                                 </div>
 
-                                <h2 className="text-4xl lg:text-5xl font-black text-gray-900 leading-tight">
+                                <h2 className="text-4xl lg:text-5xl font-black text-gray-900 leading-tight mt-6">
                                     Smart & Secure
                                     <span className="block text-blue-600">
                                         Payment Platform
@@ -364,29 +398,29 @@ const Payment=() => {
                                 </div> */}
 
 
-                                 <div className=" rounded-[40px] overflow-hidden border border-gray-200 bg-white p-5 shadow-[0_20px_80px_rgba(0,0,0,0.08)]">
+                                <div className="mt-[55px] rounded-[40px] overflow-hidden border border-gray-200 bg-white p-5 shadow-[0_20px_80px_rgba(0,0,0,0.08)]">
 
-                                <img
-                                    src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?q=80&w=1400&auto=format&fit=crop"
-                                    alt="Online Payment"
-                                    className="rounded-[30px] w-full h-[650px] object-cover"
-                                />
+                                    <img
+                                        src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?q=80&w=1400&auto=format&fit=crop"
+                                        alt="Online Payment"
+                                        className="rounded-[30px] w-full h-[650px] object-cover"
+                                    />
 
-                            </div>
+                                </div>
 
 
 
                             </motion.div>
 
                             {/* RIGHT */}
-                            <div className="grid gap-6">
+                            <div className="grid gap-3">
 
                                 {features.map((item, index) => (
                                     <motion.div
                                         key={index}
                                         initial={{ opacity: 0, y: 40 }}
                                         whileInView={{ opacity: 1, y: 0 }}
-                                        transition={{ delay: index*0.15 }}
+                                        transition={{ delay: index * 0.15 }}
                                         viewport={{ once: true }}
                                         whileHover={{ y: -6 }}
                                         className="bg-white border border-gray-200 rounded-[32px] p-8 shadow-lg"
@@ -440,14 +474,14 @@ const Payment=() => {
 
                         </div>
 
-                        <div className="grid md:grid-cols-2 gap-8 mt-20">
+                        <div className="grid md:grid-cols-4 gap-8 mt-20">
 
                             {paymentMethods.map((item, index) => (
                                 <motion.div
                                     key={index}
                                     initial={{ opacity: 0, y: 40 }}
                                     whileInView={{ opacity: 1, y: 0 }}
-                                    transition={{ delay: index*0.1 }}
+                                    transition={{ delay: index * 0.1 }}
                                     viewport={{ once: true }}
                                     whileHover={{ y: -8 }}
                                     className="group relative bg-white rounded-[32px] border border-gray-200 p-10 overflow-hidden shadow-lg"
@@ -461,7 +495,7 @@ const Payment=() => {
                                             {item.icon}
                                         </div>
 
-                                        <h3 className="mt-8 text-3xl font-black text-gray-900">
+                                        <h3 className="mt-8 text-2xl font-black text-gray-900">
                                             {item.title}
                                         </h3>
 
@@ -480,6 +514,28 @@ const Payment=() => {
                             ))}
 
                         </div>
+
+                    </div>
+
+                </section>
+
+                {/* ONLINE PAYMENT OPTION */}
+                <section className="py-24 bg-[#f5f5f5] ">
+
+                    <div className="max-w-5xl mx-auto px-6 text-center">
+
+                        <h2 className="text-4xl md:text-6xl font-bold text-[#2c3e68]">
+                            Online Payment Option
+                        </h2>
+
+                     
+                    <div className="mt-16 flex justify-center">
+
+                        <div className="w-auto max-w-[300px]">
+                            <form id="razorpay-payment-form"></form>
+                        </div>
+
+                    </div>
 
                     </div>
 
@@ -610,7 +666,7 @@ const Payment=() => {
                         {/* RIGHT */}
                         <div className="relative">
 
-                            
+
                             <div className="bg-white rounded-[32px] overflow-hidden border border-gray-200 shadow-[0_20px_60px_rgba(0,0,0,0.08)] hover:shadow-[0_25px_80px_rgba(37,99,235,0.15)] transition-all duration-500">
 
                                 {/* Header */}
@@ -651,7 +707,7 @@ const Payment=() => {
 
                 </section>
 
-            
+
 
             </div>
 

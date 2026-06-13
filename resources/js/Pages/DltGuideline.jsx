@@ -33,7 +33,7 @@ const DltGuideline=() => {
     ];
 
     return (
-        <PageLayout title="DLT Guideline">
+        <PageLayout title="DLT Guideline - BULK SMS SHOP">
 
             {/* Hero Section */}
 

@@ -130,7 +130,7 @@ export default function RcsContentSections() {
                     >
                         <div className="absolute -inset-2  rounded-3xl opacity-20 blur-xl group-hover:opacity-40 transition-opacity" />
                         <img
-                            src="assets/img/RCS (2).png"
+                            src="assets/img/RCS (3).png"
                             className="relative rounded-2xl  w-full transition-transform duration-500 group-hover:scale-[1.02]"
                             alt="How RCS Works"
                         />

@@ -13,6 +13,7 @@ import {
     ArrowRight,
     Zap,
     Link2,
+    Calendar
 } from "lucide-react";
 
 export default function Integrations() {
@@ -63,7 +64,7 @@ const integrations = [
 ];
 
     return (
-        <PageLayout title="Integrations">
+        <PageLayout title="Integrations - BULK SMS SHOP">
 
 <section className="relative overflow-hidden bg-gradient-to-br from-[#e0fbfe] via-white to-[#dff7ff] py-24 lg:py-32">
 
@@ -334,6 +335,171 @@ const integrations = [
                     </div>
                 );
             })}
+
+        </div>
+
+    </div>
+
+</section>
+
+
+{/* Popular Use Cases */}
+<section className="py-24 bg-white">
+
+    <div className="max-w-7xl mx-auto px-4">
+
+        <div className="text-center mb-16">
+            <h2 className="text-4xl md:text-5xl font-bold text-slate-900">
+                Popular Use Cases
+            </h2>
+            <p className="mt-5 text-slate-600 max-w-2xl mx-auto">
+                Real-world automation scenarios you can implement instantly.
+            </p>
+        </div>
+
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+            {[
+                {
+                    title: "OTP Authentication",
+                    desc: "Send instant verification codes during login and registration.",
+                    icon: Phone,
+                },
+                {
+                    title: "Order Updates",
+                    desc: "Automatically notify customers about order confirmations, shipping, and delivery.",
+                    icon: ShoppingCart,
+                },
+                {
+                    title: "Appointment Reminders",
+                    desc: "Reduce no-shows with automated reminders.",
+                    icon: Calendar,
+                },
+                {
+                    title: "Lead Follow-Ups",
+                    desc: "Trigger messages instantly when a lead submits a form.",
+                    icon: Workflow,
+                },
+                {
+                    title: "Payment Alerts",
+                    desc: "Notify customers about invoices, due dates, and successful payments.",
+                    icon: CreditCard,
+                },
+                {
+                    title: "Customer Support Updates",
+                    desc: "Keep users informed about ticket status and resolutions.",
+                    icon: Mail,
+                },
+            ].map((item, i) => {
+                const Icon = item.icon;
+
+                return (
+                    <div
+                        key={i}
+                        className="p-8 rounded-2xl border bg-slate-50 hover:shadow-xl hover:-translate-y-1 transition"
+                    >
+
+                        <div className="flex items-center gap-3 mb-4">
+
+                            <div className="h-10 w-10 flex items-center justify-center rounded-xl bg-blue-100 text-blue-600">
+
+                                <Icon size={20} />
+
+                            </div>
+
+                            <h3 className="text-xl font-bold text-slate-900">
+                                {item.title}
+                            </h3>
+
+                        </div>
+
+                        <p className="text-slate-600">
+                            {item.desc}
+                        </p>
+
+                    </div>
+                );
+            })}
+
+        </div>
+
+    </div>
+
+</section>
+
+
+{/* Why Choose Us */}
+<section className="py-24 bg-gradient-to-br from-slate-50 to-white">
+
+    <div className="max-w-7xl mx-auto px-4 text-center">
+
+        <h2 className="text-4xl md:text-5xl font-bold text-slate-900">
+            Why Choose Us?
+        </h2>
+
+        <div className="mt-14 grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+
+            {[
+                "Enterprise-Grade Security",
+                "High Delivery Rates",
+                "Scalable Infrastructure",
+                "Dedicated Support Team",
+                "Easy Onboarding",
+                "Reliable Uptime",
+            ].map((item, i) => (
+                <div key={i} className="p-6 bg-white border rounded-2xl shadow-sm hover:shadow-md transition">
+                    <CheckCircle2 className="text-green-500 mx-auto mb-3" />
+                    <p className="font-semibold text-slate-800">{item}</p>
+                </div>
+            ))}
+
+        </div>
+
+    </div>
+
+</section>
+
+
+{/* FAQ Section */}
+<section className="py-24 bg-white">
+
+    <div className="max-w-7xl mx-auto">
+
+        <div className="text-center mb-14">
+            <h2 className="text-4xl md:text-5xl font-bold text-slate-900">
+                Frequently Asked Questions
+            </h2>
+        </div>
+
+        <div className="space-y-6">
+
+            {[
+                {
+                    q: "Do I need coding knowledge to use native integrations?",
+                    a: "Most integrations can be configured without extensive technical expertise."
+                },
+                {
+                    q: "Can I integrate multiple systems simultaneously?",
+                    a: "Yes, multiple business applications can be connected."
+                },
+                {
+                    q: "Do you provide API support?",
+                    a: "Yes, comprehensive APIs and documentation are available."
+                },
+                {
+                    q: "How secure are the integrations?",
+                    a: "All integrations use secure authentication and encrypted communication."
+                },
+                {
+                    q: "Can I automate OTP and transactional messages?",
+                    a: "Yes, automated workflows can be configured for both."
+                },
+            ].map((item, i) => (
+                <div key={i} className="border rounded-2xl p-6 bg-slate-50">
+                    <h3 className="font-bold text-slate-900">{item.q}</h3>
+                    <p className="mt-2 text-slate-600">{item.a}</p>
+                </div>
+            ))}
 
         </div>
 

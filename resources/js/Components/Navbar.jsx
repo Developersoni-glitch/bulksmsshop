@@ -155,8 +155,8 @@ export default function Navbar() {
                                 "/smtp-mail",
                                 "/whatsapp-business-api",
                                 "/qrcodes",
-                                "/miss-call"
-                                // "/affiliate-campaigns",
+                                "/miss-call",
+                                "/affiliate-campaigns",
                                 // "/e-commerce-seo",
                                 // "/sem-services",
                                 // "/smo-services",
@@ -637,7 +637,7 @@ export default function Navbar() {
                         </div>
                     </div>
 
-                    <Link href="/pricing" className={activeLink("/pricing")+" hover:bg-blue-50 text-gray-700 hover:text-blue-600"}>
+                    <Link href="/pricing" className={activeLink("/pricing")+"  text-gray-700 hover:text-blue-600"}>
                         Pricing
                     </Link>
 

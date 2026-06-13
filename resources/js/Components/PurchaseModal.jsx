@@ -298,9 +298,9 @@ export default function PurchaseModal({
                                 {plan?.title}
                             </h3>
 
-                            <p className="text-3xl font-bold text-blue-600 mt-2">
-                                {plan?.total}
-                            </p>
+                             <p className="text-3xl font-bold text-blue-600 mt-2">
+                            ₹{Number(plan?.total || 0).toLocaleString("en-IN")}
+                        </p>
                         </div>
 
                 <button

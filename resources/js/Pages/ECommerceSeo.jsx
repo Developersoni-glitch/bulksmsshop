@@ -112,7 +112,7 @@ function Counter({ end, suffix="", duration=2000 }) {
 
 export default function ECommerceSeo() {
     return (
-        <PageLayout title="E-Commerce SEO">
+        <PageLayout title="E-Commerce SEO - BULK SMS SHOP">
 
             <div className="relative overflow-hidden bg-white text-gray-900">
 

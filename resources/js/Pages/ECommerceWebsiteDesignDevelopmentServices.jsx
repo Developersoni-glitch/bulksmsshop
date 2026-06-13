@@ -37,7 +37,7 @@ export default function ECommerceWebsiteDesignDevelopmentServices() {
     ];
 
     return (
-        <PageLayout title="E-Commerce Website Design & Development">
+        <PageLayout title="E-Commerce Website Design & Development - BULK SMS SHOP">
 
             {/* HERO */}
             <section className="py-20 bg-gradient-to-br from-blue-600 to-indigo-600 text-white text-center">

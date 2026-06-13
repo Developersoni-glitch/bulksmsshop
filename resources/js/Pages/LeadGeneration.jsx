@@ -158,7 +158,7 @@ const features = [
 
 
   return (
-    <PageLayout title="Cost Per Lead, Business Leads, Verified Leads">
+    <PageLayout title="Cost Per Lead, Business Leads, Verified Leads - BULK SMS SHOP">
 
       {/* HERO SECTION */}
       <section className="relative overflow-hidden bg-white py-24 lg:py-32">

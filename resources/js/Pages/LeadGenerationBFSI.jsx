@@ -97,7 +97,7 @@ function Counter({ end, suffix="", duration=2000 }) {
 
 export default function LeadGenerationBFSI() {
     return (
-        <PageLayout title="Lead Generation BFSI CPA CPL">
+        <PageLayout title="Lead Generation BFSI CPA CPL - BULK SMS SHOP">
 
             <div className="relative overflow-hidden bg-white text-gray-900">
 

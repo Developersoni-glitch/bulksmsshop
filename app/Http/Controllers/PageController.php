@@ -43,7 +43,7 @@ public function SubmitContact(Request $request)
         ]);
 
         // Admin mail
-        Mail::to('ravi982134@gmail.com')
+        Mail::to('info@bulksmsshop.in')
             ->send(new ContactInquiryMail([
                 'name' => $request->name,
                 'mobile_no' => $request->mobile_no,

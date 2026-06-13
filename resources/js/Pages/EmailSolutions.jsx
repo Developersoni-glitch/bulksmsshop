@@ -45,7 +45,7 @@ export default function EmailSolutions() {
    
 
     return (
-        <PageLayout title="Email Solutions">
+        <PageLayout title="Email Solutions - BULK SMS SHOP">
 
             <ParticleHero />
 

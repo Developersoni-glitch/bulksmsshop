@@ -21,9 +21,11 @@ import {
     User,
      Calendar,
     Link,
+    Flag
 
 
 } from "lucide-react";
+
 
 
 
@@ -120,7 +122,7 @@ export default function InternationalSMS() {
 
 
   return (
-    <PageLayout title="International SMS">
+    <PageLayout title="International SMS - BULK SMS SHOP">
 
       {/* HERO SECTION */}
       <section className="relative overflow-hidden bg-white py-24 lg:py-32">
@@ -339,6 +341,67 @@ export default function InternationalSMS() {
                         </div>
 
                       </section>
+
+
+                      {/* Supported Countries */}
+<section className="py-24 bg-white">
+
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <div className="text-center">
+
+            <span className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-cyan-50 text-cyan-700 font-medium">
+                <Flag size={16} />
+                Global Coverage
+            </span>
+
+            <h2 className="mt-6 text-4xl lg:text-6xl font-black text-gray-900">
+                Countries We Support
+            </h2>
+
+            <p className="mt-4 text-gray-600 max-w-3xl mx-auto">
+                Reach customers across the globe with our reliable International SMS network.
+            </p>
+
+        </div>
+
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6 mt-16">
+
+            {[
+                "United States",
+                "United Kingdom",
+                "Canada",
+                "Australia",
+                "Singapore",
+                "UAE",
+                "Saudi Arabia",
+                "Qatar",
+                "Kuwait",
+                "Oman",
+                "Germany",
+                "France",
+                "Italy",
+                "Malaysia",
+                "Thailand",
+                "South Africa",
+                "New Zealand",
+                "Indonesia",
+                "Philippines",
+                "Nepal",
+            ].map((country, index) => (
+                <div
+                    key={index}
+                    className="bg-gray-50 border border-gray-200 rounded-2xl p-5 text-center font-semibold text-gray-700 hover:border-cyan-300 hover:shadow-lg transition-all duration-300"
+                >
+                    {country}
+                </div>
+            ))}
+
+        </div>
+
+    </div>
+
+</section>
 
 
 

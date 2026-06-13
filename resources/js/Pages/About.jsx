@@ -143,7 +143,7 @@ if (
     ];
 
     return (
-        <PageLayout title="About Us">
+        <PageLayout title="About Us - BULK SMS SHOP">
             {/* HERO SECTION */}
             <section className="relative overflow-hidden bg-white py-24 lg:py-32">
                 {/* BG */}

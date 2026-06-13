@@ -137,7 +137,7 @@ const { data, setData, post, processing, errors, reset } = useForm({
   }, [flash]);
 
   return (
-    <PageLayout title="Contact Us">
+    <PageLayout title="Contact Us - BULK SMS SHOP">
 
       {/* HERO */}
       <section className="relative overflow-hidden bg-white py-24 lg:py-32">
