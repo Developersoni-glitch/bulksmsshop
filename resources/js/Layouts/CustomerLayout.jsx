@@ -10,11 +10,11 @@ import {
 } from "lucide-react";
 
 export default function CustomerLayout({ children, title }) {
-    const { url } = usePage();
-        const { auth } = usePage().props;
+    const { url }=usePage();
+    const { auth }=usePage().props;
 
 
-    const menus = [
+    const menus=[
         {
             name: "Dashboard",
             href: "/dashboard",
@@ -35,7 +35,7 @@ export default function CustomerLayout({ children, title }) {
             href: "/billing",
             icon: CreditCard,
         },
-        
+
     ];
 
     return (
@@ -49,19 +49,31 @@ export default function CustomerLayout({ children, title }) {
                         {/* User Card */}
                         <div className="bg-gradient-to-r from-indigo-600 to-blue-600 p-6 text-white">
                             <div className="flex items-center gap-4">
-                        <div className="flex h-14 w-14 items-center justify-center rounded-full bg-white/20 text-xl font-bold">
-                            {auth?.user.name.charAt(0).toUpperCase()}
-                        </div>
-
-                        <div>
-                            <h3 className="font-semibold">
-                                {auth?.user.name}
-                            </h3>
-                            <p className="text-sm text-white/80">
-                                {auth?.user.email}
-                            </p>
-                        </div>
-                    </div>
+                                <div className="h-14 w-14 rounded-full overflow-hidden border-2 border-white/30">
+                                    {auth?.user?.profile_pic? (
+                                        <img
+                                            src={`/storage/${auth.user.profile_pic}`}
+                                            alt={auth.user.name}
+                                            className="h-full w-full object-cover"
+                                            onError={(e) => {
+                                                e.target.style.display="none";
+                                            }}
+                                        />
+                                    ):(
+                                        <div className="flex h-full w-full items-center justify-center bg-white/20 text-xl font-bold text-white">
+                                            {auth?.user?.name?.charAt(0).toUpperCase()}
+                                        </div>
+                                    )}
+                                </div>
+                                <div>
+                                    <h3 className="font-semibold">
+                                        {auth?.user.name}
+                                    </h3>
+                                    <p className="text-sm text-white/80">
+                                        {auth?.user.email}
+                                    </p>
+                                </div>
+                            </div>
                         </div>
 
                         {/* Menu */}
@@ -72,18 +84,17 @@ export default function CustomerLayout({ children, title }) {
 
                             <nav className="space-y-1">
                                 {menus.map((item) => {
-                                    const Icon = item.icon;
-                                    const active = url === item.href;
+                                    const Icon=item.icon;
+                                    const active=url===item.href;
 
                                     return (
                                         <Link
                                             key={item.href}
                                             href={item.href}
-                                            className={`flex items-center gap-3 rounded-2xl px-4 py-3 transition-all ${
-                                                active
-                                                    ? "bg-indigo-600 text-white shadow-md"
-                                                    : "text-gray-700 hover:bg-gray-100"
-                                            }`}
+                                            className={`flex items-center gap-3 rounded-2xl px-4 py-3 transition-all ${active
+                                                ? "bg-indigo-600 text-white shadow-md"
+                                                :"text-gray-700 hover:bg-gray-100"
+                                                }`}
                                         >
                                             <Icon size={20} />
                                             <span className="font-medium">

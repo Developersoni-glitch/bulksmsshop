@@ -1,4 +1,5 @@
 import React from "react";
+import useSound from "@/utils/useSound";
 import {
     FaWhatsapp,
     FaInstagram,
@@ -14,111 +15,89 @@ import {
     FaUniversity,
     FaQrcode,
     FaSms,
-     FaUsers
-    
+    FaUsers
+
 } from "react-icons/fa";
 
 import {
 
-    Mic,PhoneMissed,Phone 
+    Mic, PhoneMissed, Phone
 
 } from "lucide-react";
 import { Link } from '@inertiajs/react';
 
 export default function LibrarySection() {
-const channels = [
-  [
-    {
-      icon: FaSms,
-      link: "/promotional-sms",
-      sound: "/assets/sound/1.mp3",
-    },
-
-       {
-      icon: FaGoogle,
-      link: "/rcs-business-messaging",
-      sound: "/assets/sound/2.mp3",
-    },
-
-   {
-      icon: FaWhatsapp,
-      link: "/whatsapp-business-api",
-       sound: "/assets/sound/3.mp3",
-    },
- 
-  ],
-
-  [
-
-      {
-      icon: Phone,
-      link: "/toll-free-number",
-        sound: "/assets/sound/4.mp3",
-    },
-
-         {
-      icon: Mic,
-      link: "/voice-call",
-        sound: "/assets/sound/5.mp3",
-    },
-
-        {
-      icon: PhoneMissed,
-      link: "/miss-call",
-       sound: "/assets/sound/6.mp3",
-    },
-
-  ],
-
-  [
-
-     {
-      icon: FaEnvelope,
-      link: "/smtp-mail",
-        sound: "/assets/sound/sms.mp3",
-    },
-
-    
-    {
-      icon: FaUniversity,
-      link: "/lead-generation-bfsi-cpa-cpl",
-         sound: "/assets/sound/sms.mp3",
-    },
-    {
-      icon: FaQrcode,
-      link: "/qrcodes",
-         sound: "/assets/sound/sms.mp3",
-    },
-  ],
-];
 
 
-let currentAudio = null;
+    const channels=[
+        [
+            {
+                icon: FaSms,
+                link: "/promotional-sms",
+                sound: "/assets/sound/1.mp3",
+            },
 
-const playSound = (src) => {
-  try {
-    if (!src) return;
+            {
+                icon: FaGoogle,
+                link: "/rcs-business-messaging",
+                sound: "/assets/sound/2.mp3",
+            },
 
-    // stop previous sound
-    if (currentAudio) {
-      currentAudio.pause();
-      currentAudio.currentTime = 0;
-    }
+            {
+                icon: FaWhatsapp,
+                link: "/whatsapp-business-api",
+                sound: "/assets/sound/3.mp3",
+            },
 
-    currentAudio = new Audio(src);
-    currentAudio.volume = 0.4;
+        ],
 
-    const playPromise = currentAudio.play();
+        [
 
-    if (playPromise !== undefined) {
-      playPromise.catch(() => {
-        // autoplay restriction safe fallback
-      });
-    }
-  } catch (error) {
-    console.log("Sound error:", error);
-  }
-};
+            {
+                icon: Phone,
+                link: "/toll-free-number",
+                sound: "/assets/sound/4.mp3",
+            },
+
+            {
+                icon: Mic,
+                link: "/voice-call",
+                sound: "/assets/sound/5.mp3",
+            },
+
+            {
+                icon: PhoneMissed,
+                link: "/miss-call",
+                sound: "/assets/sound/6.mp3",
+            },
+
+        ],
+
+        [
+
+            {
+                icon: FaEnvelope,
+                link: "/smtp-mail",
+                sound: "/assets/sound/1.mp3",
+            },
+
+
+            {
+                icon: FaUniversity,
+                link: "/lead-generation-bfsi-cpa-cpl",
+                sound: "/assets/sound/2.mp3",
+            },
+            {
+                icon: FaQrcode,
+                link: "/qrcodes",
+                sound: "/assets/sound/3.mp3",
+            },
+        ],
+    ];
+
+    const { playSound }=useSound();
+
+
 
     return (
         <section className="relative py-20 bg-white overflow-hidden">
@@ -159,24 +138,24 @@ const playSound = (src) => {
                     {/* LEFT */}
                     <div className="flex flex-col items-center lg:items-start space-y-8">
 
-                 {/* ICONS */}
-                    <div className="space-y-5">
-                                {channels.map((row, i) => (
-                                    <div key={i} className="flex gap-6">
+                        {/* ICONS */}
+                        <div className="space-y-5">
+                            {channels.map((row, i) => (
+                                <div key={i} className="flex gap-6">
                                     {row.map((item, j) => (
                                         <Link
-                                        key={j}
-                                        href={item.link}
-                                        onMouseEnter={() => playSound(item.sound)} 
-                                        onClick={() => playSound(item.sound)}        
-                                        className="p-4 rounded-xl transition-all hover:scale-110 active:scale-95"
+                                            key={j}
+                                            href={item.link}
+                                            onMouseEnter={() => playSound(item.sound)}
+                                            onClick={() => playSound(item.sound)}
+                                            className="p-4 rounded-xl transition-all hover:scale-110 active:scale-95"
                                         >
-                                        <item.icon size={28} className="text-blue-500" />
+                                            <item.icon size={28} className="text-blue-500" />
                                         </Link>
                                     ))}
-                                    </div>
-                                ))}
                                 </div>
+                            ))}
+                        </div>
 
                         {/* CTA */}
                         <div className="text-center lg:text-left">

@@ -4,10 +4,10 @@ import { Head, router, Link } from "@inertiajs/react";
 import { Eye } from "lucide-react";
 
 export default function ContactForm({ contacts, filters }) {
-    const [search, setSearch] = useState(filters?.search || "");
+    const [search, setSearch]=useState(filters?.search||"");
 
     useEffect(() => {
-        const timeout = setTimeout(() => {
+        const timeout=setTimeout(() => {
             router.get(
                 route("admin.contact-form"),
                 { search },
@@ -51,105 +51,194 @@ export default function ContactForm({ contacts, filters }) {
 
                 </div>
 
-                {/* Table */}
-                <div className="bg-white rounded-2xl shadow-sm overflow-x-auto">
 
-                    <table className="w-full min-w-[700px]">
-                        <thead className="bg-slate-700 border-b">
-                            <tr className="text-left text-md text-white">
-                                <th className="p-4">S.No.</th>
-                                <th>Name</th>
-                                <th>Email</th>
-                                <th>Message</th>
-                                <th>Date</th>
-                                <th>Action</th>
-                            </tr>
-                        </thead>
+                {/* Mobile View */}
+                <div className="block md:hidden space-y-4">
+                    {contacts?.data?.length>0? (
+                        contacts.data.map((item, index) => (
+                            <div
+                                key={item.id}
+                                className="bg-white rounded-2xl shadow-sm border p-4"
+                            >
+                                <div className="flex justify-between items-start mb-3">
+                                    <h3 className="font-semibold text-gray-800">
+                                        {item.name}
+                                    </h3>
 
-                        <tbody>
-                            {contacts?.data?.length > 0 ? (
-                                contacts.data.map((item, index) => (
-                                    <tr
-                                        key={item.id}
-                                        className="border-b hover:bg-gray-50 transition"
-                                    >
-                                        <td className="p-4 text-sm text-gray-700">
-                                            {index + 1}
-                                        </td>
+                                    <span className="text-xs bg-blue-50 text-blue-600 px-2 py-1 rounded-lg">
+                                        #{index+1}
+                                    </span>
+                                </div>
 
-                                        <td className="text-gray-700">
-                                            {item.name}
-                                        </td>
+                                <div className="space-y-2 text-sm">
 
-                                        <td className="text-gray-500 text-sm">
-                                            {item.email}
-                                        </td>
+                                    <p>
+                                        <span className="font-medium">Mobile:</span>{" "}
+                                        +91-{item.mobile_no}
+                                    </p>
 
-                                        <td className="text-gray-500 text-sm max-w-xs truncate">
-                                            {item.message}
-                                        </td>
+                                    <p>
+                                        <span className="font-medium">Email:</span>{" "}
+                                        {item.email}
+                                    </p>
 
-                                        <td className="text-gray-500 text-sm">
-                                            {new Date(item.created_at).toLocaleString("en-IN", {
+                                    <p>
+                                        <span className="font-medium">Designation:</span>{" "}
+                                        {item.designation||"N/A"}
+                                    </p>
+
+                                    <p>
+                                        <span className="font-medium">Company:</span>{" "}
+                                        {item.company||"N/A"}
+                                    </p>
+
+                                    <p>
+                                        <span className="font-medium">Product:</span>{" "}
+                                        {item.product_interest||"N/A"}
+                                    </p>
+
+                                    <p>
+                                        <span className="font-medium">Message:</span>{" "}
+                                        {item.message||"N/A"}
+                                    </p>
+
+                                    <p>
+                                        <span className="font-medium">Date:</span>{" "}
+                                        {new Date(item.created_at).toLocaleDateString(
+                                            "en-IN",
+                                            {
                                                 day: "2-digit",
                                                 month: "short",
                                                 year: "numeric",
-                                            })}
-                                        </td>
+                                            }
+                                        )}
+                                    </p>
 
-                                        {/* Action */}
-                                        <td className="text-sm">
-                                            <button className="text-blue-600 hover:text-blue-800">
-                                                <Eye size={18} />
-                                            </button>
-                                        </td>
+                                </div>
+                            </div>
+                        ))
+                    ):(
+                        <div className="bg-white rounded-2xl p-8 text-center">
+                            <p className="font-semibold text-gray-600">
+                                No Contact Messages Found
+                            </p>
+                        </div>
+                    )}
+                </div>
 
-                                    </tr>
-                                ))
-                            ) : (
-                                <tr>
-                                    <td colSpan="6" className="py-12 text-center">
-                                        <div className="flex flex-col items-center">
-                                            <p className="text-lg font-semibold text-gray-600">
-                                                No Contact Messages Found
-                                            </p>
 
-                                            {search && (
-                                                <p className="text-sm text-gray-400 mt-1">
-                                                    No results for "{search}"
-                                                </p>
-                                            )}
-                                        </div>
-                                    </td>
+                {/* Desktop View */}
+                <div className="hidden md:block bg-white rounded-2xl shadow-sm overflow-hidden">
+
+                    <div className="overflow-x-auto">
+
+                        <table className="w-full min-w-[1300px]">
+                            <thead className="bg-slate-700 border-b">
+                                <tr className="text-left text-sm text-white">
+                                    <th className="p-4">S.No.</th>
+                                    <th className="p-4">Name</th>
+                                    <th className="p-4">Mobile Number</th>
+                                    <th className="p-4">Email</th>
+                                    <th className="p-4">Designation</th>
+                                    <th className="p-4">Company Name</th>
+                                    <th className="p-4">Interested Products</th>
+                                    <th className="p-4">Message</th>
+                                    <th className="p-4">Date</th>
                                 </tr>
-                            )}
-                        </tbody>
+                            </thead>
 
-                    </table>
+                            <tbody>
+                                {contacts?.data?.length>0? (
+                                    contacts.data.map((item, index) => (
+                                        <tr
+                                            key={item.id}
+                                            className="border-b hover:bg-gray-50 transition"
+                                        >
+                                            <td className="p-4 text-sm text-gray-700">
+                                                {index+1}
+                                            </td>
+
+                                            <td className="p-4 font-medium text-gray-700">
+                                                {item.name}
+                                            </td>
+
+                                            <td className="p-4 text-sm text-gray-600">
+                                                +91-{item.mobile_no}
+                                            </td>
+
+                                            <td className="p-4 text-sm text-gray-600">
+                                                {item.email}
+                                            </td>
+
+                                            <td className="p-4 text-sm text-gray-600">
+                                                {item.designation||"N/A"}
+                                            </td>
+
+                                            <td className="p-4 text-sm text-gray-600">
+                                                {item.company||"N/A"}
+                                            </td>
+
+                                            <td className="p-4 text-sm text-gray-600">
+                                                {item.product_interest||"N/A"}
+                                            </td>
+
+                                            <td className="p-4 text-sm text-gray-600 max-w-xs">
+                                                <div
+                                                    className="truncate"
+                                                    title={item.message}
+                                                >
+                                                    {item.message}
+                                                </div>
+                                            </td>
+
+                                            <td className="p-4 text-sm text-gray-600 whitespace-nowrap">
+                                                {new Date(item.created_at).toLocaleDateString(
+                                                    "en-IN",
+                                                    {
+                                                        day: "2-digit",
+                                                        month: "short",
+                                                        year: "numeric",
+                                                    }
+                                                )}
+                                            </td>
+                                        </tr>
+                                    ))
+                                ):(
+                                    <tr>
+                                        <td
+                                            colSpan="9"
+                                            className="py-12 text-center text-gray-500"
+                                        >
+                                            No Contact Messages Found
+                                        </td>
+                                    </tr>
+                                )}
+                            </tbody>
+                        </table>
+
+                    </div>
 
                     {/* Pagination */}
-                    {contacts.last_page > 1 && (
-                        <div className="flex justify-between items-center mb-4 pl-4">
+                    {contacts.last_page>1&&(
+                        <div className="flex flex-col lg:flex-row lg:justify-between lg:items-center gap-4 p-4 border-t">
 
                             <p className="text-sm text-gray-500">
                                 Showing {contacts.from} to {contacts.to} of {contacts.total} messages
                             </p>
 
-                            <div className="flex items-center gap-2 p-4">
+                            <div className="flex flex-wrap gap-2">
                                 {contacts.links.map((link, index) => (
                                     <Link
                                         key={index}
-                                        href={link.url || "#"}
+                                        href={link.url||"#"}
                                         dangerouslySetInnerHTML={{ __html: link.label }}
-                                        className={`px-3 py-2 rounded-lg border text-sm ${
-                                            link.active
+                                        className={`px-3 py-2 rounded-lg border text-sm ${link.active
                                                 ? "bg-blue-600 text-white border-blue-600"
-                                                : "bg-white text-gray-700"
-                                        } ${
-                                            !link.url
-                                                ? "opacity-50 cursor-not-allowed pointer-events-none"
-                                                : "hover:bg-gray-100"
-                                        }`}
+                                                :"bg-white text-gray-700"
+                                            } ${!link.url
+                                                ? "opacity-50 pointer-events-none"
+                                                :"hover:bg-gray-100"
+                                            }`}
                                     />
                                 ))}
                             </div>

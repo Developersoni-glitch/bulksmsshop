@@ -189,44 +189,12 @@ export default function SmtpMailSolution() {
                             </h1>
 
                             <p className="mt-8 max-w-2xl text-lg leading-8 text-gray-600">
-                              Is used for mail transmission. Mail servers and other message transfer agents use SMTP service to send and receive mail messages.
-                               E-mail delivery reach more customers instantly with our high deliverability.
+                                Is used for mail transmission. Mail servers and other message transfer agents use SMTP service to send and receive mail messages.
+                                E-mail delivery reach more customers instantly with our high deliverability.
                                 You can get your username & password in minutes. No complicated configurations.
                             </p>
 
 
-                            {/* STATS */}
-                            {/* <div className="mt-14 grid grid-cols-2 gap-6 md:grid-cols-4">
-
-                                <div>
-                                    <Counter end={99} suffix="%" />
-                                    <p className="mt-2 text-sm text-gray-600">
-                                        Uptime
-                                    </p>
-                                </div>
-
-                                <div>
-                                    <Counter end={100} suffix="M+" />
-                                    <p className="mt-2 text-sm text-gray-600">
-                                        Emails Sent
-                                    </p>
-                                </div>
-
-                                <div>
-                                    <Counter end={24} suffix="/7" />
-                                    <p className="mt-2 text-sm text-gray-600">
-                                        Support
-                                    </p>
-                                </div>
-
-                                <div>
-                                    <Counter end={190} suffix="+" />
-                                    <p className="mt-2 text-sm text-gray-600">
-                                        Network Coverage
-                                    </p>
-                                </div>
-
-                            </div> */}
 
                         </motion.div>
 
@@ -293,7 +261,7 @@ export default function SmtpMailSolution() {
                 </section>
 
                 {/* FEATURES */}
-                <section className="relative z-10 px-4 pb-24">
+                <section className="relative z-10 px-4 py-24">
 
                     <div className="mx-auto max-w-7xl">
 

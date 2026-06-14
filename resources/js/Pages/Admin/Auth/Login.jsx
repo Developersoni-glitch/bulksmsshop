@@ -1,19 +1,19 @@
 import GuestLayout from '@/Layouts/GuestLayout';
-import { Head} from '@inertiajs/react';
-import { Eye, EyeOff } from "lucide-react";
+import { Head } from '@inertiajs/react';
+import { Eye, EyeOff, User } from "lucide-react";
 import { useState } from "react";
 import { useForm } from "@inertiajs/react";
 
 
 export default function Login() {
-    const [showPassword, setShowPassword] = useState(false);
+    const [showPassword, setShowPassword]=useState(false);
 
-    const { data, setData, post, processing, errors } = useForm({
-    email: "",
-    password: "",
-});
+    const { data, setData, post, processing, errors }=useForm({
+        email: "",
+        password: "",
+    });
 
-    const submit = (e) => {
+    const submit=(e) => {
         e.preventDefault();
         post("/admin/login");
     };
@@ -21,15 +21,30 @@ export default function Login() {
     return (
         <GuestLayout>
             <Head title="Admin Login" />
-                <div className="w-full max-w-md bg-white rounded-3xl shadow-2xl p-8">
+            {/* Background Effects */}
+            <div className="absolute top-0 left-0 w-72 h-72 bg-blue-500/20 rounded-full blur-3xl"></div>
+            <div className="absolute bottom-0 right-0 w-96 h-96 bg-cyan-500/20 rounded-full blur-3xl"></div>
 
-                    {/* Logo / Title */}
+            <div className="w-full max-w-md relative">
+
+                {/* Glass Card */}
+                <div className="bg-white/95 backdrop-blur-xl rounded-3xl shadow-[0_20px_60px_rgba(0,0,0,0.25)] border border-white/20 p-8">
+
+                    {/* Logo */}
+                    <div className="flex justify-center mb-6">
+                        <div className="w-14 h-14 rounded-2xl bg-gradient-to-r from-blue-500 to-indigo-600 flex items-center justify-center shadow-lg">
+                            <User className="w-7 h-7 text-white" />
+                        </div>
+                    </div>
+
+                    {/* Heading */}
                     <div className="text-center mb-8">
-                        <h1 className="text-3xl font-bold text-gray-800">
-                            Admin Login
+                        <h1 className="text-3xl font-bold text-slate-800">
+                            Admin Portal
                         </h1>
-                        <p className="text-gray-500 mt-2">
-                            Sign in to access dashboard
+
+                        <p className="text-slate-500 mt-2">
+                            Sign in to manage your dashboard
                         </p>
                     </div>
 
@@ -37,87 +52,88 @@ export default function Login() {
                     <form onSubmit={submit} className="space-y-5">
 
                         {/* Email */}
-                       <div>
-                        <label className="text-sm font-medium text-gray-600">
-                            Email
-                        </label>
+                        <div>
+                            <label className="block text-sm font-medium text-slate-700 mb-2">
+                                Email Address
+                            </label>
 
-                        <input
-                            type="text"
-                            value={data.email}
-                            onChange={(e) => setData("email", e.target.value)}
-                            placeholder="admin@example.com"
-                            className={`mt-2 w-full px-4 py-3 rounded-xl border outline-none transition
-                            ${
-                                errors.email
-                                    ? "border-red-500 focus:ring-red-200"
-                                    : "border-gray-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
-                            }`}
-                        />
+                            <input
+                                type="email"
+                                value={data.email}
+                                onChange={(e) => setData("email", e.target.value)}
+                                placeholder="admin@example.com"
+                                className={`w-full px-4 py-3 rounded-2xl border bg-white outline-none transition-all
+                        ${errors.email
+                                        ? "border-red-500"
+                                        :"border-slate-200 focus:border-blue-500 focus:ring-4 focus:ring-blue-100"
+                                    }`}
+                            />
 
-                        {errors.email && (
-                            <p className="mt-1 text-sm text-red-500">
-                                {errors.email}
-                            </p>
-                        )}
-                    </div>
+                            {errors.email&&(
+                                <p className="text-red-500 text-sm mt-2">
+                                    {errors.email}
+                                </p>
+                            )}
+                        </div>
 
                         {/* Password */}
                         <div>
-                        <label className="text-sm font-medium text-gray-600">
-                            Password
-                        </label>
-
-                        <div className="relative mt-2">
-                            <input
-                                type={showPassword ? "text" : "password"}
-                                value={data.password}
-                                onChange={(e) => setData("password", e.target.value)}
-                                placeholder="••••••••"
-                                className={`w-full px-4 py-3 pr-12 rounded-xl border outline-none transition
-                                ${
-                                    errors.password
-                                        ? "border-red-500 focus:ring-red-200"
-                                        : "border-gray-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
-                                }`}
-                            />
-
-                            <button
-                                type="button"
-                                onClick={() => setShowPassword(!showPassword)}
-                                className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-blue-600"
-                            >
-                                {showPassword ? (
-                                    <EyeOff className="w-5 h-5" />
-                                ) : (
-                                    <Eye className="w-5 h-5" />
-                                )}
-                            </button>
-                        </div>
-
-                        {errors.password && (
-                            <p className="mt-1 text-sm text-red-500">
-                                {errors.password}
-                            </p>
-                        )}
-                    </div>
-
-                        {/* Remember + Forgot */}
-                        <div className="flex items-center justify-between text-sm">
-                            <label className="flex items-center gap-2 text-gray-600">
-                                <input type="checkbox" className="accent-blue-600" />
-                                Remember me
+                            <label className="block text-sm font-medium text-slate-700 mb-2">
+                                Password
                             </label>
 
-                            {/* <a href="#" className="text-blue-600 hover:underline">
-                                Forgot password?
-                            </a> */}
+                            <div className="relative">
+                                <input
+                                    type={showPassword? "text":"password"}
+                                    value={data.password}
+                                    onChange={(e) =>
+                                        setData("password", e.target.value)
+                                    }
+                                    placeholder="Enter password"
+                                    className={`w-full px-4 py-3 pr-12 rounded-2xl border bg-white outline-none transition-all
+                            ${errors.password
+                                            ? "border-red-500"
+                                            :"border-slate-200 focus:border-blue-500 focus:ring-4 focus:ring-blue-100"
+                                        }`}
+                                />
+
+                                <button
+                                    type="button"
+                                    onClick={() =>
+                                        setShowPassword(!showPassword)
+                                    }
+                                    className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 hover:text-blue-600"
+                                >
+                                    {showPassword? (
+                                        <EyeOff size={20} />
+                                    ):(
+                                        <Eye size={20} />
+                                    )}
+                                </button>
+                            </div>
+
+                            {errors.password&&(
+                                <p className="text-red-500 text-sm mt-2">
+                                    {errors.password}
+                                </p>
+                            )}
                         </div>
 
-                        {/* Button */}
+                        {/* Remember Me */}
+                        <div className="flex items-center">
+                            <label className="flex items-center gap-2 text-sm text-slate-600">
+                                <input
+                                    type="checkbox"
+                                    className="accent-blue-600"
+                                />
+                                Remember me
+                            </label>
+                        </div>
+
+                        {/* Submit */}
                         <button
                             type="submit"
-                            className="w-full py-3 rounded-xl bg-blue-600 text-white font-semibold shadow-lg hover:bg-blue-700 hover:scale-[1.02] active:scale-95 transition-all"
+                            className="w-full py-3 rounded-2xl bg-gradient-to-r from-blue-600 to-cyan-500 text-white font-semibold shadow-lg hover:shadow-xl hover:scale-[1.02] active:scale-95 transition-all duration-300"
                         >
                             Sign In
                         </button>
@@ -125,11 +141,15 @@ export default function Login() {
                     </form>
 
                     {/* Footer */}
-                    <p className="text-center text-sm text-gray-500 mt-6">
-                        © {new Date().getFullYear()} Admin Panel
-                    </p>
+                    <div className="mt-8 pt-6 border-t border-slate-100 text-center">
+                        <p className="text-sm text-slate-500">
+                            © {new Date().getFullYear()} Admin Dashboard
+                        </p>
+                    </div>
 
                 </div>
+
+            </div>
 
         </GuestLayout>
     );

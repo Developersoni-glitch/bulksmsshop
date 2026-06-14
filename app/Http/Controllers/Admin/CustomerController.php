@@ -9,9 +9,9 @@ use Inertia\Inertia;
 
 class CustomerController extends Controller
 {
-public function customers(Request $request)
-{
-    $search = $request->search;
+    public function customers(Request $request)
+    {
+        $search = $request->search;
 
         $customers = User::where('role', 'customer')
             ->when($search, function ($query) use ($search) {
@@ -22,11 +22,11 @@ public function customers(Request $request)
             ->paginate(10)
             ->withQueryString();
 
-    return Inertia::render('Admin/Customers', [
-        'customers' => $customers,
-        'filters' => [
-            'search' => $search,
-        ],
-    ]);
-}
+        return Inertia::render('Admin/Customers', [
+            'customers' => $customers,
+            'filters' => [
+                'search' => $search,
+            ],
+        ]);
+    }
 }

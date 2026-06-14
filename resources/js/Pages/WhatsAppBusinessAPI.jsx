@@ -18,7 +18,7 @@ import {
 import { Link } from "@inertiajs/react";
 
 
-const benefits = [
+const benefits=[
     {
         title: "Easy Integration",
         desc: "Seamlessly integrate with your business applications to automate customer engagement and support.",
@@ -89,7 +89,7 @@ const features=[
 ];
 
 
-const useCases = [
+const useCases=[
     "OTP Verification",
     "Order Updates",
     "Appointment Reminders",
@@ -100,7 +100,7 @@ const useCases = [
     "Payment Notifications",
 ];
 
-const faqs = [
+const faqs=[
     {
         q: "What is WhatsApp Business API?",
         a: "WhatsApp Business API is an official solution that enables businesses to automate conversations, send notifications, provide customer support, and engage customers at scale.",
@@ -123,7 +123,7 @@ const faqs = [
     },
 ];
 
-const showcaseFeatures = [
+const showcaseFeatures=[
 
     {
         title: "Your Logo",
@@ -137,27 +137,27 @@ const showcaseFeatures = [
     },
     {
         title: "Get Verified",
-         image: "assets/img/whatsapp page/Get Verified.png",
+        image: "assets/img/whatsapp page/Get Verified.png",
         description: "Build trust using verified business profiles."
     },
     {
         title: "End to End Encryption",
-         image: "assets/img/whatsapp page/End to End Encryption.png",
+        image: "assets/img/whatsapp page/End to End Encryption.png",
         description: "End-to-end encrypted communication."
     },
     {
         title: "Rich Media",
-           image: "assets/img/whatsapp page/Rich Media.png",
+        image: "assets/img/whatsapp page/Rich Media.png",
         description: "Share PDFs, videos, images and documents."
     },
-     {
+    {
         title: "Pre Approved Templates",
         image: "assets/img/whatsapp page/Pre Approved Tempelate.png",
         description: "Pre-approved WhatsApp message templates."
     },
     {
         title: "CTA Buttons",
-          image: "assets/img/whatsapp page/CTA Buttons.png",
+        image: "assets/img/whatsapp page/CTA Buttons.png",
         description: "Use call and website buttons for engagement."
     },
 
@@ -194,32 +194,32 @@ function Counter({ end, suffix="", duration=2000 }) {
 }
 
 export default function WhatsAppBusinessAPI() {
-const [openFAQ, setOpenFAQ] = useState(null);
-const [activeFeature, setActiveFeature] = useState(0);
-const [isActive, setIsActive] = useState(false);
+    const [openFAQ, setOpenFAQ]=useState(null);
+    const [activeFeature, setActiveFeature]=useState(0);
+    const [isActive, setIsActive]=useState(false);
 
-const defaultImage = "/assets/img/whatsapp page/home.png";
-const DEFAULT_INDEX = -1;
+    const defaultImage="/assets/img/whatsapp page/home.png";
+    const DEFAULT_INDEX=-1;
 
-useEffect(() => {
-    let timer;
+    useEffect(() => {
+        let timer;
 
-    const handleScroll = () => {
-        clearTimeout(timer);
+        const handleScroll=() => {
+            clearTimeout(timer);
 
-        timer = setTimeout(() => {
-            setIsActive(false);
-            setActiveFeature(DEFAULT_INDEX);
-        }, 150); // smooth UX
-    };
+            timer=setTimeout(() => {
+                setIsActive(false);
+                setActiveFeature(DEFAULT_INDEX);
+            }, 150); // smooth UX
+        };
 
-    window.addEventListener("scroll", handleScroll);
+        window.addEventListener("scroll", handleScroll);
 
-    return () => {
-        window.removeEventListener("scroll", handleScroll);
-        clearTimeout(timer);
-    };
-}, []);
+        return () => {
+            window.removeEventListener("scroll", handleScroll);
+            clearTimeout(timer);
+        };
+    }, []);
     return (
         <PageLayout title="WhatsApp Business API">
 
@@ -321,42 +321,7 @@ useEffect(() => {
 
 
 
-                            {/* STATS */}
-                            {/* <div className="mt-14 grid grid-cols-2 gap-6 md:grid-cols-4">
 
-                                <div>
-                                    <Counter end={100} suffix="M+" />
-
-                                    <p className="mt-2 text-sm text-gray-600">
-                                        Messages Delivered
-                                    </p>
-                                </div>
-
-                                <div>
-                                    <Counter end={85} suffix="%" />
-
-                                    <p className="mt-2 text-sm text-gray-600">
-                                        Delivery Rate
-                                    </p>
-                                </div>
-
-                                <div>
-                                    <Counter end={24} suffix="/7" />
-
-                                    <p className="mt-2 text-sm text-gray-600">
-                                       Platform Support
-                                    </p>
-                                </div>
-
-                                <div>
-                                    <Counter end={190} suffix="+" />
-
-                                    <p className="mt-2 text-sm text-gray-600">
-                                      Network Coverage
-                                    </p>
-                                </div>
-
-                            </div> */}
 
                         </motion.div>
 
@@ -420,147 +385,146 @@ useEffect(() => {
 
 
 
-<section className="py-24 px-4">
-    <div className="max-w-7xl mx-auto">
+                <section className="py-24 px-4">
+                    <div className="max-w-7xl mx-auto">
 
-        <div className="text-center mb-16">
-            <h2 className="text-5xl font-black">
-                WhatsApp API Use Cases
-            </h2>
-        </div>
-{/*
-    Use Cases Section */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <div className="text-center mb-16">
+                            <h2 className="text-5xl font-black">
+                                WhatsApp API Use Cases
+                            </h2>
+                        </div>
+                        {/*
+                Use Cases Section */}
+                        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
 
-            {useCases.map((item,index)=>(
-                <div
-                    key={index}
-                    className="rounded-3xl border p-6 hover:border-green-500 transition flex items-center gap-3"
-                >
-                    <CheckCircle2
-                        className="text-green-600"
-                    />
+                            {useCases.map((item, index) => (
+                                <div
+                                    key={index}
+                                    className="rounded-3xl border p-6 hover:border-green-500 transition flex items-center gap-3"
+                                >
+                                    <CheckCircle2
+                                        className="text-green-600"
+                                    />
 
-                    <h3 className="font-semibold">
-                        {item}
-                    </h3>
-                </div>
-            ))}
+                                    <h3 className="font-semibold">
+                                        {item}
+                                    </h3>
+                                </div>
+                            ))}
 
-        </div>
+                        </div>
 
-    </div>
-</section>
+                    </div>
+                </section>
 
-{/* why choose section */}
- <section className="py-24 px-4 bg-gray-50">
-    <div className="max-w-7xl mx-auto">
+                {/* why choose section */}
+                <section className="py-24 px-4 bg-gray-50">
+                    <div className="max-w-7xl mx-auto">
 
-        <div className="text-center mb-16">
-            <h2 className="text-5xl font-black">
-                Why Choose Our
-                <span className="text-green-600"> WhatsApp API</span>
-            </h2>
-        </div>
+                        <div className="text-center mb-16">
+                            <h2 className="text-5xl font-black">
+                                Why Choose Our
+                                <span className="text-green-600"> WhatsApp API</span>
+                            </h2>
+                        </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-            {benefits.map((item,index)=>(
-                <div
-                    key={index}
-                    className="bg-white rounded-3xl p-8 shadow-lg"
-                >
-                    <h3 className="font-bold text-xl">
-                        {item.title}
-                    </h3>
+                        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                            {benefits.map((item, index) => (
+                                <div
+                                    key={index}
+                                    className="bg-white rounded-3xl p-8 shadow-lg"
+                                >
+                                    <h3 className="font-bold text-xl">
+                                        {item.title}
+                                    </h3>
 
-                    <p className="mt-3 text-gray-600">
-                        {item.desc}
-                    </p>
-                </div>
-            ))}
-        </div>
+                                    <p className="mt-3 text-gray-600">
+                                        {item.desc}
+                                    </p>
+                                </div>
+                            ))}
+                        </div>
 
-    </div>
-</section>
+                    </div>
+                </section>
 
 
 
-<section className="py-24 px-4 bg-gray-50">
-    <div className="max-w-7xl mx-auto">
+                <section className="py-24 px-4 bg-gray-50">
+                    <div className="max-w-7xl mx-auto">
 
-        <div className="mb-16">
-            <h2 className="text-5xl font-black text-center">
-                WhatsApp API Business Profile
-            </h2>
+                        <div className="mb-16">
+                            <h2 className="text-5xl font-black text-center">
+                                WhatsApp API Business Profile
+                            </h2>
 
-            <p className="text-center mt-4 text-gray-600">
-                Key Features
-            </p>
-        </div>
+                            <p className="text-center mt-4 text-gray-600">
+                                Key Features
+                            </p>
+                        </div>
 
-        <div className="grid lg:grid-cols-2 gap-20 items-center">
+                        <div className="grid lg:grid-cols-2 gap-20 items-center">
 
-            {/* LEFT */}
-            <div className="grid grid-cols-2 md:grid-cols-3 gap-6">
+                            {/* LEFT */}
+                            <div className="grid grid-cols-2 md:grid-cols-3 gap-6">
 
-{showcaseFeatures.map((item, index) => (
-    <button
-        key={index}
-        onClick={() => {
-            setActiveFeature(index);
-            setIsActive(true);
-        }}
-        onMouseEnter={() => {
-            setActiveFeature(index);
-            setIsActive(true);
-        }}
-        disabled={item.hideButton}   // ✅ default disable
-        className={`h-32 rounded-3xl p-4 shadow-lg transition-all duration-300
-        ${item.hideButton ? "opacity-50 cursor-not-allowed" : ""}
-        ${
-            isActive && activeFeature === index
-                ? "bg-green-600 text-white scale-105"
-                : "bg-white hover:shadow-xl"
-        }`}
-    >
-        <span className="font-semibold">
-            {item.title}
-        </span>
-    </button>
-))}
+                                {showcaseFeatures.map((item, index) => (
+                                    <button
+                                        key={index}
+                                        onClick={() => {
+                                            setActiveFeature(index);
+                                            setIsActive(true);
+                                        }}
+                                        onMouseEnter={() => {
+                                            setActiveFeature(index);
+                                            setIsActive(true);
+                                        }}
+                                        disabled={item.hideButton}   // ✅ default disable
+                                        className={`h-32 rounded-3xl p-4 shadow-lg transition-all duration-300
+        ${item.hideButton? "opacity-50 cursor-not-allowed":""}
+        ${isActive&&activeFeature===index
+                                                ? "bg-green-600 text-white scale-105"
+                                                :"bg-white hover:shadow-xl"
+                                            }`}
+                                    >
+                                        <span className="font-semibold">
+                                            {item.title}
+                                        </span>
+                                    </button>
+                                ))}
 
-            </div>
+                            </div>
 
-            {/* RIGHT */}
-            <div
-                key={activeFeature}
+                            {/* RIGHT */}
+                            <div
+                                key={activeFeature}
 
-                className="flex justify-center"
-            >
-                <div className="relative">
+                                className="flex justify-center"
+                            >
+                                <div className="relative">
 
-                    {/* Mobile Frame */}
-                 <img
-    src={
-        activeFeature !== null && activeFeature !== -1
-            ? showcaseFeatures[activeFeature].image
-            : defaultImage
-    }
-    alt={
-        activeFeature !== null && activeFeature !== -1
-            ? showcaseFeatures[activeFeature].title
-            : "Default Image"
-    }
-    className="w-full h-[600px] object-cover"
-/>
+                                    {/* Mobile Frame */}
+                                    <img
+                                        src={
+                                            activeFeature!==null&&activeFeature!==-1
+                                                ? showcaseFeatures[activeFeature].image
+                                                :defaultImage
+                                        }
+                                        alt={
+                                            activeFeature!==null&&activeFeature!==-1
+                                                ? showcaseFeatures[activeFeature].title
+                                                :"Default Image"
+                                        }
+                                        className="w-full h-[600px] object-cover"
+                                    />
 
-                </div>
-            </div>
+                                </div>
+                            </div>
 
-        </div>
+                        </div>
 
-    </div>
-</section>
+                    </div>
+                </section>
 
 
 
@@ -705,71 +669,70 @@ useEffect(() => {
                 </section>
 
 
-<section className="py-24 px-4 bg-gray-50">
-    <div className="max-w-4xl mx-auto">
+                <section className="py-24 px-4 bg-gray-50">
+                    <div className="max-w-4xl mx-auto">
 
-        {/* Heading */}
-        <div className="text-center mb-14">
+                        {/* Heading */}
+                        <div className="text-center mb-14">
 
-            <span className="inline-block px-4 py-2 rounded-full bg-green-100 text-green-700 font-semibold text-sm">
-                FAQs
-            </span>
+                            <span className="inline-block px-4 py-2 rounded-full bg-green-100 text-green-700 font-semibold text-sm">
+                                FAQs
+                            </span>
 
-            <h2 className="mt-5 text-4xl md:text-5xl font-black">
-                Frequently Asked
-                <span className="bg-gradient-to-r from-green-500 to-emerald-600 bg-clip-text text-transparent">
-                    {" "}Questions
-                </span>
-            </h2>
+                            <h2 className="mt-5 text-4xl md:text-5xl font-black">
+                                Frequently Asked
+                                <span className="bg-gradient-to-r from-green-500 to-emerald-600 bg-clip-text text-transparent">
+                                    {" "}Questions
+                                </span>
+                            </h2>
 
-            <p className="mt-5 text-lg text-gray-600">
-                Everything you need to know about WhatsApp Business API.
-            </p>
+                            <p className="mt-5 text-lg text-gray-600">
+                                Everything you need to know about WhatsApp Business API.
+                            </p>
 
-        </div>
+                        </div>
 
-        {/* FAQ Cards */}
-        <div className="space-y-5">
+                        {/* FAQ Cards */}
+                        <div className="space-y-5">
 
-            {faqs.map((faq, index) => (
-                <div
-                    key={index}
-                    className="bg-white rounded-3xl shadow-lg border border-gray-100 overflow-hidden transition-all duration-300"
-                >
+                            {faqs.map((faq, index) => (
+                                <div
+                                    key={index}
+                                    className="bg-white rounded-3xl shadow-lg border border-gray-100 overflow-hidden transition-all duration-300"
+                                >
 
-            <button
-            onClick={() => {
+                                    <button
+                                        onClick={() => {
 
-                setOpenFAQ(openFAQ === index ? null : index);
-            }}
-                className="flex w-full items-center justify-between p-6 text-left"
-            >
-                <h3 className="text-lg font-semibold">
-                    {faq.q}
-                </h3>
+                                            setOpenFAQ(openFAQ===index? null:index);
+                                        }}
+                                        className="flex w-full items-center justify-between p-6 text-left"
+                                    >
+                                        <h3 className="text-lg font-semibold">
+                                            {faq.q}
+                                        </h3>
 
-                <ChevronDown
-                    className={`transition-transform duration-300 ${
-                        openFAQ === index ? "rotate-180" : ""
-                    }`}
-                />
-            </button>
+                                        <ChevronDown
+                                            className={`transition-transform duration-300 ${openFAQ===index? "rotate-180":""
+                                                }`}
+                                        />
+                                    </button>
 
-                {openFAQ === index && (
-                    <div>
-                        <p className="px-6 pb-6 text-gray-600 leading-7">
-                            {faq.a}
-                        </p>
-                    </div>
-                )}
+                                    {openFAQ===index&&(
+                                        <div>
+                                            <p className="px-6 pb-6 text-gray-600 leading-7">
+                                                {faq.a}
+                                            </p>
+                                        </div>
+                                    )}
 
-               </div>
+                                </div>
                             ))}
 
-        </div>
+                        </div>
 
-    </div>
-</section>
+                    </div>
+                </section>
 
             </div>
 

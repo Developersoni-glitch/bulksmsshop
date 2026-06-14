@@ -2,8 +2,8 @@
 -- version 5.2.1
 -- https://www.phpmyadmin.net/
 --
--- Host: 127.0.0.1:3307
--- Generation Time: Jun 12, 2026 at 02:25 PM
+-- Host: 127.0.0.1:3306
+-- Generation Time: Jun 14, 2026 at 09:53 PM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -104,6 +104,13 @@ CREATE TABLE `cache` (
   `value` mediumtext NOT NULL,
   `expiration` int(11) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `cache`
+--
+
+INSERT INTO `cache` (`key`, `value`, `expiration`) VALUES
+('laravel-cache-settings', 'a:0:{}', 2096826651);
 
 -- --------------------------------------------------------
 
@@ -529,7 +536,8 @@ INSERT INTO `migrations` (`id`, `migration`, `batch`) VALUES
 (19, '2026_06_06_045749_create_contact_forms_table', 2),
 (20, '2026_06_08_051938_update_users_table', 2),
 (21, '2026_06_08_104104_create_otps_table', 3),
-(22, '2026_06_11_112752_add_extra_fields_to_contact_forms_table', 4);
+(22, '2026_06_11_112752_add_extra_fields_to_contact_forms_table', 4),
+(23, '2026_06_14_191056_create_settings_table', 5);
 
 -- --------------------------------------------------------
 
@@ -951,6 +959,21 @@ CREATE TABLE `sessions` (
 -- --------------------------------------------------------
 
 --
+-- Table structure for table `settings`
+--
+
+CREATE TABLE `settings` (
+  `id` bigint(20) UNSIGNED NOT NULL,
+  `key` varchar(255) NOT NULL,
+  `value` text DEFAULT NULL,
+  `group` varchar(255) DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- --------------------------------------------------------
+
+--
 -- Table structure for table `solo`
 --
 
@@ -1012,11 +1035,11 @@ CREATE TABLE `users` (
 --
 
 INSERT INTO `users` (`id`, `name`, `email`, `email_verified_at`, `phone_number`, `company_name`, `address`, `gst_no`, `password`, `role`, `status`, `profile_pic`, `remember_token`, `created_at`, `updated_at`) VALUES
-(1, 'Ravi kumar', 'admin@gmail.com', NULL, NULL, NULL, NULL, NULL, '$2y$12$5Jf19N./wckNTc951RzupeGX6qK8XNwgx0S.QDHosuFmZxMcojDqu', 'admin', 'active', NULL, NULL, '2026-06-06 03:46:35', '2026-06-06 03:46:35'),
+(1, 'Ravi kumar', 'admin@gmail.com', NULL, '9821345742', NULL, NULL, NULL, '$2y$12$ZotpC1spsK/eN1YsVI5VWOg7GHzdfsTuoNtpqwvbNC2Vj4koOM5z6', 'admin', 'active', 'profiles/yZTkCPbGb2Mvuqq8wh5Q0hRWpg18gwr6kwhP0hOT.jpg', NULL, '2026-06-06 03:46:35', '2026-06-14 12:16:41'),
 (4, 'Ravi kumar', 'ravi@gmail.com', '2026-06-08 01:42:32', '9821345742', 'abc', 'dsfsf', NULL, '$2y$12$WjIP.05XEh.tn8dBN6cJe.MymnAPUkPzgNL8pXcwc/y9dN3F9RP8a', 'customer', 'active', NULL, NULL, '2026-06-08 01:42:27', '2026-06-08 01:42:32'),
 (32, 'karan', 'karan@gmail.com', '2026-06-09 23:36:40', '9821345742', NULL, NULL, NULL, '$2y$12$98CBdkWk3MkUdU5nnmjVReuBwNcn4sjim3N4mmZao.QmcDzczasdC', 'customer', 'active', NULL, NULL, '2026-06-09 23:36:40', '2026-06-09 23:36:40'),
 (33, 'Abhishek kumar', 'abhijhr003@gmail.com', '2026-06-10 04:50:39', '8981150731', NULL, NULL, NULL, '$2y$12$U2/ThoXkcZ55BSCz9cBgJ.5rpQZoTBkn.ecD2dTMyqagtNag5YPLq', 'customer', 'active', NULL, NULL, '2026-06-10 04:50:39', '2026-06-10 04:50:39'),
-(34, 'Ravi kumar', 'ravi982134@gmail.com', '2026-06-10 22:54:19', '9821345742', NULL, NULL, NULL, '$2y$12$Ccfy2iw1QY72Qw3lCnh/6.hhAD.Zb3aMgMxyzkfrm2yANDaJyYjvy', 'customer', 'active', NULL, NULL, '2026-06-10 22:54:19', '2026-06-10 22:54:19');
+(34, 'Ravi kumar', 'ravi982134@gmail.com', '2026-06-10 22:54:19', '9821345742', NULL, NULL, NULL, '$2y$12$3Jb/r9sES7hhx8mXK.bE7urhOadwUIJfB7Y9PbFaXdLuSeDJPGAxS', 'customer', 'active', 'profile-images/WoZ2js4foTUNkGLFdrVi1V4kJymdaOh4TzrfHUUU.jpg', 'ZWgyIpvZnnK8qUT9lwPmZykzCcmtkgOCWyGj93DkR9Rg6Sd0dWCRaV5KmYps', '2026-06-10 22:54:19', '2026-06-14 12:41:57');
 
 -- --------------------------------------------------------
 
@@ -1198,6 +1221,13 @@ ALTER TABLE `sessions`
   ADD KEY `sessions_last_activity_index` (`last_activity`);
 
 --
+-- Indexes for table `settings`
+--
+ALTER TABLE `settings`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `settings_key_unique` (`key`);
+
+--
 -- Indexes for table `solo`
 --
 ALTER TABLE `solo`
@@ -1242,7 +1272,7 @@ ALTER TABLE `jobs`
 -- AUTO_INCREMENT for table `migrations`
 --
 ALTER TABLE `migrations`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=23;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=24;
 
 --
 -- AUTO_INCREMENT for table `orders`
@@ -1254,7 +1284,13 @@ ALTER TABLE `orders`
 -- AUTO_INCREMENT for table `otps`
 --
 ALTER TABLE `otps`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=17;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=18;
+
+--
+-- AUTO_INCREMENT for table `settings`
+--
+ALTER TABLE `settings`
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `solo`
@@ -1266,7 +1302,7 @@ ALTER TABLE `solo`
 -- AUTO_INCREMENT for table `users`
 --
 ALTER TABLE `users`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=35;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=36;
 
 --
 -- Constraints for dumped tables

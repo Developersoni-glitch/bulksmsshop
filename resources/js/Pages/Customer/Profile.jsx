@@ -1,10 +1,11 @@
 import React, { useState } from "react";
-import { User, Mail, Phone, MapPin, Shield, Edit3,Building2,Receipt } from "lucide-react";
+import { User, Mail, Phone, MapPin, Shield, Edit3, Building2, Receipt, Camera } from "lucide-react";
 import { usePage } from "@inertiajs/react";
 import CustomerLayout from "@/Layouts/CustomerLayout";
 import { motion, AnimatePresence } from "framer-motion";
 import Swal from "sweetalert2";
 import { router } from "@inertiajs/react";
+
 
 
 export default function Profile() {
@@ -24,9 +25,10 @@ export default function Profile() {
 
 
     const [form, setForm]=useState({
-        name: user.name||"",
-        phone_number: user.phone_number||"",
-        address: user.address||"",
+        name: auth.user?.name||"",
+        phone_number: auth.user?.phone_number||"",
+        address: auth.user?.address||"",
+        profile_pic: null,
     });
 
     const validatePassword=() => {
@@ -82,42 +84,42 @@ export default function Profile() {
     };
 
 
-  const handlePasswordUpdate = () => {
-    if (!validatePassword()) return;
+    const handlePasswordUpdate=() => {
+        if (!validatePassword()) return;
 
-    setLoading(true);
+        setLoading(true);
 
-    router.post("/profile/change-password", passwordForm, {
-        onSuccess: () => {
-            Swal.fire({
-                icon: "success",
-                title: "Password Updated",
-                timer: 2000,
-                showConfirmButton: false,
-            });
+        router.post("/profile/change-password", passwordForm, {
+            onSuccess: () => {
+                Swal.fire({
+                    icon: "success",
+                    title: "Password Updated",
+                    timer: 2000,
+                    showConfirmButton: false,
+                });
 
-            setPasswordOpen(false);
-            setPasswordForm({
-                current_password: "",
-                password: "",
-                password_confirmation: "",
-            });
-            setErrors({});
-        },
+                setPasswordOpen(false);
+                setPasswordForm({
+                    current_password: "",
+                    password: "",
+                    password_confirmation: "",
+                });
+                setErrors({});
+            },
 
-        onError: () => {
-            Swal.fire({
-                icon: "error",
-                title: "Failed",
-                text: "Check your current password",
-            });
-        },
+            onError: () => {
+                Swal.fire({
+                    icon: "error",
+                    title: "Failed",
+                    text: "Check your current password",
+                });
+            },
 
-        onFinish: () => {
-            setLoading(false);
-        },
-    });
-};
+            onFinish: () => {
+                setLoading(false);
+            },
+        });
+    };
     return (
         <CustomerLayout title="My Profile">
             <div className="space-y-6">
@@ -181,35 +183,35 @@ export default function Profile() {
                                 </div>
                             </div>
 
-                  {auth?.user?.phone_number && (
-                            <div>
-                                <label className="text-sm text-gray-500">
-                                    Mobile Number
-                                </label>
+                            {auth?.user?.phone_number&&(
+                                <div>
+                                    <label className="text-sm text-gray-500">
+                                        Mobile Number
+                                    </label>
 
-                                <div className="mt-2 flex items-center gap-3 rounded-2xl border p-4">
-                                    <Phone size={18} className="text-indigo-600" />
-                                    <span>+91-{auth?.user?.phone_number}</span>
+                                    <div className="mt-2 flex items-center gap-3 rounded-2xl border p-4">
+                                        <Phone size={18} className="text-indigo-600" />
+                                        <span>+91-{auth?.user?.phone_number}</span>
+                                    </div>
                                 </div>
-                            </div>
-                              )}
+                            )}
 
 
-                           {auth?.user?.address && (
-                            <div>
-                                <label className="text-sm text-gray-500">
-                                    Location
-                                </label>
+                            {auth?.user?.address&&(
+                                <div>
+                                    <label className="text-sm text-gray-500">
+                                        Location
+                                    </label>
 
-                                <div className="mt-2 flex items-center gap-3 rounded-2xl border p-4">
-                                    <MapPin size={18} className="text-indigo-600" />
-                                    <span>{auth?.user?.address}</span>
+                                    <div className="mt-2 flex items-center gap-3 rounded-2xl border p-4">
+                                        <MapPin size={18} className="text-indigo-600" />
+                                        <span>{auth?.user?.address}</span>
+                                    </div>
                                 </div>
-                            </div>
-                        )}
+                            )}
 
 
-                            {auth?.user?.company_name && (
+                            {auth?.user?.company_name&&(
                                 <div>
                                     <label className="text-sm text-gray-500">
                                         Company Name
@@ -223,19 +225,19 @@ export default function Profile() {
                             )}
 
 
-                       {auth?.user?.gst_no && (
-                            <div>
-                                <label className="text-sm text-gray-500">
-                                    GST Number
-                                </label>
+                            {auth?.user?.gst_no&&(
+                                <div>
+                                    <label className="text-sm text-gray-500">
+                                        GST Number
+                                    </label>
 
-                                <div className="mt-2 flex items-center gap-3 rounded-2xl border p-4">
-                                    <Receipt size={18} className="text-indigo-600" />
-                                    <span>{auth?.user?.gst_no}</span>
+                                    <div className="mt-2 flex items-center gap-3 rounded-2xl border p-4">
+                                        <Receipt size={18} className="text-indigo-600" />
+                                        <span>{auth?.user?.gst_no}</span>
+                                    </div>
                                 </div>
-                            </div>
-                        )}
-                         </div>
+                            )}
+                        </div>
                     </div>
 
                     {/* Account Summary */}
@@ -336,47 +338,145 @@ export default function Profile() {
                             </div>
 
 
+
                             {/* Form */}
-                            <div className="space-y-4">
+                            <div className="space-y-5">
 
-                                <input
-                                    type="text"
-                                    value={form.name}
-                                    onChange={(e) =>
-                                        setForm({ ...form, name: e.target.value })
-                                    }
-                                    className="w-full rounded-xl border p-3"
-                                />
+                                {/* Profile Image */}
+                                <div className="flex justify-center">
+                                    <div className="relative">
 
-                                <input
-                                    type="text"
-                                    value={form.phone_number}
-                                    onChange={(e) =>
-                                        setForm({ ...form, phone_number: e.target.value })
-                                    }
-                                    className="w-full rounded-xl border p-3"
-                                />
+                                        <img
+                                            src={
+                                                form.profile_pic
+                                                    ? URL.createObjectURL(form.profile_pic)
+                                                    :auth.user?.profile_pic
+                                                        ? `/storage/${auth.user.profile_pic}`
+                                                        :`https://ui-avatars.com/api/?name=${encodeURIComponent(
+                                                            auth.user?.name||"User"
+                                                        )}&background=2563eb&color=fff`
+                                            }
+                                            alt="Profile"
+                                            className="w-28 h-28 rounded-full object-cover border-4 border-indigo-100 shadow-lg"
+                                        />
+                                        <label className="absolute bottom-0 right-0 bg-gradient-to-r from-indigo-600 to-blue-600 text-white p-2.5 rounded-full cursor-pointer shadow-lg hover:scale-110 transition-all duration-200 flex items-center justify-center">
+                                            <Camera size={16} />
 
-                                <textarea
-                                    value={form.address}
-                                    onChange={(e) =>
-                                        setForm({ ...form, address: e.target.value })
-                                    }
-                                    rows={3}
-                                    className="w-full rounded-xl border p-3 resize-none"
-                                    placeholder="Address"
-                                />
+                                            <input
+                                                type="file"
+                                                accept="image/*"
+                                                className="hidden"
+                                                onChange={(e) =>
+                                                    setForm({
+                                                        ...form,
+                                                        profile_pic: e.target.files[0],
+                                                    })
+                                                }
+                                            />
+                                        </label>
 
+                                    </div>
+                                </div>
+
+                                {/* Name */}
+                                <div>
+                                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                                        Full Name
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        value={form.name}
+                                        onChange={(e) =>
+                                            setForm({
+                                                ...form,
+                                                name: e.target.value,
+                                            })
+                                        }
+                                        className="w-full rounded-xl border border-gray-300 px-4 py-3 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none"
+                                        placeholder="Enter your name"
+                                    />
+                                </div>
+
+                                {/* Mobile */}
+                                <div>
+                                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                                        Mobile Number
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        value={form.phone_number}
+                                        onChange={(e) =>
+                                            setForm({
+                                                ...form,
+                                                phone_number: e.target.value,
+                                            })
+                                        }
+                                        className="w-full rounded-xl border border-gray-300 px-4 py-3 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none"
+                                        placeholder="Enter mobile number"
+                                    />
+                                </div>
+
+                                {/* Address */}
+                                <div>
+                                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                                        Address
+                                    </label>
+
+                                    <textarea
+                                        rows={4}
+                                        value={form.address}
+                                        onChange={(e) =>
+                                            setForm({
+                                                ...form,
+                                                address: e.target.value,
+                                            })
+                                        }
+                                        className="w-full rounded-xl border border-gray-300 px-4 py-3 resize-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none"
+                                        placeholder="Enter your address"
+                                    />
+                                </div>
+
+                                {/* Save Button */}
                                 <button
+                                    type="button"
                                     onClick={handleUpdate}
                                     disabled={loading}
-                                    className={`w-full rounded-xl p-3 text-white transition ${loading
+                                    className={`w-full rounded-xl py-3 text-white font-semibold transition-all ${loading
                                         ? "bg-indigo-400 cursor-not-allowed"
                                         :"bg-indigo-600 hover:bg-indigo-700"
                                         }`}
                                 >
-                                    {loading? "Saving...":"Save Changes"}
+                                    {loading? (
+                                        <span className="flex items-center justify-center gap-2">
+                                            <svg
+                                                className="animate-spin h-5 w-5"
+                                                viewBox="0 0 24 24"
+                                                fill="none"
+                                            >
+                                                <circle
+                                                    className="opacity-25"
+                                                    cx="12"
+                                                    cy="12"
+                                                    r="10"
+                                                    stroke="currentColor"
+                                                    strokeWidth="4"
+                                                />
+                                                <path
+                                                    className="opacity-75"
+                                                    fill="currentColor"
+                                                    d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"
+                                                />
+                                            </svg>
+
+                                            Saving...
+                                        </span>
+                                    ):(
+                                        "Save Changes"
+                                    )}
                                 </button>
+
                             </div>
 
 
@@ -480,8 +580,8 @@ export default function Profile() {
                                     onClick={handlePasswordUpdate}
                                     disabled={loading}
                                     className={`w-full rounded-xl p-3 text-white transition ${loading
-                                            ? "bg-indigo-400 cursor-not-allowed"
-                                            :"bg-indigo-600 hover:bg-indigo-700"
+                                        ? "bg-indigo-400 cursor-not-allowed"
+                                        :"bg-indigo-600 hover:bg-indigo-700"
                                         }`}
                                 >
                                     {loading? (

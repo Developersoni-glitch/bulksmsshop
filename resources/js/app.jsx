@@ -4,10 +4,9 @@ import './bootstrap';
 import { createInertiaApp } from '@inertiajs/react';
 import { resolvePageComponent } from 'laravel-vite-plugin/inertia-helpers';
 import { createRoot } from 'react-dom/client';
-import { useState, useEffect } from "react";
-import FullPageLoader from "./Components/FullPageLoader";
-
-const appName = import.meta.env.VITE_APP_NAME || 'Laravel';
+import { useState, useEffect } from 'react';
+import FullPageLoader from "@/Components/FullPageLoader";
+import FrontendLayout from "@/Layouts/FrontendLayout";
 
 createInertiaApp({
     title: (title) => `${title}`,
@@ -19,54 +18,52 @@ createInertiaApp({
         ),
 
     setup({ el, App, props }) {
-        const root = createRoot(el);
+        const root=createRoot(el);
 
         function MainApp() {
-            const [loading, setLoading] = useState(true);
+            const [loading, setLoading]=useState(true);
 
             useEffect(() => {
-                if (document.readyState === 'complete') {
+                if (document.readyState==='complete') {
                     setLoading(false);
                 } else {
-                    const handleLoad = () => setLoading(false);
-
+                    const handleLoad=() => setLoading(false);
                     window.addEventListener('load', handleLoad);
-
-                    return () => {
-                        window.removeEventListener('load', handleLoad);
-                    };
+                    return () => window.removeEventListener('load', handleLoad);
                 }
             }, []);
 
-            return loading ? (
-                <FullPageLoader />
-            ) : (
-                <>
+            useEffect(() => {
+                const unlock=() => {
+                    const audio=new Audio();
+                    audio.play().catch(() => { });
+                };
+
+                window.addEventListener("click", unlock, { once: true });
+                window.addEventListener("touchstart", unlock, { once: true });
+
+                return () => {
+                    window.removeEventListener("click", unlock);
+                    window.removeEventListener("touchstart", unlock);
+                };
+            }, []);
+
+            const path=window.location.pathname;
+
+            const hideWhatsApp=
+                path.startsWith('/admin')||
+                path.startsWith('/forgot-password')||
+                path.startsWith('/reset-password')
+
+
+
+
+            if (loading) return <FullPageLoader />;
+
+            return (
+                <FrontendLayout hideWhatsApp={hideWhatsApp}>
                     <App {...props} />
-
-                    {/* ========================= */}
-                    {/* WHATSAPP FLOAT BUTTON */}
-                    {/* ========================= */}
-                    <a
-                        href="https://wa.me/9999107492"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="fixed bottom-6 left-[90px] z-50 group"
-                    >
-                        {/* Pulse ring animation */}
-                        <span className="absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75 animate-ping"></span>
-
-                        {/* Main button */}
-                        <span className="relative flex items-center justify-center h-14 w-14 rounded-full bg-green-500 hover:bg-green-600 text-white shadow-2xl transition-transform duration-300 group-hover:scale-110">
-                            <i className="fab fa-whatsapp text-2xl"></i>
-                        </span>
-
-                        {/* Tooltip */}
-                        <span className="absolute right-16 top-1/2 -translate-y-1/2 scale-0 group-hover:scale-100 transition bg-black text-white text-xs px-3 py-1 rounded-md whitespace-nowrap">
-                            Chat with us
-                        </span>
-                    </a>
-                </>
+                </FrontendLayout>
             );
         }
 

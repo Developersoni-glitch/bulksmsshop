@@ -21,7 +21,7 @@ import {
     Sparkles,
 } from "lucide-react";
 
-const paymentMethods = [
+const paymentMethods=[
     {
         icon: <Wallet size={32} />,
         title: "UPI Payment",
@@ -47,7 +47,7 @@ const paymentMethods = [
     },
 ];
 
-const bankDetails = [
+const bankDetails=[
     {
         label: "Company Name",
         value: "G Tech Web Marketing Pvt. Ltd.",
@@ -74,7 +74,7 @@ const bankDetails = [
     },
 ];
 
-const features = [
+const features=[
     {
         icon: <ShieldCheck size={28} />,
         title: "100% Secure Transactions",
@@ -138,40 +138,40 @@ const features = [
 //     },
 // ];
 
-const Payment = () => {
+const Payment=() => {
 
-useEffect(() => {
-    const form = document.getElementById("razorpay-payment-form");
+    useEffect(() => {
+        const form=document.getElementById("razorpay-payment-form");
 
-    if (!form) return;
+        if (!form) return;
 
-    if (form.children.length > 0) return;
+        if (form.children.length>0) return;
 
-    const script = document.createElement("script");
-    script.src = "https://checkout.razorpay.com/v1/payment-button.js";
-    script.async = true;
-    script.setAttribute(
-        "data-payment_button_id",
-        "pl_H4iRMdd2kYcI31"
-    );
+        const script=document.createElement("script");
+        script.src="https://checkout.razorpay.com/v1/payment-button.js";
+        script.async=true;
+        script.setAttribute(
+            "data-payment_button_id",
+            "pl_H4iRMdd2kYcI31"
+        );
 
-    form.appendChild(script);
+        form.appendChild(script);
 
-    return () => {
-        form.innerHTML = "";
+        return () => {
+            form.innerHTML="";
+        };
+    }, []);
+
+
+    const openRazorpay=() => {
+        const razorpayBtn=document.querySelector(
+            "#razorpay-payment-form .razorpay-payment-button"
+        );
+
+        if (razorpayBtn) {
+            razorpayBtn.click();
+        }
     };
-}, []);
-
-
-const openRazorpay = () => {
-    const razorpayBtn = document.querySelector(
-        "#razorpay-payment-form .razorpay-payment-button"
-    );
-
-    if (razorpayBtn) {
-        razorpayBtn.click();
-    }
-};
 
     return (
         <PageLayout title="Payment - BULK SMS SHOP">
@@ -420,7 +420,7 @@ const openRazorpay = () => {
                                         key={index}
                                         initial={{ opacity: 0, y: 40 }}
                                         whileInView={{ opacity: 1, y: 0 }}
-                                        transition={{ delay: index * 0.15 }}
+                                        transition={{ delay: index*0.15 }}
                                         viewport={{ once: true }}
                                         whileHover={{ y: -6 }}
                                         className="bg-white border border-gray-200 rounded-[32px] p-8 shadow-lg"
@@ -481,7 +481,7 @@ const openRazorpay = () => {
                                     key={index}
                                     initial={{ opacity: 0, y: 40 }}
                                     whileInView={{ opacity: 1, y: 0 }}
-                                    transition={{ delay: index * 0.1 }}
+                                    transition={{ delay: index*0.1 }}
                                     viewport={{ once: true }}
                                     whileHover={{ y: -8 }}
                                     className="group relative bg-white rounded-[32px] border border-gray-200 p-10 overflow-hidden shadow-lg"
@@ -528,14 +528,14 @@ const openRazorpay = () => {
                             Online Payment Option
                         </h2>
 
-                     
-                    <div className="mt-16 flex justify-center">
 
-                        <div className="w-auto max-w-[300px]">
-                            <form id="razorpay-payment-form"></form>
+                        <div className="mt-16 flex justify-center">
+
+                            <div className="w-auto max-w-[300px]">
+                                <form id="razorpay-payment-form"></form>
+                            </div>
+
                         </div>
-
-                    </div>
 
                     </div>
 
@@ -684,22 +684,14 @@ const openRazorpay = () => {
 
                                 {/* QR IMAGE */}
                                 <img
-                                    src="assets/img/imgi_10_kodak.jpg"
+                                    src="assets/img/imgi_10_kodak-copy.jpg"
                                     alt="UPI QR Code"
                                     className="w-full"
                                 />
 
                             </div>
 
-                            {/* <div className="rounded-[40px] overflow-hidden border border-gray-200 bg-white p-5 shadow-[0_20px_80px_rgba(0,0,0,0.08)]">
 
-                                <img
-                                    src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?q=80&w=1400&auto=format&fit=crop"
-                                    alt="Online Payment"
-                                    className="rounded-[30px] w-full h-[650px] object-cover"
-                                />
-
-                            </div> */}
 
                         </div>
 

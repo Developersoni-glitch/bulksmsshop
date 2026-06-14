@@ -6,6 +6,7 @@ use App\Http\Controllers\Admin\ContactFormController;
 use App\Http\Controllers\Admin\CustomerController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\OrderController;
+use App\Http\Controllers\Admin\SettingController;
 use App\Http\Controllers\Auth\OtpVerificationController;
 use App\Http\Controllers\Customer\BillingController;
 use App\Http\Controllers\Customer\DashboardController as CustomerDashboard;
@@ -30,12 +31,6 @@ Route::get('/', function () {
     ]);
 });
 
-// Route::get('/login', fn () => redirect('/'));
-// Route::get('/register', fn () => redirect('/'));
-// Route::get('/dashboard', function () {
-//     return Inertia::render('Dashboard');
-// })->middleware(['auth', 'verified'])->name('dashboard');
-
 Route::get('/rcs-business-messaging', fn () => Inertia::render('RcsBusinessMessaging'));
 Route::get('/promotional-sms', fn () => Inertia::render('PromotionalSms'));
 Route::get('/transactional-sms', fn () => Inertia::render('TransactionalSMS'));
@@ -55,7 +50,6 @@ Route::get('/pricing', fn () => Inertia::render('Pricing'));
 Route::get('/payment', fn () => Inertia::render('Payment'));
 Route::get('/integrations', fn () => Inertia::render('Integrations'));
 
-
 // Fronted contact us page
 Route::get('/contact-us', [PageController::class, 'ContactUs'])
     ->name('ContactUs');
@@ -65,7 +59,7 @@ Route::post('/contact-us', [PageController::class, 'SubmitContact'])->name('Subm
 Route::get('/about-us', fn () => Inertia::render(component: 'About'));
 Route::get('/terms-conditions', fn () => Inertia::render(component: 'TermsConditions'));
 Route::get('/privacy-policy', fn () => Inertia::render(component: 'PrivacyPolicy'));
-Route::get('/sitemap', fn () => Inertia::render(component: 'SiteMap'));
+// Route::get('/sitemap', fn () => Inertia::render(component: 'SiteMap'));
 Route::get('/dlt-guideline', fn () => Inertia::render(component: 'DltGuideline'));
 
 Route::get('/blog', function (Request $request) {
@@ -85,19 +79,13 @@ Route::post('/payment/failed', [PaymentController::class, 'failed']);
 Route::post('/send-password', [PaymentController::class, 'sendPassword']);
 Route::post('/verify-password', [PaymentController::class, 'verifyPassword']);
 
-
 /* ----------------------Customers Routes------------------------- */
 Route::get('/verify-otp', function () {
     return Inertia::render('Auth/VerifyOtp');
 })->name('otp.verify.page');
 
 Route::post('/verify-otp', [OtpVerificationController::class, 'verifyOtp']);
-
-// Route::get('/dashboard', function () {
-//     return Inertia::render('Dashboard');
-// })->middleware(['auth', 'verified'])->name('dashboard');
-
-Route::middleware(['auth'])->group(function () {
+Route::middleware(['auth', 'role:customer'])->group(function () {
 
     Route::get('/dashboard', [CustomerDashboard::class, 'index'])
         ->name('dashboard');
@@ -120,6 +108,7 @@ Route::prefix('admin')->group(function () {
 
     // Guest Routes
     Route::middleware('guest')->group(function () {
+        Route::get('/login', fn () => Inertia::render('Auth/Login'));
 
         Route::get('/login', fn () => Inertia::render('Admin/Auth/Login')
         )->name('admin.login');
@@ -128,7 +117,7 @@ Route::prefix('admin')->group(function () {
     });
 
     // Protected Admin Routes
-    Route::middleware(['admin'])->group(function () {
+    Route::middleware(['auth', 'role:admin'])->group(function () {
 
         Route::get('/dashboard', [DashboardController::class, 'Dashboard'])->name('admin.dashboard');
 
@@ -137,8 +126,24 @@ Route::prefix('admin')->group(function () {
             ->name('admin.customers');
 
         Route::get('/contact-form', [ContactFormController::class, 'ContactForm'])
-            ->name('admin.ContactForm');
+            ->name('admin.contact-form');
 
+        Route::post('/profile/update', [AdminAuthController::class, 'updateProfile'])
+            ->name('admin.profile.update');
+
+        Route::get('/settings/website', [SettingController::class, 'website'])
+            ->name('admin.settings.website');
+
+        Route::post('/settings/website', [SettingController::class, 'updateWebsite'])
+            ->name('admin.settings.website.update');
+
+        // SMTP Settings Page (GET)
+        Route::get('/settings/smtp', [SettingController::class, 'smtp'])
+            ->name('smtp');
+
+        // SMTP Settings Update (POST)
+        Route::post('/settings/smtp', [SettingController::class, 'updateSmtp'])
+            ->name('smtp.update');
     });
 
 });

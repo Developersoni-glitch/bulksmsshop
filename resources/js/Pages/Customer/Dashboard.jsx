@@ -45,14 +45,34 @@ export default function Dashboard() {
 
                 {/* Welcome */}
                 <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-indigo-600 via-blue-600 to-cyan-500 p-8 text-white shadow-xl">
-                    <h1 className="text-3xl font-bold">
-                        Welcome Back, {auth?.user?.name} 👋
-                    </h1>
 
-                    <p className="mt-3 text-white/90">
-                        Manage your account and orders from dashboard
-                    </p>
+                    <div className="flex flex-col md:flex-row md:items-center gap-5">
 
+                        {/* Profile Image */}
+                        <img
+                            src={
+                                auth?.user?.profile_pic
+                                    ? `/storage/${auth.user.profile_pic}`
+                                    :`https://ui-avatars.com/api/?name=${encodeURIComponent(
+                                        auth?.user?.name||"User"
+                                    )}&background=ffffff&color=2563eb&size=200`
+                            }
+                            alt={auth?.user?.name}
+                            className="w-20 h-20 rounded-full object-cover border-4 border-white shadow-lg"
+                        />
+
+                        {/* Content */}
+                        <div>
+                            <h1 className="text-3xl font-bold">
+                                Welcome Back, {auth?.user?.name} 👋
+                            </h1>
+
+                            <p className="mt-2 text-white/90">
+                                Manage your account and orders from dashboard
+                            </p>
+                        </div>
+
+                    </div>
 
                 </div>
 
@@ -119,25 +139,50 @@ export default function Dashboard() {
                         </thead>
 
                         <tbody>
+                            {recentOrders?.length>0? (
+                                recentOrders.map((order, i) => (
+                                    <tr key={i} className="border-b">
+                                        <td className="p-3">#{order.id}</td>
 
+                                        <td className="p-3">
+                                            {order.service}
+                                        </td>
 
-                            {recentOrders.map((order, i) => (
-                                <tr key={i} className="border-b">
-                                    <td className="p-3">#{order.id}</td>
-                                    <td className="p-3">{order.service}</td>
-                                    <td className="p-3">
-                                        <span
-                                            className={`px-3 py-1 rounded-full text-xs font-semibold ${order.status==="paid"
-                                                ? "bg-green-100 text-green-700"
-                                                :"bg-red-100 text-red-700"
-                                                }`}
-                                        >
-                                            {order.status?.charAt(0).toUpperCase()+order.status?.slice(1)}
-                                        </span>
+                                        <td className="p-3">
+                                            <span
+                                                className={`px-3 py-1 rounded-full text-xs font-semibold ${order.status==="paid"
+                                                    ? "bg-green-100 text-green-700"
+                                                    :"bg-red-100 text-red-700"
+                                                    }`}
+                                            >
+                                                {order.status?.charAt(0).toUpperCase()+
+                                                    order.status?.slice(1)}
+                                            </span>
+                                        </td>
+
+                                        <td className="p-3">
+                                            {order.amount}
+                                        </td>
+                                    </tr>
+                                ))
+                            ):(
+                                <tr>
+                                    <td
+                                        colSpan="4"
+                                        className="py-10 text-center text-gray-500"
+                                    >
+                                        <div className="flex flex-col items-center">
+                                            <p className="text-lg font-semibold">
+                                                No Orders Found
+                                            </p>
+
+                                            <p className="text-sm text-gray-400 mt-1">
+                                                There are no orders available.
+                                            </p>
+                                        </div>
                                     </td>
-                                    <td className="p-3">{order.amount}</td>
                                 </tr>
-                            ))}
+                            )}
                         </tbody>
                     </table>
                 </div>

@@ -190,48 +190,11 @@ export default function LeadGenerationBFSI() {
                             </h1>
 
                             <p className="mt-8 max-w-2xl text-lg leading-8 text-gray-600">
-                             Gage your business to new heights through end to end lead generation.Get high quality leads and increase your business eligibility.
-                            At bulk sms shop we keep in mind your need, interests for BFSI (banking financial services and insurance solutions) digitally for best results.
+                                Gage your business to new heights through end to end lead generation.Get high quality leads and increase your business eligibility.
+                                At bulk sms shop we keep in mind your need, interests for BFSI (banking financial services and insurance solutions) digitally for best results.
                             </p>
 
 
-
-                            {/* STATS */}
-                            {/* <div className="mt-14 grid grid-cols-2 gap-6 md:grid-cols-4">
-
-                                <div>
-                                    <Counter end={100} suffix="M+" />
-
-                                    <p className="mt-2 text-sm text-gray-600">
-                                        Qualified Leads
-                                    </p>
-                                </div>
-
-                                <div>
-                                    <Counter end={190} suffix="+" />
-
-                                    <p className="mt-2 text-sm text-gray-600">
-                                        Campaigns
-                                    </p>
-                                </div>
-
-                                <div>
-                                    <Counter end={99} suffix="%" />
-
-                                    <p className="mt-2 text-sm text-gray-600">
-                                        Delivery Rate
-                                    </p>
-                                </div>
-
-                                <div>
-                                    <Counter end={24} suffix="/7" />
-
-                                    <p className="mt-2 text-sm text-gray-600">
-                                        Support
-                                    </p>
-                                </div>
-
-                            </div> */}
 
                         </motion.div>
 
@@ -294,7 +257,7 @@ export default function LeadGenerationBFSI() {
                 </section>
 
                 {/* FEATURES */}
-                <section className="relative z-10 px-4 pb-24">
+                <section className="relative z-10 px-4 py-24">
 
                     <div className="mx-auto max-w-7xl">
 

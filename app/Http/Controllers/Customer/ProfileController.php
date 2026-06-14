@@ -9,6 +9,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Storage;
 use Inertia\Inertia;
 
 class ProfileController extends Controller
@@ -20,21 +21,45 @@ class ProfileController extends Controller
 
     public function update(Request $request)
     {
-        $request->validate([
-            'name' => 'required',
-            'phone_number' => 'nullable',
-            'address' => 'nullable',
-        ]);
+        try {
 
-        $user = auth()->user();
+            $request->validate([
+                'name' => 'required|string|max:255',
+                'phone_number' => 'nullable|string|max:20',
+                'address' => 'nullable|string|max:1000',
+                'profile_pic' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
+            ]);
 
-        $user->update([
-            'name' => $request->name,
-            'phone_number' => $request->phone_number,
-            'address' => $request->address,
-        ]);
+            $user = auth()->user();
 
-        return back()->with('success', 'Profile updated successfully');
+            // Upload New Profile Image
+            if ($request->hasFile('profile_pic')) {
+
+                // Delete old image
+                if ($user->profile_pic && Storage::disk('public')->exists($user->profile_pic)) {
+                    Storage::disk('public')->delete($user->profile_pic);
+                }
+
+                $profilePic = $request->file('profile_pic')
+                    ->store('profile-images', 'public');
+
+                $user->profile_pic = $profilePic;
+            }
+
+            $user->name = $request->name;
+            $user->phone_number = $request->phone_number;
+            $user->address = $request->address;
+
+            $user->save();
+
+            return back()->with('success', 'Profile updated successfully');
+
+        } catch (\Exception $e) {
+
+            Log::error('Profile Update Error: '.$e->getMessage());
+
+            return back()->with('error', 'Something went wrong');
+        }
     }
 
     public function changePassword(Request $request)
@@ -75,7 +100,8 @@ class ProfileController extends Controller
             $request->session()->invalidate();
             $request->session()->regenerateToken();
 
-            return redirect('/')->with('success', 'Password changed. Please login again.');
+            return redirect('/');
+            // return redirect('/')->with('success', 'Password changed. Please login again.');
 
         } catch (\Exception $e) {
 

@@ -6,24 +6,23 @@ use Closure;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
 
-class AdminMiddleware
+class RoleMiddleware
 {
     /**
      * Handle an incoming request.
      *
      * @param  Closure(Request): (Response)  $next
      */
-    public function handle(Request $request, Closure $next): Response
+    public function handle(Request $request, Closure $next, string $role)
     {
-          if (!auth()->check()) {
-            return redirect('/admin/login');
+        if (! auth()->check()) {
+            return redirect('/');
         }
 
-        if (auth()->user()->role !== 'admin') {
-            abort(403);
+        if (auth()->user()->role !== $role) {
+            abort(403, 'Unauthorized access');
         }
 
         return $next($request);
     }
-
 }

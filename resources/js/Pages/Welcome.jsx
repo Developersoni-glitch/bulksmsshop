@@ -54,19 +54,19 @@ export default function Welcome() {
         FaLock, FaUser, FaBell
     ];
 
-    const startDate = new Date("2009-12-23");
-            const today = new Date();
+    const startDate=new Date("2009-12-23");
+    const today=new Date();
 
-            let years = today.getFullYear() - startDate.getFullYear();
+    let years=today.getFullYear()-startDate.getFullYear();
 
-            const monthDiff = today.getMonth() - startDate.getMonth();
+    const monthDiff=today.getMonth()-startDate.getMonth();
 
-            if (
-                monthDiff < 0 ||
-                (monthDiff === 0 && today.getDate() < startDate.getDate())
-            ) {
-                years--;
-            }
+    if (
+        monthDiff<0||
+        (monthDiff===0&&today.getDate()<startDate.getDate())
+    ) {
+        years--;
+    }
 
 
     return (
@@ -228,11 +228,11 @@ export default function Welcome() {
                         </div>
                     </div>
 
-                     <div className="">
-                        <TeamsSection/>
+                    <div className="">
+                        <TeamsSection />
                     </div>
 
-                
+
                     <div className="">
                         <LibrarySection />
                     </div>
@@ -251,8 +251,6 @@ export default function Welcome() {
                         <WidgetsSection />
 
                     </div>
-
-
 
                     <div className="">
                         <Testimonials />
