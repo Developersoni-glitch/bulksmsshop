@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 
-const containerVariants={
+const containerVariants = {
     hidden: { opacity: 0 },
     visible: {
         opacity: 1,
@@ -8,7 +8,7 @@ const containerVariants={
     }
 };
 
-const itemVariants={
+const itemVariants = {
     hidden: { opacity: 0, y: 30 },
     visible: {
         opacity: 1,
@@ -18,7 +18,7 @@ const itemVariants={
 };
 
 export default function RcsContentSections() {
-    const coreFeatures=[
+    const coreFeatures = [
         { icon: "fas fa-image", title: "High Quality Media", desc: "Send HD images, videos & files with no compression.", color: "bg-blue-500" },
         { icon: "fas fa-check-double", title: "Read Receipts", desc: "Know when users read your message.", color: "bg-green-500" },
         { icon: "fas fa-user-check", title: "Verified Sender", desc: "Show brand name & logo to build trust.", color: "bg-purple-500" },
@@ -27,12 +27,12 @@ export default function RcsContentSections() {
         { icon: "fas fa-shield-alt", title: "Secure Messaging", desc: "End-to-end safe communication.", color: "bg-indigo-500" },
     ];
 
-    const whyBusiness=[
+    const whyBusiness = [
         "Better Engagement", "High Personalization", "Verified Trust",
         "Low Cost Marketing", "Real-time Insights", "Rich Experience"
     ];
 
-    const useCases=[
+    const useCases = [
         { name: "Retail", icon: "fas fa-shopping-bag" },
         { name: "Finance", icon: "fas fa-university" },
         { name: "Travel", icon: "fas fa-plane" },
@@ -56,19 +56,7 @@ export default function RcsContentSections() {
             <div className="max-w-7xl mx-auto px-4 space-y-24 relative z-10">
 
 
-                {/* <motion.div
-                    initial={{ opacity: 0, scale: 0.95 }}
-                    whileInView={{ opacity: 1, scale: 1 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.7 }}
-                    className="rounded-3xl overflow-hidden shadow-2xl group"
-                >
-                    <motion.img
-                        src="https://www.gtechwebmarketing.com/storage/coworking-1.jpg"
-                        className="w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                        alt="RCS"
-                    />
-                </motion.div> */}
+
 
                 {/* INTRO TEXT */}
                 <motion.div
@@ -107,18 +95,30 @@ export default function RcsContentSections() {
                         <h3 className="text-3xl md:text-4xl font-bold mb-4 text-gray-900">
                             How RCS Works?
                         </h3>
-                        <p className="text-gray-600 leading-relaxed text-lg">
-                            RCS replaces traditional SMS & MMS by enabling rich media,
-                            interactive buttons, carousels, and real-time communication.
-                            It works via mobile data or Wi-Fi - no app install required.
+                        <p className="text-gray-600 leading-relaxed text-lg mb-4">
+                            RCS Business Messaging enables brands to deliver rich, interactive conversations directly through their customers' native messaging apps. The process begins with creating engaging messages that can include high-quality images, videos, carousels, product catalogs, and actionable buttons. This allows businesses to move beyond traditional text messaging and offer a more immersive communication experience.
+
                         </p>
-                        <motion.button
+
+                        <p className="text-gray-600 leading-relaxed text-lg mb-4">
+                            Once the campaign is ready, messages are sent through a verified business profile, displaying your brand name and logo to establish credibility and build customer trust. Unlike standard SMS, RCS provides a branded environment that reassures customers they are interacting with an authentic business.
+
+                        </p>
+
+                          <p className="text-gray-600 leading-relaxed text-lg">
+                            Customers can then engage with your messages in real time using features such as quick replies, click-to-call buttons, website links, and map directions. These interactive capabilities simplify the customer journey, making it easier for users to explore products, seek support, book services, or complete purchases directly from the conversation.
+
+                        </p>
+
+
+
+                        {/* <motion.button
                             whileHover={{ scale: 1.05 }}
                             whileTap={{ scale: 0.95 }}
                             className="mt-6 px-6 py-3 bg-blue-400 text-white rounded-xl font-semibold shadow-lg shadow-purple-500/30"
                         >
                             Learn More →
-                        </motion.button>
+                        </motion.button> */}
                     </motion.div>
 
                     <motion.div
@@ -138,7 +138,7 @@ export default function RcsContentSections() {
                 </div>
 
                 {/* CORE FEATURES GRID */}
-                <div>
+                <div id="features">
                     <motion.div
                         initial={{ opacity: 0, y: 20 }}
                         whileInView={{ opacity: 1, y: 0 }}

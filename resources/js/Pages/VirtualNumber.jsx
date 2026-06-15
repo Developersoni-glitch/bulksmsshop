@@ -168,27 +168,11 @@ export default function VirtualNumber() {
                                 </h1>
 
                                 <p className="mt-8 text-lg leading-8 text-gray-600">
-                                    A virtual phone number has no physical phone
-                                    line associated with it. Grow your
-                                    businesswith the help of virtual phone
-                                    number. Calls from virtual phone number can
-                                    be made from anywhere worldwide. By
-                                    activating virtual phone number for your
-                                    business you can create the impression that
-                                    your business has locations in all of the
-                                    world’s top markets which will add to your
-                                    brand and prestige.
+                                 A virtual phone number has no physical phone line associated with it. Grow your business with the help of virtual phone number. Calls from virtual phone number can be made from anywhere worldwide. By activating virtual phone number for your business you can create the impression that your business has locations in all of the world’s top markets which will add to your brand and prestige.
                                 </p>
 
                                 <p className="mt-8 text-lg leading-8 text-gray-600">
-                                    Managing business phone calls from your
-                                    personal phone number can become very
-                                    annoying this is why many new and
-                                    established business owners use virtual
-                                    phone number. Whether you run a small
-                                    business website or E- commerce houses with
-                                    virtual phone number for your customers you
-                                    can grow your business.
+                                    Managing business phone calls from your personal phone number can become very unprofessional this is why many new and established business owners use virtual phone number. Whether you run a small business website or E-Commerce houses with virtual phone number for your customers you can grow your business.
                                 </p>
                             </motion.div>
 

@@ -131,11 +131,11 @@ Route::prefix('admin')->group(function () {
         Route::post('/profile/update', [AdminAuthController::class, 'updateProfile'])
             ->name('admin.profile.update');
 
-        Route::get('/settings/website', [SettingController::class, 'website'])
-            ->name('admin.settings.website');
+        Route::get('/settings/website', [SettingController::class, 'websiteSetting'])
+            ->name('settings.website');
 
-        Route::post('/settings/website', [SettingController::class, 'updateWebsite'])
-            ->name('admin.settings.website.update');
+        Route::post('/settings/website', [SettingController::class, 'updateWebsiteSetting'])
+            ->name('settings.website.update');
 
         // SMTP Settings Page (GET)
         Route::get('/settings/smtp', [SettingController::class, 'smtp'])

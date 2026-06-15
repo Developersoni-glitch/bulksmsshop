@@ -122,6 +122,8 @@ export default function Navbar() {
                     />
                 </Link>
 
+               
+
                 {/* DESKTOP MENU */}
                 <nav className="hidden lg:flex gap-8 items-center font-medium cursor-pointer">
                     <Link href="/" className={`${activeLink("/")}`}>

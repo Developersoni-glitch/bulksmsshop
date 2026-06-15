@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1:3307
--- Generation Time: Jun 15, 2026 at 06:56 AM
+-- Generation Time: Jun 15, 2026 at 12:40 PM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -104,13 +104,6 @@ CREATE TABLE `cache` (
   `value` mediumtext NOT NULL,
   `expiration` int(11) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-
---
--- Dumping data for table `cache`
---
-
-INSERT INTO `cache` (`key`, `value`, `expiration`) VALUES
-('laravel-cache-settings', 'a:8:{s:11:\"mail_mailer\";s:4:\"smtp\";s:9:\"mail_host\";s:14:\"smtp.gmail.com\";s:9:\"mail_port\";s:3:\"587\";s:13:\"mail_username\";s:20:\"ravi982134@gmail.com\";s:13:\"mail_password\";s:16:\"qhvazcyulqaiknpv\";s:15:\"mail_encryption\";s:3:\"tls\";s:17:\"mail_from_address\";s:20:\"ravi982134@gmail.com\";s:14:\"mail_from_name\";s:7:\"laravel\";}', 2096859115);
 
 -- --------------------------------------------------------
 
@@ -1053,7 +1046,7 @@ INSERT INTO `users` (`id`, `name`, `email`, `email_verified_at`, `phone_number`,
 (4, 'Ravi kumar', 'ravi@gmail.com', '2026-06-08 01:42:32', '9821345742', 'abc', 'dsfsf', NULL, '$2y$12$WjIP.05XEh.tn8dBN6cJe.MymnAPUkPzgNL8pXcwc/y9dN3F9RP8a', 'customer', 'active', NULL, NULL, '2026-06-08 01:42:27', '2026-06-08 01:42:32'),
 (32, 'karan', 'karan@gmail.com', '2026-06-09 23:36:40', '9821345742', NULL, NULL, NULL, '$2y$12$98CBdkWk3MkUdU5nnmjVReuBwNcn4sjim3N4mmZao.QmcDzczasdC', 'customer', 'active', NULL, NULL, '2026-06-09 23:36:40', '2026-06-09 23:36:40'),
 (33, 'Abhishek kumar', 'abhijhr003@gmail.com', '2026-06-10 04:50:39', '8981150731', NULL, NULL, NULL, '$2y$12$U2/ThoXkcZ55BSCz9cBgJ.5rpQZoTBkn.ecD2dTMyqagtNag5YPLq', 'customer', 'active', NULL, NULL, '2026-06-10 04:50:39', '2026-06-10 04:50:39'),
-(34, 'Ravi kumar', 'ravi982134@gmail.com', '2026-06-10 22:54:19', '9821345742', NULL, NULL, NULL, '$2y$12$3Jb/r9sES7hhx8mXK.bE7urhOadwUIJfB7Y9PbFaXdLuSeDJPGAxS', 'customer', 'active', 'profile-images/WoZ2js4foTUNkGLFdrVi1V4kJymdaOh4TzrfHUUU.jpg', 'ZWgyIpvZnnK8qUT9lwPmZykzCcmtkgOCWyGj93DkR9Rg6Sd0dWCRaV5KmYps', '2026-06-10 22:54:19', '2026-06-14 12:41:57');
+(34, 'Ravi kumar', 'ravi982134@gmail.com', '2026-06-10 22:54:19', '9821345742', NULL, NULL, NULL, '$2y$12$3Jb/r9sES7hhx8mXK.bE7urhOadwUIJfB7Y9PbFaXdLuSeDJPGAxS', 'customer', 'active', 'profile-images/WoZ2js4foTUNkGLFdrVi1V4kJymdaOh4TzrfHUUU.jpg', '8Ept0admTJlVCH8d2al8IYqn1mLjSdYkTYYBkenI7oSJqdhzZNvSpDdeOSM3', '2026-06-10 22:54:19', '2026-06-14 12:41:57');
 
 -- --------------------------------------------------------
 

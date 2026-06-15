@@ -54,28 +54,28 @@ const socialLinks = [
     {
         icon: "fab fa-facebook-f",
         color: "hover:bg-[#1877F2] hover:shadow-blue-500/40",
-        link: "https://www.facebook.com/gtechwebmarketing/?fref=ts",
+        link: "https://www.facebook.com/gtechwebmarketing/",
     },
     {
         icon: "fab fa-x-twitter",
         color: "hover:bg-black hover:shadow-black/40",
-        link: "https://x.com/bulksmsshop",
+        link: "https://x.com/gtechweb123",
     },
     {
         icon: "fab fa-youtube",
         color: "hover:bg-[#FF0000] hover:shadow-red-500/40",
-        link: "#",
+        link: "https://www.youtube.com/@gtechwebmarketing",
     },
     {
         icon: "fab fa-linkedin-in",
         color: "hover:bg-[#0A66C2] hover:shadow-blue-500/40",
-        link: "#",
+        link: "https://www.linkedin.com/company/gtechwebmarketing/",
     },
     {
         icon: "fab fa-instagram",
         color:
             "hover:bg-gradient-to-tr hover:from-pink-500 hover:via-yellow-400 hover:to-purple-600 hover:shadow-pink-500/40",
-        link: "#",
+        link: "https://www.instagram.com/gtechwebmarketing",
     },
 ];
 
@@ -232,17 +232,7 @@ export default function Footer() {
 
 
 
-                        {/* RIGHT SIDE ICONS */}
-                        {/* <div className="flex items-center gap-2">
-
-                                  <img src="/assets/img/stamps/1.png" className="h-16 w-16 opacity-70 hover:opacity-100 transition" />
-                                    <img src="/assets/img/stamps/3.png" className="h-16 w-16 opacity-70 hover:opacity-100 transition" />
-
-                                      <img src="/assets/img/stamps/4.png" className="h-16 w-16 opacity-70 hover:opacity-100 transition" />
-                                 <img src="/assets/img/stamps/5.png" className="h-16 w-16 opacity-70 hover:opacity-100 transition" />
-                                </div> */}
-
-
+                   
                         <ul className="space-y-3">
 
                             {/* PHONE */}
@@ -339,7 +329,7 @@ export default function Footer() {
                 <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 text-sm text-gray-600 lg:flex-row">
 
                     <p>
-                        © {new Date().getFullYear()} G Tech Web Marketing. All Rights Reserved.
+                        © {new Date().getFullYear()} <a href="https://www.gtechwebmarketing.com/" className="text-blue-500 hover:underline">G Tech Web Marketing</a>. All Rights Reserved.
                     </p>
 
                     <div className="flex gap-4">

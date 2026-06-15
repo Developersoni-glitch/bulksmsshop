@@ -123,10 +123,10 @@ export default function RcsFeatures() {
                                 {features[active].desc}
                             </p>
 
-                            <button className={`px-8 py-3 rounded-xl text-white font-semibold
+                            <a href="#features" className={`px-8 py-3 rounded-xl text-white font-semibold
                                 bg-gradient-to-r ${features[active].color} shadow-lg`}>
                                 Explore Feature →
-                            </button>
+                            </a>
                         </motion.div>
                     </AnimatePresence>
 

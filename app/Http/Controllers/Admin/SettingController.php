@@ -10,6 +10,151 @@ use Inertia\Inertia;
 
 class SettingController extends Controller
 {
+
+public function websiteSetting()
+{
+    try {
+
+        $settings = [
+            'site_name'         => SettingService::get('site_name'),
+            'contact_email'     => SettingService::get('contact_email'),
+            'contact_phone'     => SettingService::get('contact_phone'),
+            'address'           => SettingService::get('address'),
+
+            'meta_title'        => SettingService::get('meta_title'),
+            'meta_description'  => SettingService::get('meta_description'),
+
+            'footer_about'      => SettingService::get('footer_about'),
+            'copyright_text'    => SettingService::get('copyright_text'),
+
+            'facebook_url'      => SettingService::get('facebook_url'),
+            'instagram_url'     => SettingService::get('instagram_url'),
+            'twitter_url'       => SettingService::get('twitter_url'),
+            'linkedin_url'      => SettingService::get('linkedin_url'),
+            'youtube_url'       => SettingService::get('youtube_url'),
+
+            'logo'              => SettingService::get('logo'),
+            'favicon'           => SettingService::get('favicon'),
+
+            'stamp1'            => SettingService::get('stamp1'),
+            'stamp2'            => SettingService::get('stamp2'),
+            'stamp3'            => SettingService::get('stamp3'),
+            'stamp4'            => SettingService::get('stamp4'),
+            'stamp5'            => SettingService::get('stamp5'),
+        ];
+
+        return Inertia::render('Admin/Settings/WebsiteSettings', [
+            'settings' => $settings,
+        ]);
+
+    } catch (\Exception $e) {
+
+        Log::error('Website settings page error: ' . $e->getMessage());
+
+        return back()->with('error', 'Failed to load website settings');
+    }
+}
+
+
+public function updateWebsiteSetting(Request $request)
+{
+    try {
+
+        $request->validate([
+            'site_name'         => 'required|string|max:255',
+            'contact_email'     => 'nullable|email|max:255',
+            'contact_phone'     => 'nullable|string|max:30',
+            'address'           => 'nullable|string',
+
+            'meta_title'        => 'nullable|string|max:255',
+            'meta_description'  => 'nullable|string',
+
+            'footer_about'      => 'nullable|string',
+            'copyright_text'    => 'nullable|string',
+
+            'facebook_url'      => 'nullable|url',
+            'instagram_url'     => 'nullable|url',
+            'linkedin_url'      => 'nullable|url',
+            'twitter_url'       => 'nullable|url',
+            'youtube_url'       => 'nullable|url',
+
+            'logo'              => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
+            'favicon'           => 'nullable|image|mimes:jpg,jpeg,png,ico,webp|max:1024',
+
+            'stamp1'            => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
+            'stamp2'            => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
+            'stamp3'            => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
+            'stamp4'            => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
+            'stamp5'            => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
+        ]);
+
+        // Normal Fields Save
+        foreach ($request->except([
+            'logo',
+            'favicon',
+            'stamp1',
+            'stamp2',
+            'stamp3',
+            'stamp4',
+            'stamp5',
+        ]) as $key => $value) {
+
+            SettingService::set($key, $value);
+        }
+
+        // Logo Upload
+        if ($request->hasFile('logo')) {
+
+            $logo = $request->file('logo')
+                ->store('settings', 'public');
+
+            SettingService::set('logo', $logo);
+        }
+
+        // Favicon Upload
+        if ($request->hasFile('favicon')) {
+
+            $favicon = $request->file('favicon')
+                ->store('settings', 'public');
+
+            SettingService::set('favicon', $favicon);
+        }
+
+        // Stamp Uploads
+        for ($i = 1; $i <= 5; $i++) {
+
+            $field = "stamp{$i}";
+
+            if ($request->hasFile($field)) {
+
+                $path = $request->file($field)
+                    ->store('settings/stamps', 'public');
+
+                SettingService::set($field, $path);
+            }
+        }
+
+        return back()->with(
+            'success',
+            'Website settings updated successfully.'
+        );
+
+    } catch (\Exception $e) {
+
+        Log::error(
+            'Website settings update error: ' .
+            $e->getMessage()
+        );
+
+        return back()->with(
+            'error',
+            'Failed to update website settings.'
+        );
+    }
+}
+
+
+
     // =========================
     // SMTP PAGE
     // =========================

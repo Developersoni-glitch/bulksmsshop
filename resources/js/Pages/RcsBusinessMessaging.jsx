@@ -200,7 +200,7 @@ export default function RcsBusinessMessaging() {
 
     const floatingBubbles=[
         { icon: FaImage, text: "Image sent", delay: 0, x: "10%", y: "80%", duration: 18 },
-        { icon: FaCheck, text: "Delivered", delay: 3, x: "85%", y: "70%", duration: 22 },
+        // { icon: FaCheck, text: "Delivered", delay: 3, x: "85%", y: "70%", duration: 22 },
         { icon: FaCommentDots, text: "Typing...", delay: 6, x: "5%", y: "50%", duration: 20 },
         { icon: FaVideo, text: "Video shared", delay: 9, x: "80%", y: "40%", duration: 19 },
         { icon: FaLock, text: "Encrypted", delay: 12, x: "15%", y: "30%", duration: 21 },
@@ -332,28 +332,6 @@ export default function RcsBusinessMessaging() {
                             </motion.p>
 
 
-
-                            {/* Stats Row */}
-                            {/* <motion.div
-                                initial={{ opacity: 0 }}
-                                animate={{ opacity: 1 }}
-                                transition={{ delay: 1.6 }}
-                                className="grid grid-cols-2 md:grid-cols-4 gap-4"
-                            >
-                                <CounterCard
-                                        target={99}
-                                        suffix="%"
-                                        label={
-                                            <>
-                                                Delivery <br />
-                                                Rate
-                                            </>
-                                        }
-                                    />
-                                      <CounterCard target={3} suffix="x" label="More Engagement" />
-                                <CounterCard target={190} suffix="+" label="Network Coverage" />
-                                <CounterCard target={100} suffix="M+" label="Messages Delivered" />
-                            </motion.div> */}
                         </motion.div>
 
                         {/* RIGHT VIDEO */}

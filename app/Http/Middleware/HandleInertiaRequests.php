@@ -4,6 +4,7 @@ namespace App\Http\Middleware;
 
 use Illuminate\Http\Request;
 use Inertia\Middleware;
+use App\Services\SettingService;
 
 class HandleInertiaRequests extends Middleware
 {
@@ -28,17 +29,39 @@ class HandleInertiaRequests extends Middleware
      * @return array<string, mixed>
      */
     public function share(Request $request): array
-    {
-        return [
-            ...parent::share($request),
-            'auth' => [
-                'user' => $request->user(),
-            ],
+{
+    return array_merge(parent::share($request), [
 
-            'flash' => [
+        // Auth
+        'auth' => [
+            'user' => $request->user(),
+        ],
+
+        // Flash Messages
+        'flash' => [
             'success' => fn () => $request->session()->get('success'),
             'error' => fn () => $request->session()->get('error'),
         ],
-        ];
-    }
+
+        // WEBSITE SETTINGS (ADD THIS)
+        'websiteSettings' => [
+            'site_name'        => SettingService::get('site_name'),
+            'meta_title'       => SettingService::get('meta_title'),
+            'meta_description' => SettingService::get('meta_description'),
+            'meta_keywords'    => SettingService::get('meta_keywords'),
+
+            'logo'             => SettingService::get('logo'),
+            'favicon'          => SettingService::get('favicon'),
+
+            'facebook_url'     => SettingService::get('facebook_url'),
+            'instagram_url'    => SettingService::get('instagram_url'),
+            'linkedin_url'     => SettingService::get('linkedin_url'),
+            'twitter_url'      => SettingService::get('twitter_url'),
+            'youtube_url'      => SettingService::get('youtube_url'),
+
+            'copyright_text'   => SettingService::get('copyright_text'),
+        ],
+
+    ]);
+}
 }

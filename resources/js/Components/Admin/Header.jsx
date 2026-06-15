@@ -288,6 +288,7 @@ const Header = ({ setOpen }) => {
                                             onChange={(e) =>
                                                 setData("password", e.target.value)
                                             }
+                                            placeholder="Enter new password"
                                             className="w-full border rounded-xl px-4 py-3 focus:ring-2 focus:ring-blue-500"
                                         />
 
@@ -317,7 +318,8 @@ const Header = ({ setOpen }) => {
                                                     e.target.value
                                                 )
                                             }
-                                            className="w-full border rounded-xl px-4 py-3 focus:ring-2 focus:ring-blue-500"
+                                            placeholder="Confirm new password"
+                                            className="w-full border rounded-xl px-4 py-3 focus:ring-2 focus:ring-blue-500 placeholder:text-gray-400"
                                         />
                                     </div>
 
@@ -331,7 +333,7 @@ const Header = ({ setOpen }) => {
                             <div className="border-t p-5 flex flex-col sm:flex-row gap-3">
                                 <button
                                     type="button"
-                                    onClick={() => setShowProfile(false)}
+                                    onClick={() => setShowSettings(false)}
                                     className="flex-1 py-3 rounded-xl bg-gray-100 hover:bg-gray-200 transition"
                                 >
                                     Cancel

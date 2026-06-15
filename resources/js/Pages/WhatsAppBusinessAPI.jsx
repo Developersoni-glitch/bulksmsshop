@@ -223,69 +223,7 @@ export default function WhatsAppBusinessAPI() {
     return (
         <PageLayout title="WhatsApp Business API">
 
-            <div className=" px-4 bg-gray-50">
-
-                {/* BACKGROUND */}
-                <div className="absolute inset-0 overflow-hidden">
-
-                    {/* BLUR EFFECT */}
-                    <motion.div
-                        animate={{
-                            x: [0, 120, 0],
-                            y: [0, 80, 0],
-                        }}
-                        transition={{
-                            duration: 14,
-                            repeat: Infinity,
-                            ease: "easeInOut",
-                        }}
-                        className="absolute -left-40 top-0 h-[500px] w-[500px] rounded-full bg-cyan-400/30 blur-[120px]"
-                    />
-
-                    <motion.div
-                        animate={{
-                            x: [0, -120, 0],
-                            y: [0, -60, 0],
-                        }}
-                        transition={{
-                            duration: 16,
-                            repeat: Infinity,
-                            ease: "easeInOut",
-                        }}
-                        className="absolute -right-40 bottom-0 h-[500px] w-[500px] rounded-full bg-blue-400/30 blur-[120px]"
-                    />
-
-                    {/* FLOATING */}
-                    <motion.div
-                        animate={{
-                            y: [0, -30, 0],
-                            x: [0, 20, 0],
-                        }}
-                        transition={{
-                            duration: 8,
-                            repeat: Infinity,
-                            ease: "easeInOut",
-                        }}
-                        className="absolute left-[20%] top-[30%] h-24 w-24 rounded-full bg-cyan-400/20 blur-3xl"
-                    />
-
-                    <motion.div
-                        animate={{
-                            y: [0, 40, 0],
-                            x: [0, -20, 0],
-                        }}
-                        transition={{
-                            duration: 10,
-                            repeat: Infinity,
-                            ease: "easeInOut",
-                        }}
-                        className="absolute right-[15%] top-[20%] h-32 w-32 rounded-full bg-blue-400/20 blur-3xl"
-                    />
-
-                    {/* GRID */}
-                    <div className="absolute inset-0 bg-[linear-gradient(rgba(0,0,0,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(0,0,0,0.03)_1px,transparent_1px)] bg-[size:80px_80px]" />
-
-                </div>
+            <div className="px-4 bg-gray-50">
 
                 {/* HERO */}
                 <section className="relative z-10 px-4 pt-24 pb-24">
@@ -458,9 +396,9 @@ export default function WhatsAppBusinessAPI() {
                                 WhatsApp API Business Profile
                             </h2>
 
-                            <p className="text-center mt-4 text-gray-600">
+                            {/* <p className="text-center mt-4 text-gray-600">
                                 Key Features
-                            </p>
+                            </p> */}
                         </div>
 
                         <div className="grid lg:grid-cols-2 gap-20 items-center">

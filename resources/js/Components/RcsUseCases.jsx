@@ -143,13 +143,6 @@ export default function RcsUseCases() {
                                     {item.desc}
                                 </p>
 
-                                {/* Arrow indicator on hover */}
-                                <motion.div
-                                    className="absolute bottom-6 right-6 w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity"
-                                    whileHover={{ x: 3 }}
-                                >
-                                    <i className="fas fa-arrow-right text-gray-600 text-xs" />
-                                </motion.div>
 
                                 {/* Number badge */}
                                 <div className="absolute top-6 right-6 text-5xl font-bold text-gray-100 group-hover:text-gray-200 transition-colors select-none">

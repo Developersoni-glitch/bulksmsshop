@@ -30,11 +30,13 @@ const Sidebar=({ open, setOpen }) => {
             <div className="relative h-16 flex items-center justify-center border-b bg-white">
 
                 {/* Logo */}
-                <img
+               <Link href="/">
+                 <img
                     src="/assets/img/logo.png"
                     className="h-9 object-contain"
                     alt="logo"
                 />
+               </Link>
 
             </div>
 
