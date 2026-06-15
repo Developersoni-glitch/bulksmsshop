@@ -191,7 +191,7 @@ export default function LibrarySection() {
                     <div className="text-center lg:text-left">
 
                         <div className="text-6xl font-bold text-blue-600 mb-3">
-                            91%
+                            99%
                         </div>
 
                         <p className="text-gray-600 text-lg leading-relaxed">

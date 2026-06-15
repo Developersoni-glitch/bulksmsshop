@@ -344,7 +344,7 @@ export default function InternationalSMS() {
 
 
                       {/* Supported Countries */}
-<section className="py-20 bg-white">
+              <section className="py-20 bg-white">
 
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
@@ -356,7 +356,7 @@ export default function InternationalSMS() {
             </span>
 
             <h2 className="mt-6 text-4xl lg:text-6xl font-black text-gray-900">
-                Countries We Support
+               Top Countries We Support
             </h2>
 
             <p className="mt-4 text-gray-600 max-w-3xl mx-auto">

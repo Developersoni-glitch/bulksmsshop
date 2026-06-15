@@ -1,4 +1,5 @@
-import React from "react";
+
+import React, { useState } from 'react'
 import {
     User,
     ShoppingBag,
@@ -16,6 +17,7 @@ import CustomerLayout from "@/Layouts/CustomerLayout";
 export default function Dashboard() {
 
     const { auth, stats={}, recentActivities=[], recentOrders=[] }=usePage().props;
+    const [imageError, setImageError] = useState(false);
     const statCards=[
         {
             title: "Total Orders",
@@ -49,17 +51,18 @@ export default function Dashboard() {
                     <div className="flex flex-col md:flex-row md:items-center gap-5">
 
                         {/* Profile Image */}
-                        <img
-                            src={
-                                auth?.user?.profile_pic
-                                    ? `/storage/${auth.user.profile_pic}`
-                                    :`https://ui-avatars.com/api/?name=${encodeURIComponent(
-                                        auth?.user?.name||"User"
-                                    )}&background=ffffff&color=2563eb&size=200`
-                            }
-                            alt={auth?.user?.name}
-                            className="w-20 h-20 rounded-full object-cover border-4 border-white shadow-lg"
-                        />
+                    <img
+                        src={
+                            auth?.user?.profile_pic && !imageError
+                                ? `/storage/${auth.user.profile_pic}`
+                                : `https://ui-avatars.com/api/?name=${encodeURIComponent(
+                                    auth?.user?.name || "User"
+                                )}&background=ffffff&color=2563eb&size=200`
+                        }
+                        alt={auth?.user?.name}
+                        className="w-20 h-20 rounded-full object-cover border-4 border-white shadow-lg"
+                        onError={() => setImageError(true)}
+                    />
 
                         {/* Content */}
                         <div>

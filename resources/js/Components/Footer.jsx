@@ -350,6 +350,10 @@ export default function Footer() {
                             <img src="/assets/img/stamps/2.png" className="h-12 w-12 opacity-70 hover:opacity-100 transition cursor-pointer" />
                              </a>
                              <a href="/about-us#certificate">
+                            <img src="/assets/img/stamps/ISO Stamp.png" className="h-12 w-12 opacity-70 hover:opacity-100 transition cursor-pointer" />
+                            </a>
+
+                              <a href="/about-us#certificate">
                             <img src="/assets/img/stamps/3.png" className="h-12 w-12 opacity-70 hover:opacity-100 transition cursor-pointer" />
                             </a>
                        

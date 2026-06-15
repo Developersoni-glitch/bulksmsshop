@@ -9,7 +9,7 @@ export default function TeamsSection() {
 
     const teams = [
         {
-            title: "E-commerce & Retail",
+            title: "E-Commerce & Retail",
             desc: "Send instant order updates, promotional offers, and customer notifications that improve shopping experiences",
             img: "assets/img/cate/E-Commerce and retail.jpg",
             btnName: "Learn More"
@@ -28,26 +28,26 @@ export default function TeamsSection() {
         },
         {
             title: "BFSI",
-            desc: "Deliver secure and instant communication solutions for Banking, Financial Services & Insurance sector. Enable OTPs, transaction alerts",
+             desc: "Empower Banking, Financial Services & Insurance businesses with secure, reliable, and real-time communication solutions. Send OTPs transaction alerts.",
             img: "assets/img/cate/BFSI.jpg",
             btnName: "Get Started"
         },
 
         {
             title: "Logistics",
-            desc: "Deliver secure and instant communication solutions for Banking, Financial Services & Insurance sector. Enable OTPs, transaction alerts",
+           desc: "Keep customers informed with instant shipment tracking, delivery confirmations, dispatch alerts, and logistics updates.",
             img: "assets/img/cate/Logistics.jpg",
             btnName: "Get Started"
         },
 
 
 
-        {
-            title: "Gaming",
-            desc: "Deliver secure and instant communication solutions for Banking, Financial Services & Insurance sector. Enable OTPs, transaction alerts",
-            img: "assets/img/cate/Gaming.jpg",
-            btnName: "Get Started"
-        },
+     {
+    title: "Gaming",
+    desc: "Boost player retention with real-time game updates, tournament announcements, reward notifications, account verification.",
+    img: "assets/img/cate/Gaming.jpg",
+    btnName: "Get Started"
+}
 
         //   {
         //     title: "Logistics",

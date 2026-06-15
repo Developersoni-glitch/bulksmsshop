@@ -1,5 +1,6 @@
 import PageLayout from "@/Components/PageLayout";
 import { Link, usePage } from "@inertiajs/react";
+import React, { useState } from 'react'
 import {
     LayoutDashboard,
     ShoppingBag,
@@ -12,6 +13,7 @@ import {
 export default function CustomerLayout({ children, title }) {
     const { url }=usePage();
     const { auth }=usePage().props;
+    const [imageError, setImageError] = useState(false);
 
 
     const menus=[
@@ -50,14 +52,12 @@ export default function CustomerLayout({ children, title }) {
                         <div className="bg-gradient-to-r from-indigo-600 to-blue-600 p-6 text-white">
                             <div className="flex items-center gap-4">
                                 <div className="h-14 w-14 rounded-full overflow-hidden border-2 border-white/30">
-                                    {auth?.user?.profile_pic? (
+                                    {auth?.user?.profile_pic && !imageError ? (
                                         <img
                                             src={`/storage/${auth.user.profile_pic}`}
                                             alt={auth.user.name}
                                             className="h-full w-full object-cover"
-                                            onError={(e) => {
-                                                e.target.style.display="none";
-                                            }}
+                                            onError={() => setImageError(true)}
                                         />
                                     ):(
                                         <div className="flex h-full w-full items-center justify-center bg-white/20 text-xl font-bold text-white">

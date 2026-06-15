@@ -4,20 +4,20 @@ import { router, usePage, useForm } from "@inertiajs/react";
 import Swal from "sweetalert2";
 
 
-const Header=({ setOpen }) => {
-    const { auth }=usePage().props;
-    const [showSettings, setShowSettings]=useState(false);
+const Header = ({ setOpen }) => {
+    const { auth } = usePage().props;
+    const [showSettings, setShowSettings] = useState(false);
 
-    const { data, setData, post, processing, errors, reset }=useForm({
-        name: auth.user?.name||"",
-        email: auth.user?.email||"",
-        phone_number: auth.user?.phone_number||"",
+    const { data, setData, post, processing, errors, reset } = useForm({
+        name: auth.user?.name || "",
+        email: auth.user?.email || "",
+        phone_number: auth.user?.phone_number || "",
         password: "",
         password_confirmation: "",
         profile_pic: null,
     });
 
-    const submitProfile=(e) => {
+    const submitProfile = (e) => {
         e.preventDefault();
         post(route("admin.profile.update"), {
 
@@ -43,7 +43,7 @@ const Header=({ setOpen }) => {
                     icon: "error",
                     title: "Error",
                     text:
-                        Object.values(errors)[0]||
+                        Object.values(errors)[0] ||
                         "Something went wrong",
                 });
             },
@@ -80,15 +80,15 @@ const Header=({ setOpen }) => {
                                 src={
                                     auth.user?.profile_pic
                                         ? `/storage/${auth.user.profile_pic}`
-                                        :`https://ui-avatars.com/api/?name=${encodeURIComponent(
-                                            auth.user?.name||"Admin"
+                                        : `https://ui-avatars.com/api/?name=${encodeURIComponent(
+                                            auth.user?.name || "Admin"
                                         )}&background=3b82f6&color=fff`
                                 }
                                 alt={auth.user?.name}
                                 className="w-9 h-9 rounded-full object-cover"
                                 onError={(e) => {
-                                    e.target.src=`https://ui-avatars.com/api/?name=${encodeURIComponent(
-                                        auth.user?.name||"Admin"
+                                    e.target.src = `https://ui-avatars.com/api/?name=${encodeURIComponent(
+                                        auth.user?.name || "Admin"
                                     )}&background=3b82f6&color=fff`;
                                 }}
                             />
@@ -142,11 +142,8 @@ const Header=({ setOpen }) => {
             </header>
 
 
-
-
-
             {/* Setting Modal */}
-            {showSettings&&(
+            {showSettings && (
                 <div
                     className="fixed inset-0 z-50 flex items-center justify-center p-4"
                     onClick={() => setShowProfile(false)}
@@ -182,10 +179,10 @@ const Header=({ setOpen }) => {
                                             src={
                                                 data.profile_pic
                                                     ? URL.createObjectURL(data.profile_pic)
-                                                    :auth.user?.profile_pic
+                                                    : auth.user?.profile_pic
                                                         ? `/storage/${auth.user.profile_pic}`
-                                                        :`https://ui-avatars.com/api/?name=${encodeURIComponent(
-                                                            auth.user?.name||"Admin"
+                                                        : `https://ui-avatars.com/api/?name=${encodeURIComponent(
+                                                            auth.user?.name || "Admin"
                                                         )}&background=2563eb&color=fff`
                                             }
                                             alt="Profile"
@@ -211,52 +208,55 @@ const Header=({ setOpen }) => {
                                     </div>
                                 </div>
 
-                                {/* Name */}
-                                <div>
-                                    <label className="block text-sm font-medium mb-2">
-                                        Full Name
-                                    </label>
+                                <div className='flex justify-between gap-4'>
+                                    {/* Name */}
+                                    <div className='w-full'>
+                                        <label className="block text-sm font-medium mb-2">
+                                            Full Name
+                                        </label>
 
-                                    <input
-                                        type="text"
-                                        value={data.name}
-                                        onChange={(e) =>
-                                            setData("name", e.target.value)
-                                        }
-                                        className="w-full border rounded-xl px-4 py-3 focus:ring-2 focus:ring-blue-500"
-                                    />
+                                        <input
+                                            type="text"
+                                            value={data.name}
+                                            onChange={(e) =>
+                                                setData("name", e.target.value)
+                                            }
+                                            className="w-full border rounded-xl px-4 py-3 focus:ring-2 focus:ring-blue-500"
+                                        />
 
-                                    {errors.name&&(
-                                        <p className="text-red-500 text-sm mt-1">
-                                            {errors.name}
-                                        </p>
-                                    )}
+                                        {errors.name && (
+                                            <p className="text-red-500 text-sm mt-1">
+                                                {errors.name}
+                                            </p>
+                                        )}
+                                    </div>
+
+                                    {/* Email */}
+                                    <div className='w-full'>
+                                        <label className="block text-sm font-medium mb-2">
+                                            Email Address
+                                        </label>
+
+                                        <input
+                                            type="email"
+                                            value={data.email}
+                                            onChange={(e) =>
+                                                setData("email", e.target.value)
+                                            }
+                                            className="w-full border rounded-xl px-4 py-3 focus:ring-2 focus:ring-blue-500"
+                                        />
+
+                                        {errors.email && (
+                                            <p className="text-red-500 text-sm mt-1">
+                                                {errors.email}
+                                            </p>
+                                        )}
+                                    </div>
                                 </div>
 
-                                {/* Email */}
-                                <div>
-                                    <label className="block text-sm font-medium mb-2">
-                                        Email Address
-                                    </label>
-
-                                    <input
-                                        type="email"
-                                        value={data.email}
-                                        onChange={(e) =>
-                                            setData("email", e.target.value)
-                                        }
-                                        className="w-full border rounded-xl px-4 py-3 focus:ring-2 focus:ring-blue-500"
-                                    />
-
-                                    {errors.email&&(
-                                        <p className="text-red-500 text-sm mt-1">
-                                            {errors.email}
-                                        </p>
-                                    )}
-                                </div>
-
+     <div className='flex justify-between gap-4'>
                                 {/* Mobile */}
-                                <div>
+                                <div className='w-full'>
                                     <label className="block text-sm font-medium mb-2">
                                         Mobile Number
                                     </label>
@@ -273,7 +273,7 @@ const Header=({ setOpen }) => {
                                         className="w-full border rounded-xl px-4 py-3 focus:ring-2 focus:ring-blue-500"
                                     />
 
-                                    {errors.phone_number&&(
+                                    {errors.phone_number && (
                                         <p className="text-red-500 text-sm mt-1">
                                             {errors.phone_number}
                                         </p>
@@ -281,7 +281,7 @@ const Header=({ setOpen }) => {
                                 </div>
 
                                 {/* Password */}
-                                <div>
+                                <div className='w-full'>
                                     <label className="block text-sm font-medium mb-2">
                                         New Password
                                     </label>
@@ -295,15 +295,19 @@ const Header=({ setOpen }) => {
                                         className="w-full border rounded-xl px-4 py-3 focus:ring-2 focus:ring-blue-500"
                                     />
 
-                                    {errors.password&&(
+                                    {errors.password && (
                                         <p className="text-red-500 text-sm mt-1">
                                             {errors.password}
                                         </p>
                                     )}
                                 </div>
 
+                                </div>
+
+                                <div className='flex justify-between gap-4'>
+
                                 {/* Confirm Password */}
-                                <div>
+                                <div className='w-full'>
                                     <label className="block text-sm font-medium mb-2">
                                         Confirm Password
                                     </label>
@@ -319,6 +323,10 @@ const Header=({ setOpen }) => {
                                         }
                                         className="w-full border rounded-xl px-4 py-3 focus:ring-2 focus:ring-blue-500"
                                     />
+                                </div>
+
+                                <div className='w-full'></div>
+
                                 </div>
 
                             </div>
@@ -338,7 +346,7 @@ const Header=({ setOpen }) => {
                                     disabled={processing}
                                     className="flex-1 py-3 rounded-xl text-white font-semibold bg-gradient-to-r from-blue-600 to-indigo-600 hover:opacity-90 transition disabled:opacity-60"
                                 >
-                                    {processing? (
+                                    {processing ? (
                                         <span className="flex items-center justify-center gap-2">
                                             <svg
                                                 className="animate-spin h-5 w-5"
@@ -361,7 +369,7 @@ const Header=({ setOpen }) => {
 
                                             Updating...
                                         </span>
-                                    ):(
+                                    ) : (
                                         "Save Changes"
                                     )}
                                 </button>

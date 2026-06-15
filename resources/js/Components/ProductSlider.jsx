@@ -43,7 +43,7 @@ export default function ProductSlider() {
         {
             title: "SMTP Mail",
             img: "https://www.pinnacle.in/wp-content/uploads/2022/05/email-blue.svg",
-            desc: "The simple mail transfer protocol Is used for mail transmission. Mail servers and other message transfer agents use SMTP service to send and receive mail messages. E-mail delivery reach more",
+            desc: "The simple mail transfer protocol is used for mail transmission. Mail servers and other message transfer agents use SMTP service to send and receive mail messages. E-mail delivery reach more",
             link: "/smtp-mail"
         },
 
