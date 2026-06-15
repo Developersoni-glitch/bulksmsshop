@@ -16,15 +16,15 @@ const Sidebar=({ open, setOpen }) => {
     );
 
     return (
-        <aside
-            className={`
-        fixed md:static top-0 left-0 h-full w-64 bg-white z-50
+   <aside
+    className={`
+        fixed md:static top-0 left-0
+        w-64 bg-white z-50
         shadow-xl border-r flex flex-col
-        transform transition-transform duration-300 min-h-screen
-        ${open? "translate-x-0":"-translate-x-full md:translate-x-0"}
+        h-screen
+        ${open ? "translate-x-0" : "-translate-x-full md:translate-x-0"}
     `}
-            onClick={(e) => e.stopPropagation()}
-        >
+>
 
             {/* Top Section */}
             <div className="relative h-16 flex items-center justify-center border-b bg-white">
@@ -39,7 +39,7 @@ const Sidebar=({ open, setOpen }) => {
             </div>
 
             {/* Menu */}
-            <nav className="flex-1 p-4 space-y-2">
+            <nav className="flex-1 p-4 space-y-2 overflow-y-auto">
 
                 <Link
                     href="/admin/dashboard"

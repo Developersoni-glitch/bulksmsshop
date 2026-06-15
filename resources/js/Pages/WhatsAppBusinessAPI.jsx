@@ -223,7 +223,7 @@ export default function WhatsAppBusinessAPI() {
     return (
         <PageLayout title="WhatsApp Business API">
 
-            <div className="py-24 px-4 bg-gray-50">
+            <div className=" px-4 bg-gray-50">
 
                 {/* BACKGROUND */}
                 <div className="absolute inset-0 overflow-hidden">
@@ -288,7 +288,7 @@ export default function WhatsAppBusinessAPI() {
                 </div>
 
                 {/* HERO */}
-                <section className="relative z-10 px-4 pt-32 pb-24">
+                <section className="relative z-10 px-4 pt-24 pb-24">
 
                     <div className="mx-auto grid max-w-7xl items-center gap-16 lg:grid-cols-2">
 

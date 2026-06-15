@@ -22,6 +22,7 @@ class SettingController extends Controller
                 'mail_host' => SettingService::get('mail_host'),
                 'mail_port' => SettingService::get('mail_port'),
                 'mail_username' => SettingService::get('mail_username'),
+                'mail_password' => SettingService::get('mail_password'),
                 'mail_encryption' => SettingService::get('mail_encryption'),
                 'mail_from_address' => SettingService::get('mail_from_address'),
                 'mail_from_name' => SettingService::get('mail_from_name'),

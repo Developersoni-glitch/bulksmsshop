@@ -1,22 +1,43 @@
 import AdminLayout from "@/Layouts/AdminLayout";
 import { Head, useForm } from "@inertiajs/react";
+import { Loader2 } from "lucide-react";
+import Swal from "sweetalert2";
 
-export default function SmtpSettings({ settings={} }) {
-    const { data, setData, post, processing }=useForm({
-        mail_mailer: settings.mail_mailer||"smtp",
-        mail_host: settings.mail_host||"",
-        mail_port: settings.mail_port||"",
-        mail_username: settings.mail_username||"",
-        mail_password: "",
-        mail_encryption: settings.mail_encryption||"tls",
-        mail_from_address: settings.mail_from_address||"",
-        mail_from_name: settings.mail_from_name||"",
+export default function SmtpSettings({ settings = {} }) {
+    const { data, setData, post, processing } = useForm({
+        mail_mailer: settings.mail_mailer || "smtp",
+        mail_host: settings.mail_host || "",
+        mail_port: settings.mail_port || "",
+        mail_username: settings.mail_username || "",
+        mail_password: settings.mail_password || "",
+        mail_encryption: settings.mail_encryption || "tls",
+        mail_from_address: settings.mail_from_address || "",
+        mail_from_name: settings.mail_from_name || "",
     });
 
-    const submit=(e) => {
-        e.preventDefault();
-        post(route("admin.settings.smtp.update"));
-    };
+const submit = (e) => {
+    e.preventDefault();
+
+    post(route("smtp.update"), {
+        onSuccess: () => {
+            Swal.fire({
+                icon: "success",
+                title: "Success!",
+                text: "SMTP settings updated successfully.",
+                confirmButtonColor: "#2563eb",
+            });
+        },
+
+        onError: () => {
+            Swal.fire({
+                icon: "error",
+                title: "Oops...",
+                text: "Failed to update SMTP settings.",
+                confirmButtonColor: "#dc2626",
+            });
+        },
+    });
+};
 
     return (
         <AdminLayout>
@@ -41,7 +62,7 @@ export default function SmtpSettings({ settings={} }) {
                             {/* Mailer */}
                             <div>
                                 <label className="block text-sm font-medium text-gray-600 mb-2">
-                                    Mailer
+                                    Mail Mailer
                                 </label>
                                 <input
                                     type="text"
@@ -54,7 +75,7 @@ export default function SmtpSettings({ settings={} }) {
                             {/* Host */}
                             <div>
                                 <label className="block text-sm font-medium text-gray-600 mb-2">
-                                    SMTP Host
+                                    Mail SMTP Host
                                 </label>
                                 <input
                                     type="text"
@@ -67,7 +88,7 @@ export default function SmtpSettings({ settings={} }) {
                             {/* Port */}
                             <div>
                                 <label className="block text-sm font-medium text-gray-600 mb-2">
-                                    SMTP Port
+                                    Mail SMTP Port
                                 </label>
                                 <input
                                     type="text"
@@ -80,7 +101,7 @@ export default function SmtpSettings({ settings={} }) {
                             {/* Encryption */}
                             <div>
                                 <label className="block text-sm font-medium text-gray-600 mb-2">
-                                    Encryption
+                                    Mail Encryption
                                 </label>
                                 <input
                                     type="text"
@@ -105,7 +126,7 @@ export default function SmtpSettings({ settings={} }) {
                             {/* Username */}
                             <div>
                                 <label className="block text-sm font-medium text-gray-600 mb-2">
-                                    Username
+                                    Mail  Username
                                 </label>
                                 <input
                                     type="text"
@@ -118,10 +139,10 @@ export default function SmtpSettings({ settings={} }) {
                             {/* Password */}
                             <div>
                                 <label className="block text-sm font-medium text-gray-600 mb-2">
-                                    Password
+                                    Mail Password
                                 </label>
                                 <input
-                                    type="password"
+                                    type="text"
                                     value={data.mail_password}
                                     onChange={(e) => setData("mail_password", e.target.value)}
                                     className="w-full border rounded-xl p-3 focus:ring-2 focus:ring-blue-500 outline-none"
@@ -162,9 +183,16 @@ export default function SmtpSettings({ settings={} }) {
                         <button
                             type="submit"
                             disabled={processing}
-                            className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-xl transition w-full md:w-auto"
+                            className="bg-blue-600 hover:bg-blue-700 disabled:opacity-70 disabled:cursor-not-allowed text-white px-8 py-3 rounded-xl transition w-full md:w-auto flex items-center justify-center gap-2"
                         >
-                            Save SMTP Settings
+                            {processing ? (
+                                <>
+                                    <Loader2 className="w-5 h-5 animate-spin" />
+                                    Saving...
+                                </>
+                            ) : (
+                                "Save SMTP Settings"
+                            )}
                         </button>
                     </div>
 

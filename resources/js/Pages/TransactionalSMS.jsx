@@ -148,7 +148,7 @@ const TransactionalSMS = () => {
       <div className="bg-white overflow-hidden">
 
         {/* HERO */}
-        <section className="relative overflow-hidden bg-white py-24 lg:py-32">
+        <section className="relative overflow-hidden bg-white py-24 ">
 
           {/* BACKGROUND */}
           <div className="absolute inset-0 overflow-hidden">

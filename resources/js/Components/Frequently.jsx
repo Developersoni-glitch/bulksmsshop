@@ -35,7 +35,7 @@ export default function Frequently() {
     };
 
     return (
-        <section className="relative py-28 px-4 overflow-hidden bg-white">
+        <section className="relative py-20 px-4 overflow-hidden bg-white">
 
             {/* ================= CLEAN TOP WHITE BLEND (FIX) ================= */}
             <div className="absolute top-0 left-0 w-full h-48 bg-gradient-to-b from-white via-white to-transparent z-10" />

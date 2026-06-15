@@ -156,7 +156,7 @@ export default function Orders({ orders, filters }) {
 
                     <div className="overflow-x-auto">
 
-                        <table className="w-full min-w-[1200px]">
+                        <table className="w-full">
 
                             <thead className="bg-slate-700">
                                 <tr className="text-left text-white text-sm">

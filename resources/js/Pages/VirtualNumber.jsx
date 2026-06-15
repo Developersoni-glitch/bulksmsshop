@@ -146,7 +146,7 @@ export default function VirtualNumber() {
                 </div>
 
                 {/* HERO */}
-                <section className="relative z-10 px-4 pt-32">
+                <section className="relative z-10 px-4 pt-20">
                     <div className="mx-auto max-w-7xl">
                         <div className="grid items-center gap-14 lg:grid-cols-2">
                             {/* LEFT */}

@@ -69,20 +69,20 @@ export default function About() {
 
 
     const startDate = new Date("2009-12-23");
-const today = new Date();
+    const today = new Date();
 
-let yearsExperience = today.getFullYear() - startDate.getFullYear();
+    let yearsExperience = today.getFullYear() - startDate.getFullYear();
 
-const monthDiff = today.getMonth() - startDate.getMonth();
+    const monthDiff = today.getMonth() - startDate.getMonth();
 
-if (
-    monthDiff < 0 ||
-    (monthDiff === 0 && today.getDate() < startDate.getDate())
-) {
-    yearsExperience--;
-}
+    if (
+        monthDiff < 0 ||
+        (monthDiff === 0 && today.getDate() < startDate.getDate())
+    ) {
+        yearsExperience--;
+    }
 
-    
+
     const stats = [
         {
             icon: <Users size={30} />,
@@ -108,14 +108,14 @@ if (
             color: "text-green-500",
             border: "border-green-100",
         },
-                {
-                icon: <Briefcase size={30} />,
-                number: yearsExperience,
-                label: "Years Experience",
-                 suffix: "+",
-                color: "text-blue-500",
-                border: "border-blue-100",
-            }
+        {
+            icon: <Briefcase size={30} />,
+            number: yearsExperience,
+            label: "Years Experience",
+            suffix: "+",
+            color: "text-blue-500",
+            border: "border-blue-100",
+        }
     ];
 
     const benefits = [
@@ -139,13 +139,13 @@ if (
             name: "TOLL FREE NUMBER",
             link: "/toll-free-number",
         },
-      
+
     ];
 
     return (
         <PageLayout title="About Us - BULK SMS SHOP">
             {/* HERO SECTION */}
-            <section className="relative overflow-hidden bg-white py-24 lg:py-32">
+            <section className="relative overflow-hidden bg-white py-24 ">
                 {/* BG */}
                 <div className="absolute inset-0 overflow-hidden">
                     <motion.div
@@ -366,7 +366,7 @@ if (
             </section>
 
             {/* ABOUT CONTENT */}
-            <section className="py-24 bg-white">
+            <section className="py-20 bg-white">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <div className="grid lg:grid-cols-2 gap-16 items-center">
                         {/* LEFT */}
@@ -478,45 +478,45 @@ if (
                 </div>
             </section>
 
-             {/* CERTIFICATIONS SECTION */}
-                <section className="py-20 bg-gray-50">
-              <div className="max-w-7xl mx-auto px-4 ">
-                  <div className="text-center mb-16">
-                    <p className="uppercase tracking-[0.3em] text-sm text-slate-500">
-                    Our Certifications
-                    </p>
-                    <h2 className="mt-4 text-4xl md:text-5xl font-bold">
-                    ISEM Certifications
-                    </h2>
-                </div>
-
-                <div className="grid gap-10 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3">
-                    {[
-                    "assets/img/certificate/1.jpg",
-                    "assets/img/certificate/2.jpg",
-                    "assets/img/certificate/cerfi1.jpg",
-
-                    ].map((src, i) => (
-                    <div
-                        key={i}
-                        className="flex items-center min-h-[500px] justify-center rounded-3xl hover:scale-105 transition-transform duration-300 cursor-pointer border border-slate-200 bg-white p-6 shadow-sm"
-                    >
-                        <img
-                        src={src}
-                        alt="Certification"
-                        className=" w-auto object-cover min-h-[500px] object-center"
-                        />
+            {/* CERTIFICATIONS SECTION */}
+            <section className="py-20 bg-gray-50" id="certificate">
+                <div className="max-w-7xl mx-auto px-4 ">
+                    <div className="text-center mb-16">
+                        <p className="uppercase tracking-[0.3em] text-sm text-slate-500">
+                            Our Certifications
+                        </p>
+                        <h2 className="mt-4 text-4xl md:text-5xl font-bold">
+                            ISEM Certifications
+                        </h2>
                     </div>
-                    ))}
+
+                    <div className="grid gap-10 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3">
+                        {[
+                            "assets/img/certificate/1.jpg",
+                            "assets/img/certificate/2.jpg",
+                            "assets/img/certificate/cerfi1.jpg",
+
+                        ].map((src, i) => (
+                            <div
+                                key={i}
+                                className="flex items-center min-h-[500px] justify-center rounded-3xl hover:scale-105 transition-transform duration-300 cursor-pointer border border-slate-200 bg-white p-6 shadow-sm"
+                            >
+                                <img
+                                    src={src}
+                                    alt="Certification"
+                                    className=" w-auto object-cover min-h-[500px] object-center"
+                                />
+                            </div>
+                        ))}
+                    </div>
                 </div>
-              </div>
-                </section>
+            </section>
 
             {/* =========================
                 OUR MISSION & VISION
             ========================= */}
 
-            <section className="py-24 bg-gradient-to-b from-white to-slate-50">
+            <section className="py-20 bg-gradient-to-b from-white to-slate-50">
                 <div className="container mx-auto px-4">
                     {/* Section Heading */}
                     <div className="text-center mb-16">
@@ -568,7 +568,7 @@ if (
 
                         {/* Vision Card */}
                         <div className="group bg-white rounded-3xl p-10 border border-slate-100 shadow-lg hover:shadow-2xl transition-all duration-500 hover:-translate-y-2">
-                          <div className="w-20 h-20 rounded-3xl bg-gradient-to-r from-indigo-500 to-purple-600 flex items-center justify-center text-white shadow-lg mb-8 transition-all duration-300 group-hover:scale-110 group-hover:-rotate-6">
+                            <div className="w-20 h-20 rounded-3xl bg-gradient-to-r from-indigo-500 to-purple-600 flex items-center justify-center text-white shadow-lg mb-8 transition-all duration-300 group-hover:scale-110 group-hover:-rotate-6">
                                 <Rocket size={38} strokeWidth={2.5} />
                             </div>
 
@@ -577,7 +577,7 @@ if (
                             </h3>
 
                             <p className="text-gray-600 leading-8 text-[17px]">
-                              Our Group of Companies are having a single vision in the industry to "Deliver the Best Of Our Services" which always helps in a regular growth in business.
+                                Our Group of Companies are having a single vision in the industry to "Deliver the Best Of Our Services" which always helps in a regular growth in business.
                                 We've been supporting WordPress since the beginning.
                                 Perfect for large sites or agencies managing multiple clients.
                                 Our easy-to-use control panel and API let you spend

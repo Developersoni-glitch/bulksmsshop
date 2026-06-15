@@ -84,7 +84,7 @@ export default function ProductSlider() {
     ];
 
     return (
-        <section className="relative py-20 bg-white overflow-hidden">
+        <section className="relative py-24 bg-white overflow-hidden">
 
             {/* soft gradient background */}
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,#f3f6ff,transparent_60%)]" />
@@ -92,12 +92,12 @@ export default function ProductSlider() {
             <div className="relative max-w-7xl mx-auto px-4 z-10">
 
                 {/* HEADER */}
-                <div className="text-center">
+                <div className="text-center pb-20">
                     <h2 className="text-4xl md:text-5xl font-bold text-gray-900">
                         {/* Bulk Messaging Solutions */}
                         Services We Offer
                     </h2>
-                    <p className="text-gray-600  max-w-2xl mx-auto pb-20">
+                    <p className="text-gray-600  max-w-2xl mx-auto pt-3">
                         SMS, WhatsApp, RCS, Email & Voice APIs for Global Reach.
                     </p>
                 </div>

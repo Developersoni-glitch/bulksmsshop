@@ -261,61 +261,7 @@ const features = [
 
       </section>
 
-      {/* STATS */}
-      {/* <section className="py-20 bg-gray-50">
-
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-6">
-
-            {stats.map((item, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 40 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ delay: index * 0.1 }}
-                viewport={{ once: true }}
-                whileHover={{ y: -8 }}
-                className={`bg-white border ${item.border} rounded-3xl p-8 text-center shadow-lg`}
-              >
-
-                <motion.div
-                  animate={{
-                    y: [0, -5, 0],
-                  }}
-                  transition={{
-                    duration: 2,
-                    repeat: Infinity,
-                  }}
-                  className={`${item.color} flex justify-center mb-4`}
-                >
-                  {item.icon}
-                </motion.div>
-
-                <h3 className="text-4xl font-black text-gray-900">
-
-                  <CountUp
-                    end={item.number}
-                    duration={3}
-                    decimals={item.number % 1 !== 0 ? 1 : 0}
-                  />
-
-                  {item.suffix}
-
-                </h3>
-
-                <p className="text-gray-500 mt-2">
-                  {item.label}
-                </p>
-
-              </motion.div>
-            ))}
-
-          </div>
-
-        </div>
-
-      </section> */}
+    
 
        <section className="py-20 bg-white">
 

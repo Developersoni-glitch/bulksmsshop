@@ -140,7 +140,7 @@ const { data, setData, post, processing, errors, reset } = useForm({
     <PageLayout title="Contact Us - BULK SMS SHOP">
 
       {/* HERO */}
-      <section className="relative overflow-hidden bg-white py-24 lg:py-32">
+      <section className="relative overflow-hidden bg-white py-24 ">
 
         {/* BACKGROUND */}
         <div className="absolute inset-0 overflow-hidden">

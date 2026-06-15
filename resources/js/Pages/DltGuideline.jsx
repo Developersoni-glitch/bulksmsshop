@@ -37,7 +37,7 @@ const DltGuideline=() => {
 
             {/* Hero Section */}
 
-            <section className="py-20 lg:py-28 bg-gradient-to-br from-blue-50 via-white to-cyan-50 overflow-hidden">
+            <section className="py-20 lg:py-20 bg-gradient-to-br from-blue-50 via-white to-cyan-50 overflow-hidden">
                 <div className="max-w-7xl mx-auto px-4">
                     <div className="grid lg:grid-cols-2 gap-12 items-center">
 

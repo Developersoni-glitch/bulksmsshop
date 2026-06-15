@@ -8,28 +8,23 @@ import Header from '@/Components/Admin/Header';
 export default function AdminLayout({ children }) {
     const [open, setOpen]=useState(false);
     return (
-        <div className="min-h-screen flex bg-gray-100">
+         <div className="h-screen flex bg-gray-100 overflow-hidden">
 
-            {open&&(
+            {open && (
                 <div
-                    className="fixed inset-0 bg-black/40 md:hidden"
+                    className="fixed inset-0 bg-black/40 md:hidden z-40"
                     onClick={() => setOpen(false)}
                 />
             )}
-            {/* 📌 SIDEBAR */}
+
             <Sidebar open={open} setOpen={setOpen} />
 
-            {/* 📌 MAIN AREA */}
-            <div className="flex-1 flex flex-col">
-
-                {/* TOP BAR */}
+            <div className="flex-1 flex flex-col overflow-hidden">
                 <Header setOpen={setOpen} />
 
-                {/* CONTENT */}
-                <main className="p-6 flex-1 overflow-y-auto">
+                <main className="flex-1 overflow-y-auto p-6">
                     {children}
                 </main>
-
             </div>
         </div>
     );

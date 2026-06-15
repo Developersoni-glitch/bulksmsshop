@@ -122,7 +122,7 @@ export default function MissedCall() {
         <PageLayout title="Missed Call">
 
             {/* HERO SECTION */}
-            <section className="relative overflow-hidden bg-white py-24 lg:py-32">
+            <section className="relative overflow-hidden bg-white py-24">
 
                 {/* BACKGROUND */}
                 <div className="absolute inset-0 overflow-hidden">

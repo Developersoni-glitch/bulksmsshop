@@ -132,7 +132,7 @@ export default function ContactForm({ contacts, filters }) {
 
                     <div className="overflow-x-auto">
 
-                        <table className="w-full min-w-[1300px]">
+                        <table className="w-full ">
                             <thead className="bg-slate-700 border-b">
                                 <tr className="text-left text-sm text-white">
                                     <th className="p-4">S.No.</th>

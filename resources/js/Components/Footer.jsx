@@ -226,14 +226,14 @@ export default function Footer() {
 
                     {/* CONTACT */}
                     <div>
-                          <h4 className="mb-6 text-2xl font-bold text-gray-800">
+                        <h4 className="mb-6 text-2xl font-bold text-gray-800">
                             Contact
                         </h4>
-                        
-                     
 
-                                   {/* RIGHT SIDE ICONS */}
-                                {/* <div className="flex items-center gap-2">
+
+
+                        {/* RIGHT SIDE ICONS */}
+                        {/* <div className="flex items-center gap-2">
 
                                   <img src="/assets/img/stamps/1.png" className="h-16 w-16 opacity-70 hover:opacity-100 transition" />
                                     <img src="/assets/img/stamps/3.png" className="h-16 w-16 opacity-70 hover:opacity-100 transition" />
@@ -241,7 +241,7 @@ export default function Footer() {
                                       <img src="/assets/img/stamps/4.png" className="h-16 w-16 opacity-70 hover:opacity-100 transition" />
                                  <img src="/assets/img/stamps/5.png" className="h-16 w-16 opacity-70 hover:opacity-100 transition" />
                                 </div> */}
-                      
+
 
                         <ul className="space-y-3">
 
@@ -269,7 +269,7 @@ export default function Footer() {
 
                                 </div>
 
-                     
+
 
                             </li>
 
@@ -342,13 +342,24 @@ export default function Footer() {
                         © {new Date().getFullYear()} G Tech Web Marketing. All Rights Reserved.
                     </p>
 
-                        <div className="flex gap-4">
+                    <div className="flex gap-4">
+                        <a  href="/about-us#certificate">
                             <img src="/assets/img/stamps/1.png" className="h-12 w-12 opacity-70 hover:opacity-100 transition cursor-pointer" />
-                                    <img src="/assets/img/stamps/2.png" className="h-12 w-12 opacity-70 hover:opacity-100 transition cursor-pointer" />
-                                <img src="/assets/img/stamps/3.png" className="h-12 w-12 opacity-70 hover:opacity-100 transition cursor-pointer" />
+                        </a>
+                        <a href="/about-us#certificate">
+                            <img src="/assets/img/stamps/2.png" className="h-12 w-12 opacity-70 hover:opacity-100 transition cursor-pointer" />
+                             </a>
+                             <a href="/about-us#certificate">
+                            <img src="/assets/img/stamps/3.png" className="h-12 w-12 opacity-70 hover:opacity-100 transition cursor-pointer" />
+                            </a>
+                       
 
-                                      <img src="/assets/img/stamps/4.png" className="h-12 w-12 opacity-70 hover:opacity-100 transition cursor-pointer" />
-                                 <img src="/assets/img/stamps/5.png" className="h-12 w-12 opacity-70 hover:opacity-100 transition cursor-pointer" />
+                        <a href="/about-us#certificate">
+                            <img src="/assets/img/stamps/4.png" className="h-12 w-12 opacity-70 hover:opacity-100 transition cursor-pointer" />
+                        </a>
+                        <a href="/about-us#certificate">
+                            <img src="/assets/img/stamps/5.png" className="h-12 w-12 opacity-70 hover:opacity-100 transition cursor-pointer" />
+                        </a>
                     </div>
 
                     <div className="flex items-center gap-6">
@@ -366,7 +377,7 @@ export default function Footer() {
                         </Link> */}
                     </div>
 
-                
+
                 </div>
             </div>
         </footer>
