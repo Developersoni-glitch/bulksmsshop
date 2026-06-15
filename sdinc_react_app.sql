@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1:3307
--- Generation Time: Jun 15, 2026 at 12:40 PM
+-- Generation Time: Jun 15, 2026 at 02:33 PM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -104,6 +104,13 @@ CREATE TABLE `cache` (
   `value` mediumtext NOT NULL,
   `expiration` int(11) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `cache`
+--
+
+INSERT INTO `cache` (`key`, `value`, `expiration`) VALUES
+('laravel-cache-settings', 'a:11:{s:11:\"mail_mailer\";s:4:\"smtp\";s:9:\"mail_host\";s:14:\"smtp.gmail.com\";s:9:\"mail_port\";s:3:\"587\";s:13:\"mail_username\";s:20:\"ravi982134@gmail.com\";s:13:\"mail_password\";s:16:\"qhvazcyulqaiknpv\";s:15:\"mail_encryption\";s:3:\"tls\";s:17:\"mail_from_address\";s:20:\"ravi982134@gmail.com\";s:14:\"mail_from_name\";s:7:\"laravel\";s:10:\"meta_title\";N;s:16:\"meta_description\";N;s:13:\"meta_keywords\";N;}', 2096882108);
 
 -- --------------------------------------------------------
 
@@ -530,7 +537,8 @@ INSERT INTO `migrations` (`id`, `migration`, `batch`) VALUES
 (20, '2026_06_08_051938_update_users_table', 2),
 (21, '2026_06_08_104104_create_otps_table', 3),
 (22, '2026_06_11_112752_add_extra_fields_to_contact_forms_table', 4),
-(23, '2026_06_14_191056_create_settings_table', 5);
+(23, '2026_06_14_191056_create_settings_table', 5),
+(24, '2026_06_15_112226_create_page_seos_table', 6);
 
 -- --------------------------------------------------------
 
@@ -838,6 +846,29 @@ INSERT INTO `package_utilities` (`package_id`, `utilities_id`) VALUES
 -- --------------------------------------------------------
 
 --
+-- Table structure for table `page_seos`
+--
+
+CREATE TABLE `page_seos` (
+  `id` bigint(20) UNSIGNED NOT NULL,
+  `page_key` varchar(255) NOT NULL,
+  `meta_title` varchar(255) DEFAULT NULL,
+  `meta_description` text DEFAULT NULL,
+  `meta_keywords` text DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `page_seos`
+--
+
+INSERT INTO `page_seos` (`id`, `page_key`, `meta_title`, `meta_description`, `meta_keywords`, `created_at`, `updated_at`) VALUES
+(1, 'home', 'Bulk SMS Marketing in Delhi | Transactional SMS Provider in Delhi | OTP Service in Delhi', 'Best SMS service provider in India', NULL, '2026-06-15 05:59:21', '2026-06-15 06:52:31');
+
+-- --------------------------------------------------------
+
+--
 -- Table structure for table `password_reset_tokens`
 --
 
@@ -976,7 +1007,10 @@ INSERT INTO `settings` (`id`, `key`, `value`, `group`, `created_at`, `updated_at
 (5, 'mail_password', 'qhvazcyulqaiknpv', NULL, '2026-06-14 23:15:01', '2026-06-14 23:15:01'),
 (6, 'mail_encryption', 'tls', NULL, '2026-06-14 23:15:01', '2026-06-14 23:15:01'),
 (7, 'mail_from_address', 'ravi982134@gmail.com', NULL, '2026-06-14 23:15:01', '2026-06-14 23:15:01'),
-(8, 'mail_from_name', 'laravel', NULL, '2026-06-14 23:15:01', '2026-06-14 23:15:01');
+(8, 'mail_from_name', 'laravel', NULL, '2026-06-14 23:15:01', '2026-06-14 23:15:01'),
+(9, 'meta_title', NULL, NULL, '2026-06-15 05:45:07', '2026-06-15 05:45:07'),
+(10, 'meta_description', NULL, NULL, '2026-06-15 05:45:07', '2026-06-15 05:45:07'),
+(11, 'meta_keywords', NULL, NULL, '2026-06-15 05:45:07', '2026-06-15 05:45:07');
 
 -- --------------------------------------------------------
 
@@ -1214,6 +1248,13 @@ ALTER TABLE `otps`
   ADD PRIMARY KEY (`id`);
 
 --
+-- Indexes for table `page_seos`
+--
+ALTER TABLE `page_seos`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `page_seos_page_key_unique` (`page_key`);
+
+--
 -- Indexes for table `password_reset_tokens`
 --
 ALTER TABLE `password_reset_tokens`
@@ -1279,7 +1320,7 @@ ALTER TABLE `jobs`
 -- AUTO_INCREMENT for table `migrations`
 --
 ALTER TABLE `migrations`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=24;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=25;
 
 --
 -- AUTO_INCREMENT for table `orders`
@@ -1294,10 +1335,16 @@ ALTER TABLE `otps`
   MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=18;
 
 --
+-- AUTO_INCREMENT for table `page_seos`
+--
+ALTER TABLE `page_seos`
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+
+--
 -- AUTO_INCREMENT for table `settings`
 --
 ALTER TABLE `settings`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=12;
 
 --
 -- AUTO_INCREMENT for table `solo`
