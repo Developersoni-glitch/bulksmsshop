@@ -2,8 +2,8 @@
 -- version 5.2.1
 -- https://www.phpmyadmin.net/
 --
--- Host: 127.0.0.1:3306
--- Generation Time: Jun 14, 2026 at 09:53 PM
+-- Host: 127.0.0.1:3307
+-- Generation Time: Jun 15, 2026 at 06:56 AM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -110,7 +110,7 @@ CREATE TABLE `cache` (
 --
 
 INSERT INTO `cache` (`key`, `value`, `expiration`) VALUES
-('laravel-cache-settings', 'a:0:{}', 2096826651);
+('laravel-cache-settings', 'a:8:{s:11:\"mail_mailer\";s:4:\"smtp\";s:9:\"mail_host\";s:14:\"smtp.gmail.com\";s:9:\"mail_port\";s:3:\"587\";s:13:\"mail_username\";s:20:\"ravi982134@gmail.com\";s:13:\"mail_password\";s:16:\"qhvazcyulqaiknpv\";s:15:\"mail_encryption\";s:3:\"tls\";s:17:\"mail_from_address\";s:20:\"ravi982134@gmail.com\";s:14:\"mail_from_name\";s:7:\"laravel\";}', 2096859115);
 
 -- --------------------------------------------------------
 
@@ -971,6 +971,20 @@ CREATE TABLE `settings` (
   `updated_at` timestamp NULL DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+--
+-- Dumping data for table `settings`
+--
+
+INSERT INTO `settings` (`id`, `key`, `value`, `group`, `created_at`, `updated_at`) VALUES
+(1, 'mail_mailer', 'smtp', NULL, '2026-06-14 23:15:01', '2026-06-14 23:15:01'),
+(2, 'mail_host', 'smtp.gmail.com', NULL, '2026-06-14 23:15:01', '2026-06-14 23:15:01'),
+(3, 'mail_port', '587', NULL, '2026-06-14 23:15:01', '2026-06-14 23:15:01'),
+(4, 'mail_username', 'ravi982134@gmail.com', NULL, '2026-06-14 23:15:01', '2026-06-14 23:15:01'),
+(5, 'mail_password', 'qhvazcyulqaiknpv', NULL, '2026-06-14 23:15:01', '2026-06-14 23:15:01'),
+(6, 'mail_encryption', 'tls', NULL, '2026-06-14 23:15:01', '2026-06-14 23:15:01'),
+(7, 'mail_from_address', 'ravi982134@gmail.com', NULL, '2026-06-14 23:15:01', '2026-06-14 23:15:01'),
+(8, 'mail_from_name', 'laravel', NULL, '2026-06-14 23:15:01', '2026-06-14 23:15:01');
+
 -- --------------------------------------------------------
 
 --
@@ -1290,7 +1304,7 @@ ALTER TABLE `otps`
 -- AUTO_INCREMENT for table `settings`
 --
 ALTER TABLE `settings`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
 
 --
 -- AUTO_INCREMENT for table `solo`
