@@ -6,6 +6,7 @@ import PurchaseModal from "@/Components/PurchaseModal";
 import Swal from "sweetalert2";
 import InvoiceModal from "@/Components/InvoiceModal";
 import { usePage } from "@inertiajs/react";
+import AuthModal from "@/Components/Auth/AuthModal";
 
 
 import {
@@ -25,7 +26,7 @@ import {
     BarChart3,
     Wallet,
     Mail, Server,
-    ShoppingCart
+    ShoppingCart, LogIn
 } from "lucide-react";
 
 
@@ -340,7 +341,7 @@ const rcsServices = [
         rcsCount: 100000,
         rate: 0.18,
         features: [
-         "Rich Interactive Messages",
+            "Rich Interactive Messages",
             "Verified Business Branding",
             "Interactive Call-to-Action Buttons",
             "Real-Time Analytics & Engagement Tracking"
@@ -552,6 +553,10 @@ const Pricing = () => {
     const [emailSent, setEmailSent] = useState(false);
 
     const [loading, setLoading] = useState(false);
+
+    //  auth model
+    const [authModal, setAuthModal] = useState(false);
+    const [tab, setTab] = useState("login");
 
     const { auth } = usePage().props;
 
@@ -1003,6 +1008,12 @@ const Pricing = () => {
 
                                             <button
                                                 onClick={() => {
+                                                    if (!auth?.user) {
+                                                        setTab("login");
+                                                        setAuthModal(true);
+                                                        return;
+                                                    }
+
                                                     setSelectedPlan({
                                                         ...plan,
                                                         subtotal,
@@ -1012,10 +1023,24 @@ const Pricing = () => {
 
                                                     setShowModal(true);
                                                 }}
-                                                className="mt-10 w-full bg-gradient-to-r from-cyan-500 to-blue-600 text-white py-4 rounded-2xl font-bold flex items-center justify-center gap-2 hover:scale-[1.02] active:scale-95 transition-all"
+                                                className={`mt-10 w-full py-4 rounded-2xl font-bold flex items-center justify-center gap-2 transition-all
+        ${auth?.user
+                                                        ? "bg-gradient-to-r from-cyan-500 to-blue-600 text-white hover:scale-[1.02] active:scale-95"
+                                                        : "bg-gray-300 text-gray-500 cursor-pointer opacity-80"
+                                                    }
+    `}
                                             >
-                                                <ShoppingCart className="w-5 h-5" />
-                                                Buy Now
+                                                {auth?.user ? (
+                                                    <>
+                                                        <ShoppingCart className="w-5 h-5" />
+                                                        Buy Now
+                                                    </>
+                                                ) : (
+                                                    <>
+                                                        <LogIn className="w-5 h-5" />
+                                                        Login to Buy
+                                                    </>
+                                                )}
                                             </button>
 
                                         </div>
@@ -1135,18 +1160,39 @@ const Pricing = () => {
 
                                             <button
                                                 onClick={() => {
+                                                    if (!auth?.user) {
+                                                        setTab("login");
+                                                        setAuthModal(true);
+                                                        return;
+                                                    }
+
                                                     setSelectedPlan({
                                                         ...plan,
                                                         subtotal,
                                                         gstAmount,
                                                         total,
                                                     });
+
                                                     setShowModal(true);
                                                 }}
-                                                className="mt-10 w-full bg-gradient-to-r from-cyan-500 to-blue-600 text-white py-4 rounded-2xl font-bold flex items-center justify-center gap-2 hover:scale-[1.02] active:scale-95 transition-all"
+                                                className={`mt-10 w-full py-4 rounded-2xl font-bold flex items-center justify-center gap-2 transition-all
+        ${auth?.user
+                                                        ? "bg-gradient-to-r from-cyan-500 to-blue-600 text-white hover:scale-[1.02] active:scale-95"
+                                                        : "bg-gray-300 text-gray-500 cursor-pointer opacity-80"
+                                                    }
+    `}
                                             >
-                                                <ShoppingCart className="w-5 h-5" />
-                                                Buy Now
+                                                {auth?.user ? (
+                                                    <>
+                                                        <ShoppingCart className="w-5 h-5" />
+                                                        Buy Now
+                                                    </>
+                                                ) : (
+                                                    <>
+                                                        <LogIn className="w-5 h-5" />
+                                                        Login to Buy
+                                                    </>
+                                                )}
                                             </button>
 
                                         </div>
@@ -1234,9 +1280,14 @@ const Pricing = () => {
                                                 ))}
 
                                             </div>
-
                                             <button
                                                 onClick={() => {
+                                                    if (!auth?.user) {
+                                                        setTab("login");
+                                                        setAuthModal(true);
+                                                        return;
+                                                    }
+
                                                     setSelectedPlan({
                                                         ...plan,
                                                         subtotal,
@@ -1246,10 +1297,24 @@ const Pricing = () => {
 
                                                     setShowModal(true);
                                                 }}
-                                                className="mt-10 w-full bg-gradient-to-r from-cyan-500 to-blue-600 text-white py-4 rounded-2xl font-bold flex items-center justify-center gap-2 hover:scale-[1.02] active:scale-95 transition-all"
+                                                className={`mt-10 w-full py-4 rounded-2xl font-bold flex items-center justify-center gap-2 transition-all
+                                                        ${auth?.user
+                                                        ? "bg-gradient-to-r from-cyan-500 to-blue-600 text-white hover:scale-[1.02] active:scale-95"
+                                                        : "bg-gray-300 text-gray-500 cursor-pointer opacity-80"
+                                                        }
+                                                    `}
                                             >
-                                                <ShoppingCart className="w-5 h-5" />
-                                                Buy Now
+                                                {auth?.user ? (
+                                                    <>
+                                                        <ShoppingCart className="w-5 h-5" />
+                                                        Buy Now
+                                                    </>
+                                                ) : (
+                                                    <>
+                                                        <LogIn className="w-5 h-5" />
+                                                        Login to Buy
+                                                    </>
+                                                )}
                                             </button>
 
                                         </div>
@@ -1339,8 +1404,14 @@ const Pricing = () => {
 
                                             </div>
 
-                                            <button
+                                                  <button
                                                 onClick={() => {
+                                                    if (!auth?.user) {
+                                                        setTab("login");
+                                                        setAuthModal(true);
+                                                        return;
+                                                    }
+
                                                     setSelectedPlan({
                                                         ...plan,
                                                         subtotal,
@@ -1350,10 +1421,24 @@ const Pricing = () => {
 
                                                     setShowModal(true);
                                                 }}
-                                                className="mt-10 w-full bg-gradient-to-r from-cyan-500 to-blue-600 text-white py-4 rounded-2xl font-bold flex items-center justify-center gap-2 hover:scale-[1.02] active:scale-95 transition-all"
+                                                className={`mt-10 w-full py-4 rounded-2xl font-bold flex items-center justify-center gap-2 transition-all
+                                                        ${auth?.user
+                                                        ? "bg-gradient-to-r from-cyan-500 to-blue-600 text-white hover:scale-[1.02] active:scale-95"
+                                                        : "bg-gray-300 text-gray-500 cursor-pointer opacity-80"
+                                                        }
+                                                    `}
                                             >
-                                                <ShoppingCart className="w-5 h-5" />
-                                                Buy Now
+                                                {auth?.user ? (
+                                                    <>
+                                                        <ShoppingCart className="w-5 h-5" />
+                                                        Buy Now
+                                                    </>
+                                                ) : (
+                                                    <>
+                                                        <LogIn className="w-5 h-5" />
+                                                        Login to Buy
+                                                    </>
+                                                )}
                                             </button>
 
                                         </div>
@@ -1442,8 +1527,14 @@ const Pricing = () => {
                                                 ))}
                                             </div>
 
-                                            <button
+                                                     <button
                                                 onClick={() => {
+                                                    if (!auth?.user) {
+                                                        setTab("login");
+                                                        setAuthModal(true);
+                                                        return;
+                                                    }
+
                                                     setSelectedPlan({
                                                         ...plan,
                                                         subtotal,
@@ -1453,10 +1544,24 @@ const Pricing = () => {
 
                                                     setShowModal(true);
                                                 }}
-                                                className="mt-10 w-full bg-gradient-to-r from-cyan-500 to-blue-600 text-white py-4 rounded-2xl font-bold flex items-center justify-center gap-2 hover:scale-[1.02] active:scale-95 transition-all"
+                                                className={`mt-10 w-full py-4 rounded-2xl font-bold flex items-center justify-center gap-2 transition-all
+                                                        ${auth?.user
+                                                        ? "bg-gradient-to-r from-cyan-500 to-blue-600 text-white hover:scale-[1.02] active:scale-95"
+                                                        : "bg-gray-300 text-gray-500 cursor-pointer opacity-80"
+                                                        }
+                                                    `}
                                             >
-                                                <ShoppingCart className="w-5 h-5" />
-                                                Buy Now
+                                                {auth?.user ? (
+                                                    <>
+                                                        <ShoppingCart className="w-5 h-5" />
+                                                        Buy Now
+                                                    </>
+                                                ) : (
+                                                    <>
+                                                        <LogIn className="w-5 h-5" />
+                                                        Login to Buy
+                                                    </>
+                                                )}
                                             </button>
 
                                         </div>
@@ -1499,6 +1604,14 @@ const Pricing = () => {
                 plan={selectedPlan}
                 paymentId={paymentId}
                 orderNumber={orderNumber}
+            />
+
+
+            <AuthModal
+                open={authModal}
+                setOpen={setAuthModal}
+                tab={tab}
+                setTab={setTab}
             />
         </PageLayout>
     );

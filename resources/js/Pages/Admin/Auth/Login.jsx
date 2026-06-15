@@ -1,6 +1,6 @@
 import GuestLayout from '@/Layouts/GuestLayout';
 import { Head } from '@inertiajs/react';
-import { Eye, EyeOff, User } from "lucide-react";
+import { Eye, EyeOff, User,Loader2 } from "lucide-react";
 import { useState } from "react";
 import { useForm } from "@inertiajs/react";
 
@@ -131,12 +131,20 @@ export default function Login() {
                         </div>
 
                         {/* Submit */}
-                        <button
-                            type="submit"
-                            className="w-full py-3 rounded-2xl bg-gradient-to-r from-blue-600 to-cyan-500 text-white font-semibold shadow-lg hover:shadow-xl hover:scale-[1.02] active:scale-95 transition-all duration-300"
-                        >
-                            Sign In
-                        </button>
+                  <button
+                    type="submit"
+                    disabled={processing}
+                    className="w-full py-3 rounded-2xl bg-gradient-to-r from-blue-600 to-cyan-500 text-white font-semibold shadow-lg hover:shadow-xl hover:scale-[1.02] active:scale-95 transition-all duration-300 disabled:opacity-70 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                >
+                    {processing ? (
+                        <>
+                            <Loader2 className="w-5 h-5 animate-spin" />
+                            Signing In...
+                        </>
+                    ) : (
+                        "Sign In"
+                    )}
+                </button>
 
                     </form>
 

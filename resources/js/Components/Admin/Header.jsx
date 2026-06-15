@@ -174,19 +174,20 @@ const Header = ({ setOpen }) => {
                                 {/* Profile Image */}
                                 <div className="flex justify-center">
                                     <div className="relative">
-
                                         <img
                                             src={
                                                 data.profile_pic
                                                     ? URL.createObjectURL(data.profile_pic)
                                                     : auth.user?.profile_pic
                                                         ? `/storage/${auth.user.profile_pic}`
-                                                        : `https://ui-avatars.com/api/?name=${encodeURIComponent(
-                                                            auth.user?.name || "Admin"
-                                                        )}&background=2563eb&color=fff`
+                                                        : "https://cdn-icons-png.flaticon.com/512/149/149071.png"
                                             }
                                             alt="Profile"
                                             className="w-28 h-28 rounded-full object-cover border-4 border-blue-100"
+                                            onError={(e) => {
+                                                e.currentTarget.src =
+                                                    "https://cdn-icons-png.flaticon.com/512/149/149071.png";
+                                            }}
                                         />
 
                                         <label className="absolute bottom-0 right-0 bg-blue-600 text-white p-2 rounded-full cursor-pointer shadow-lg hover:bg-blue-700 transition">
@@ -197,17 +198,12 @@ const Header = ({ setOpen }) => {
                                                 accept="image/*"
                                                 className="hidden"
                                                 onChange={(e) =>
-                                                    setData(
-                                                        "profile_pic",
-                                                        e.target.files[0]
-                                                    )
+                                                    setData("profile_pic", e.target.files?.[0] || null)
                                                 }
                                             />
                                         </label>
-
                                     </div>
                                 </div>
-
                                 <div className='flex justify-between gap-4'>
                                     {/* Name */}
                                     <div className='w-full'>
@@ -254,78 +250,78 @@ const Header = ({ setOpen }) => {
                                     </div>
                                 </div>
 
-     <div className='flex justify-between gap-4'>
-                                {/* Mobile */}
-                                <div className='w-full'>
-                                    <label className="block text-sm font-medium mb-2">
-                                        Mobile Number
-                                    </label>
+                                <div className='flex justify-between gap-4'>
+                                    {/* Mobile */}
+                                    <div className='w-full'>
+                                        <label className="block text-sm font-medium mb-2">
+                                            Mobile Number
+                                        </label>
 
-                                    <input
-                                        type="text"
-                                        value={data.phone_number}
-                                        onChange={(e) =>
-                                            setData(
-                                                "phone_number",
-                                                e.target.value
-                                            )
-                                        }
-                                        className="w-full border rounded-xl px-4 py-3 focus:ring-2 focus:ring-blue-500"
-                                    />
+                                        <input
+                                            type="text"
+                                            value={data.phone_number}
+                                            onChange={(e) =>
+                                                setData(
+                                                    "phone_number",
+                                                    e.target.value
+                                                )
+                                            }
+                                            className="w-full border rounded-xl px-4 py-3 focus:ring-2 focus:ring-blue-500"
+                                        />
 
-                                    {errors.phone_number && (
-                                        <p className="text-red-500 text-sm mt-1">
-                                            {errors.phone_number}
-                                        </p>
-                                    )}
-                                </div>
+                                        {errors.phone_number && (
+                                            <p className="text-red-500 text-sm mt-1">
+                                                {errors.phone_number}
+                                            </p>
+                                        )}
+                                    </div>
 
-                                {/* Password */}
-                                <div className='w-full'>
-                                    <label className="block text-sm font-medium mb-2">
-                                        New Password
-                                    </label>
+                                    {/* Password */}
+                                    <div className='w-full'>
+                                        <label className="block text-sm font-medium mb-2">
+                                            New Password
+                                        </label>
 
-                                    <input
-                                        type="password"
-                                        value={data.password}
-                                        onChange={(e) =>
-                                            setData("password", e.target.value)
-                                        }
-                                        className="w-full border rounded-xl px-4 py-3 focus:ring-2 focus:ring-blue-500"
-                                    />
+                                        <input
+                                            type="password"
+                                            value={data.password}
+                                            onChange={(e) =>
+                                                setData("password", e.target.value)
+                                            }
+                                            className="w-full border rounded-xl px-4 py-3 focus:ring-2 focus:ring-blue-500"
+                                        />
 
-                                    {errors.password && (
-                                        <p className="text-red-500 text-sm mt-1">
-                                            {errors.password}
-                                        </p>
-                                    )}
-                                </div>
+                                        {errors.password && (
+                                            <p className="text-red-500 text-sm mt-1">
+                                                {errors.password}
+                                            </p>
+                                        )}
+                                    </div>
 
                                 </div>
 
                                 <div className='flex justify-between gap-4'>
 
-                                {/* Confirm Password */}
-                                <div className='w-full'>
-                                    <label className="block text-sm font-medium mb-2">
-                                        Confirm Password
-                                    </label>
+                                    {/* Confirm Password */}
+                                    <div className='w-full'>
+                                        <label className="block text-sm font-medium mb-2">
+                                            Confirm Password
+                                        </label>
 
-                                    <input
-                                        type="password"
-                                        value={data.password_confirmation}
-                                        onChange={(e) =>
-                                            setData(
-                                                "password_confirmation",
-                                                e.target.value
-                                            )
-                                        }
-                                        className="w-full border rounded-xl px-4 py-3 focus:ring-2 focus:ring-blue-500"
-                                    />
-                                </div>
+                                        <input
+                                            type="password"
+                                            value={data.password_confirmation}
+                                            onChange={(e) =>
+                                                setData(
+                                                    "password_confirmation",
+                                                    e.target.value
+                                                )
+                                            }
+                                            className="w-full border rounded-xl px-4 py-3 focus:ring-2 focus:ring-blue-500"
+                                        />
+                                    </div>
 
-                                <div className='w-full'></div>
+                                    <div className='w-full'></div>
 
                                 </div>
 

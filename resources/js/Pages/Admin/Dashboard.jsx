@@ -43,75 +43,7 @@ export default function Dashboard({ totalOrders,totalUsers }) {
                             <h3 className="text-xl font-bold text-gray-800">{totalOrders}</h3>
                         </div>
                     </div>
-
-                    {/* <div className="bg-white rounded-2xl shadow-sm p-5 flex items-center gap-4 hover:shadow-md transition">
-                        <div className="p-3 rounded-xl bg-purple-50">
-                            <Package className="w-6 h-6 text-purple-600" />
-                        </div>
-                        <div>
-                            <p className="text-sm text-gray-500">Products</p>
-                            <h3 className="text-xl font-bold text-gray-800">540</h3>
-                        </div>
-                    </div> */}
-
-                    {/* <div className="bg-white rounded-2xl shadow-sm p-5 flex items-center gap-4 hover:shadow-md transition">
-                        <div className="p-3 rounded-xl bg-yellow-50">
-                            <DollarSign className="w-6 h-6 text-yellow-600" />
-                        </div>
-                        <div>
-                            <p className="text-sm text-gray-500">Revenue</p>
-                            <h3 className="text-xl font-bold text-gray-800">₹85,000</h3>
-                        </div>
-                    </div> */}
-
                 </div>
-
-                {/* Bottom Section */}
-                {/* <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                    <div className="lg:col-span-2 bg-white rounded-2xl shadow-sm p-5">
-                        <h2 className="text-lg font-semibold text-gray-800 mb-4">
-                            Recent Activity
-                        </h2>
-
-                        <div className="space-y-3">
-
-                            <div className="p-3 rounded-xl bg-gray-50">
-                                New order received from customer
-                            </div>
-
-                            <div className="p-3 rounded-xl bg-gray-50">
-                                Product added successfully
-                            </div>
-
-                            <div className="p-3 rounded-xl bg-gray-50">
-                                User registered on platform
-                            </div>
-
-                        </div>
-                    </div>
-                    <div className="bg-white rounded-2xl shadow-sm p-5">
-                        <h2 className="text-lg font-semibold text-gray-800 mb-4">
-                            Quick Actions
-                        </h2>
-
-                        <div className="space-y-3">
-
-                            <button className="w-full py-2 rounded-xl bg-blue-600 text-white hover:bg-blue-700 transition">
-                                Add Product
-                            </button>
-
-                            <button className="w-full py-2 rounded-xl bg-green-600 text-white hover:bg-green-700 transition">
-                                View Orders
-                            </button>
-
-                            <button className="w-full py-2 rounded-xl bg-gray-800 text-white hover:bg-black transition">
-                                Manage Users
-                            </button>
-
-                        </div>
-                    </div>
-
-                </div> */}
 
             </div>
 

@@ -309,21 +309,19 @@ export default function Navbar() {
                         >
                             {/* Profile */}
                             <button className="flex items-center gap-2">
-                                {auth.user?.profile_pic? (
-                                    <img
-                                        src={`/storage/${auth.user.profile_pic}`}
-                                        alt={auth.user.name}
-                                        className="w-10 h-10 rounded-full object-cover border-2 border-blue-200"
-                                    />
-                                ):(
-                                    <img
-                                        src={`https://ui-avatars.com/api/?name=${encodeURIComponent(
-                                            auth.user?.name||"User"
-                                        )}&background=2563eb&color=fff`}
-                                        alt={auth.user?.name}
-                                        className="w-10 h-10 rounded-full object-cover border-2 border-blue-200"
-                                    />
-                                )}
+                      <img
+                            src={
+                                auth.user?.profile_pic
+                                    ? `/storage/${auth.user.profile_pic}`
+                                    : "https://cdn-icons-png.flaticon.com/512/149/149071.png"
+                            }
+                            alt={auth.user?.name || "User"}
+                            className="w-10 h-10 rounded-full object-cover border-2 border-blue-200"
+                            onError={(e) => {
+                                e.currentTarget.src =
+                                    "https://cdn-icons-png.flaticon.com/512/149/149071.png";
+                            }}
+                        />
 
                                 <div className="hidden md:block text-left">
                                     <p className="text-sm font-semibold text-gray-800 leading-none">
