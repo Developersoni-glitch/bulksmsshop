@@ -12,9 +12,6 @@ export default function WebsiteSettings({ settings = {} }) {
         contact_phone: settings.contact_phone || "",
         address: settings.address || "",
 
-        // SEO
-        meta_title: settings.meta_title || "",
-        meta_description: settings.meta_description || "",
 
         // Footer
         footer_about: settings.footer_about || "",
@@ -171,144 +168,112 @@ export default function WebsiteSettings({ settings = {} }) {
 
                     <div className="bg-white rounded-2xl p-6 shadow space-y-5">
 
-    <h2 className="text-lg font-semibold text-gray-800 border-b pb-3">
-        Social Media Links
-    </h2>
+                        <h2 className="text-lg font-semibold text-gray-800 border-b pb-3">
+                            Social Media Links
+                        </h2>
 
-    <input
-        type="url"
-        placeholder="Facebook URL"
-        value={data.facebook_url}
-        onChange={(e) => setData("facebook_url", e.target.value)}
-        className="w-full border rounded-xl p-3"
-    />
+                        <input
+                            type="url"
+                            placeholder="Facebook URL"
+                            value={data.facebook_url}
+                            onChange={(e) => setData("facebook_url", e.target.value)}
+                            className="w-full border rounded-xl p-3"
+                        />
 
-    <input
-        type="url"
-        placeholder="Instagram URL"
-        value={data.instagram_url}
-        onChange={(e) => setData("instagram_url", e.target.value)}
-        className="w-full border rounded-xl p-3"
-    />
+                        <input
+                            type="url"
+                            placeholder="Instagram URL"
+                            value={data.instagram_url}
+                            onChange={(e) => setData("instagram_url", e.target.value)}
+                            className="w-full border rounded-xl p-3"
+                        />
 
-    <input
-        type="url"
-        placeholder="LinkedIn URL"
-        value={data.linkedin_url}
-        onChange={(e) => setData("linkedin_url", e.target.value)}
-        className="w-full border rounded-xl p-3"
-    />
+                        <input
+                            type="url"
+                            placeholder="LinkedIn URL"
+                            value={data.linkedin_url}
+                            onChange={(e) => setData("linkedin_url", e.target.value)}
+                            className="w-full border rounded-xl p-3"
+                        />
 
-    <input
-        type="url"
-        placeholder="Twitter/X URL"
-        value={data.twitter_url}
-        onChange={(e) => setData("twitter_url", e.target.value)}
-        className="w-full border rounded-xl p-3"
-    />
+                        <input
+                            type="url"
+                            placeholder="Twitter/X URL"
+                            value={data.twitter_url}
+                            onChange={(e) => setData("twitter_url", e.target.value)}
+                            className="w-full border rounded-xl p-3"
+                        />
 
-    <input
-        type="url"
-        placeholder="YouTube URL"
-        value={data.youtube_url}
-        onChange={(e) => setData("youtube_url", e.target.value)}
-        className="w-full border rounded-xl p-3"
-    />
+                        <input
+                            type="url"
+                            placeholder="YouTube URL"
+                            value={data.youtube_url}
+                            onChange={(e) => setData("youtube_url", e.target.value)}
+                            className="w-full border rounded-xl p-3"
+                        />
 
-</div>
+                    </div>
 
 
-<div className="bg-white rounded-2xl p-6 shadow space-y-5">
-
-    <h2 className="text-lg font-semibold text-gray-800 border-b pb-3">
-        Footer Settings
-    </h2>
-
-    <div>
-        <label className="block text-sm font-medium text-gray-600 mb-2">
-            Footer About
-        </label>
-
-        <textarea
-            rows={4}
-            value={data.footer_about}
-            onChange={(e) => setData("footer_about", e.target.value)}
-            className="w-full border rounded-xl p-3"
-        />
-    </div>
-
-    <div>
-        <label className="block text-sm font-medium text-gray-600 mb-2">
-            Copyright Text
-        </label>
-
-        <input
-            type="text"
-            value={data.copyright_text}
-            onChange={(e) => setData("copyright_text", e.target.value)}
-            className="w-full border rounded-xl p-3"
-        />
-    </div>
-
-</div>
-
-<div className="bg-white rounded-2xl p-6 shadow space-y-5">
-
-    <h2 className="text-lg font-semibold text-gray-800 border-b pb-3">
-        Footer Certificate Stamps
-    </h2>
-
-    {[1, 2, 3, 4, 5,6].map((num) => (
-        <div key={num}>
-            <label className="block text-sm font-medium text-gray-600 mb-2">
-                Stamp {num}
-            </label>
-
-            <input
-                type="file"
-                accept="image/*"
-                onChange={(e) =>
-                    setData(`stamp${num}`, e.target.files[0])
-                }
-                className="w-full border rounded-xl p-3"
-            />
-        </div>
-    ))}
-</div>
-
-                    {/* ================= SEO SETTINGS ================= */}
                     <div className="bg-white rounded-2xl p-6 shadow space-y-5">
 
                         <h2 className="text-lg font-semibold text-gray-800 border-b pb-3">
-                            SEO Settings
+                            Footer Settings
                         </h2>
 
-                        {/* Meta Title */}
                         <div>
                             <label className="block text-sm font-medium text-gray-600 mb-2">
-                                Meta Title
+                                Footer About
                             </label>
-                            <input
-                                type="text"
-                                value={data.meta_title}
-                                onChange={(e) => setData("meta_title", e.target.value)}
-                                className="w-full border rounded-xl p-3 focus:ring-2 focus:ring-blue-500 outline-none"
+
+                            <textarea
+                                rows={4}
+                                value={data.footer_about}
+                                onChange={(e) => setData("footer_about", e.target.value)}
+                                className="w-full border rounded-xl p-3"
                             />
                         </div>
 
-                        {/* Meta Description */}
                         <div>
                             <label className="block text-sm font-medium text-gray-600 mb-2">
-                                Meta Description
+                                Copyright Text
                             </label>
-                            <textarea
-                                value={data.meta_description}
-                                onChange={(e) => setData("meta_description", e.target.value)}
-                                rows={4}
-                                className="w-full border rounded-xl p-3 focus:ring-2 focus:ring-blue-500 outline-none"
+
+                            <input
+                                type="text"
+                                value={data.copyright_text}
+                                onChange={(e) => setData("copyright_text", e.target.value)}
+                                className="w-full border rounded-xl p-3"
                             />
                         </div>
+
                     </div>
+
+                    <div className="bg-white rounded-2xl p-6 shadow space-y-5">
+
+                        <h2 className="text-lg font-semibold text-gray-800 border-b pb-3">
+                            Footer Certificate Stamps
+                        </h2>
+
+                        {[1, 2, 3, 4, 5, 6].map((num) => (
+                            <div key={num}>
+                                <label className="block text-sm font-medium text-gray-600 mb-2">
+                                    Stamp {num}
+                                </label>
+
+                                <input
+                                    type="file"
+                                    accept="image/*"
+                                    onChange={(e) =>
+                                        setData(`stamp${num}`, e.target.files[0])
+                                    }
+                                    className="w-full border rounded-xl p-3"
+                                />
+                            </div>
+                        ))}
+                    </div>
+
+                   
 
                     {/* ================= SAVE BUTTON ================= */}
                     <div className="flex justify-end">

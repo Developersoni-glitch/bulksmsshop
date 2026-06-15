@@ -144,6 +144,14 @@ Route::prefix('admin')->group(function () {
         // SMTP Settings Update (POST)
         Route::post('/settings/smtp', [SettingController::class, 'updateSmtp'])
             ->name('smtp.update');
+
+
+              // Seo Settings Page 
+            Route::get('/settings/seo', [SettingController::class, 'seo'])
+        ->name('settings.seo');
+
+    Route::post('/settings/seo', [SettingController::class, 'updateSeo'])
+        ->name('settings.seo.update');
     });
 
 });

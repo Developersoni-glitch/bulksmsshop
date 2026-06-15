@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, usePage } from "@inertiajs/react";
-import { Home, UserRound, Package, MessageSquare, Settings, ChevronDown, Globe, Mail, FolderOpen, FileText } from "lucide-react";
+import { Home, UserRound, Package, MessageSquare, Settings, ChevronDown, Globe, Mail, FolderOpen, FileText,Search } from "lucide-react";
 
 
 const Sidebar=({ open, setOpen }) => {
@@ -190,6 +190,22 @@ const Sidebar=({ open, setOpen }) => {
                                 <Mail className="w-4 h-4" />
                                 SMTP Settings
                             </Link>
+
+
+                            <Link
+                                href="/admin/settings/seo"
+                                className={`flex items-center gap-3 px-4 py-2 rounded-lg text-sm
+                ${isActive("/admin/settings/seo")
+                                        ? "bg-blue-100 text-blue-600"
+                                        :"text-gray-600 hover:bg-gray-100"
+                                    }`}
+                            >
+                                <Search className="w-4 h-4" />
+                                SEO Settings
+                            </Link>
+
+
+
 
                         </div>
                     </div>

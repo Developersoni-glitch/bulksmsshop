@@ -5,9 +5,22 @@ import Breadcrumb from "@/Components/Breadcrumb";
 import { useEffect, useState } from "react";
 import { ChevronUp } from "lucide-react";
 
-export default function PageLayout({ title, children }) {
+export default function PageLayout({ title, description,
+    keywords, children }) {
 
-    const { url }=usePage();
+   
+
+    const { seo, websiteSettings } = usePage().props;
+// const { url } = usePage();
+
+const { url = "/" } = usePage().props ?? {};
+
+const cleanUrl = url || "/";
+
+const pageKey =
+    cleanUrl === "/" || cleanUrl === ""
+        ? "home"
+        : cleanUrl.split("/")[1];
 
     // Home page check
     const isHomePage=url==="/";
@@ -43,9 +56,62 @@ const hideBreadcrumbPages = ['/dashboard', '/orders','/billing','/profile'];
 const shouldHideBreadcrumb =
     isHomePage || hideBreadcrumbPages.includes(window.location.pathname);
 
+
+ 
+
+    // const pageKey = window.location.pathname.split("/")[1];
+    // const pageKey = url === "/" ? "home" : url.split("/")[1];
+
+    const pageSeo = seo?.[pageKey];
+    
+
+     // SEO fallback system
+const metaTitle =
+    title ||
+    pageSeo?.meta_title ||
+    websiteSettings?.meta_title ||
+    websiteSettings?.site_name;
+
+const metaDescription =
+    description ||
+    pageSeo?.meta_description ||
+    websiteSettings?.meta_description;
+
+const metaKeywords =
+    keywords ||
+    pageSeo?.meta_keywords ||
+    websiteSettings?.meta_keywords
+
     return (
         <>
-            <Head title={title} />
+           <Head title={metaTitle}>
+              <meta name="description" content={metaDescription} />
+                <meta name="keywords" content={metaKeywords} />
+
+                {/* OG TAGS */}
+                <meta property="og:title" content={metaTitle} />
+                <meta property="og:description" content={metaDescription} />
+                <meta property="og:url" content={url} />
+
+                 <meta
+                    property="og:image"
+                    content={
+                        websiteSettings?.logo
+                            ? `/storage/${websiteSettings.logo}`
+                            : "/assets/img/logo.png"
+                    }
+                />
+
+                {/* FAVICON */}
+                <link
+                    rel="icon"
+                    href={
+                        websiteSettings?.favicon
+                            ? `/storage/${websiteSettings.favicon}`
+                            : "/favicon.ico"
+                    }
+                />
+            </Head>
 
             <div className="min-h-screen bg-white text-black">
 

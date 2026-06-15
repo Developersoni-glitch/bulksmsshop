@@ -142,6 +142,8 @@ export default function About() {
 
     ];
 
+    
+
     return (
         <PageLayout title="About Us - BULK SMS SHOP">
             {/* HERO SECTION */}
@@ -482,11 +484,13 @@ export default function About() {
             <section className="py-20 bg-gray-50" id="certificate">
                 <div className="max-w-7xl mx-auto px-4 ">
                     <div className="text-center mb-16">
-                        <p className="uppercase tracking-[0.3em] text-sm text-slate-500">
-                            Our Certifications
-                        </p>
+
+                         <span className="inline-block px-5 py-2 rounded-full bg-cyan-100 text-cyan-700 font-semibold text-sm uppercase tracking-wider">
+                              Certified Excellence
+                        </span>
+                      
                         <h2 className="mt-4 text-4xl md:text-5xl font-bold">
-                            ISEM Certifications
+                            Trusted Care
                         </h2>
                     </div>
 

@@ -7,6 +7,7 @@ use App\Services\SettingService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
 use Inertia\Inertia;
+use App\Models\PageSeo;
 
 class SettingController extends Controller
 {
@@ -65,9 +66,6 @@ public function updateWebsiteSetting(Request $request)
             'contact_email'     => 'nullable|email|max:255',
             'contact_phone'     => 'nullable|string|max:30',
             'address'           => 'nullable|string',
-
-            'meta_title'        => 'nullable|string|max:255',
-            'meta_description'  => 'nullable|string',
 
             'footer_about'      => 'nullable|string',
             'copyright_text'    => 'nullable|string',
@@ -153,8 +151,6 @@ public function updateWebsiteSetting(Request $request)
     }
 }
 
-
-
     // =========================
     // SMTP PAGE
     // =========================
@@ -213,5 +209,40 @@ public function updateWebsiteSetting(Request $request)
 
             return back()->with('error', 'Failed to update settings');
         }
+    }
+
+
+
+   // SEO PAGE LOAD
+    public function seo()
+    {
+        $settings = PageSeo::all()->keyBy('page_key');
+
+        return inertia('Admin/Settings/SeoSettings', [
+            'settings' => $settings
+        ]);
+    }
+
+
+// SEO UPDATE
+    public function updateSeo(Request $request)
+    {
+        $request->validate([
+            'page_key' => 'required|string',
+            'meta_title' => 'nullable|string',
+            'meta_description' => 'nullable|string',
+            // 'meta_keywords' => 'nullable|string',
+        ]);
+
+        PageSeo::updateOrCreate(
+            ['page_key' => $request->page_key],
+            [
+                'meta_title' => $request->meta_title,
+                'meta_description' => $request->meta_description,
+                // 'meta_keywords' => $request->meta_keywords,
+            ]
+        );
+
+        return back()->with('success', 'SEO updated successfully');
     }
 }

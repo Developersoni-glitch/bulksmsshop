@@ -3,6 +3,7 @@ import { Head, useForm } from "@inertiajs/react";
 import { Loader2 } from "lucide-react";
 import Swal from "sweetalert2";
 
+
 export default function SmtpSettings({ settings = {} }) {
     const { data, setData, post, processing } = useForm({
         mail_mailer: settings.mail_mailer || "smtp",

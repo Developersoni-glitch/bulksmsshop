@@ -159,14 +159,7 @@ export default function Navbar() {
                                 "/qrcodes",
                                 "/miss-call",
                                 "/affiliate-campaigns",
-                                // "/e-commerce-seo",
-                                // "/sem-services",
-                                // "/smo-services",
-                                // "/facebook-marketing-services",
-                                // "/youtube-marketing-services",
-                                // "/ppc-services",
-                                // "/orm-services",
-                                // "/php-website-design-development",
+                            
                             ].includes(currentPath)
                                 ? "text-blue-600 font-semibold"
                                 :"hover:text-blue-600"
@@ -178,7 +171,6 @@ export default function Navbar() {
                         {/* LEVEL 1 */}
                         <div
                             className={`menu-box ${menu==="products"? "show":""}`}
-
                         >
                             <div className="flex flex-col gap-4">
                                 <Link

@@ -71,7 +71,12 @@ export default function Welcome() {
 
     return (
         <>
-            <PageLayout title="Bulk SMS Marketing in Delhi | Transactional SMS Provider in Delhi | OTP Service in Delhi ">
+
+    
+            <PageLayout
+             title="Bulk SMS Marketing in Delhi | Transactional SMS Provider in Delhi | OTP Service in Delhi"
+             description="Best SMS service provider in India"
+             >
                 <div className="min-h-screen bg-white  text-black">
                     {/* <Navbar /> */}
 
