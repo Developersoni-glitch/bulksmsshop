@@ -22,7 +22,7 @@ import { Link } from "@inertiajs/react";
 
 export default function MissedCall() {
 
-    const services=[
+    const services = [
         {
             icon: <PhoneCall size={28} />,
             title: "Lead Generation",
@@ -48,7 +48,7 @@ export default function MissedCall() {
         },
     ];
 
-    const features=[
+    const features = [
         {
             icon: <PhoneCall size={30} />,
             title: "Real Time Lead Capture",
@@ -68,8 +68,8 @@ export default function MissedCall() {
         },
     ];
 
-    const stats=[
-             {
+    const stats = [
+        {
             icon: <Zap size={30} />,
             number: 99,
             suffix: "%",
@@ -105,7 +105,7 @@ export default function MissedCall() {
         },
     ];
 
-    const benefits=[
+    const benefits = [
         "Enhance Leads",
         "Campaign & Lead Generation",
         "Timely Call Reports",
@@ -314,7 +314,7 @@ export default function MissedCall() {
                             </div>
 
                             {/* Floating Cards */}
-                       
+
                         </motion.div>
 
                     </div>
@@ -383,8 +383,27 @@ export default function MissedCall() {
             <section className="py-24 bg-white">
 
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div className="inline-flex items-center gap-2 bg-blue-50 border border-blue-100 px-5 py-2 rounded-full text-blue-700 text-sm font-semibold mb-6">
+                        <Sparkles size={18} />
+                        Why Choose Us
+                    </div>
+
+                    <h2 className="text-4xl md:text-5xl font-black text-gray-900 leading-tight">
+                        Powerful <span className="text-blue-600">
+                            Missed Call Solutions
+                        </span>
+                    </h2>
+
+                    <p className="text-gray-600 text-lg leading-relaxed my-4">
+                        Missed Call Service is one of the fastest and most effective lead generation
+                        tools used by businesses across India. Customers can express interest simply
+                        by giving a missed call, while businesses receive real-time data, automated
+                        responses and actionable insights for customer engagement.
+                    </p>
 
                     <div className="grid lg:grid-cols-2 gap-16 items-center">
+
+
 
                         {/* LEFT */}
                         <motion.div
@@ -394,23 +413,8 @@ export default function MissedCall() {
                             viewport={{ once: true }}
                         >
 
-                            <div className="inline-flex items-center gap-2 bg-blue-50 border border-blue-100 px-5 py-2 rounded-full text-blue-700 text-sm font-semibold mb-6">
-                                <Sparkles size={18} />
-                                Why Choose Us
-                            </div>
 
-                            <h2 className="text-4xl lg:text-4xl font-black text-gray-900 leading-tight">
-                                Powerful <span className="text-blue-600">
-                                    Missed Call Solutions
-                                </span>
-                            </h2>
 
-                            <p className="text-gray-600 text-lg leading-relaxed mt-2">
-                                Missed Call Service is one of the fastest and most effective lead generation
-                                tools used by businesses across India. Customers can express interest simply
-                                by giving a missed call, while businesses receive real-time data, automated
-                                responses and actionable insights for customer engagement.
-                            </p>
 
                             <div className="space-y-5 mt-10">
 
@@ -419,7 +423,7 @@ export default function MissedCall() {
                                         key={index}
                                         initial={{ opacity: 0, x: -20 }}
                                         whileInView={{ opacity: 1, x: 0 }}
-                                        transition={{ delay: index*0.1 }}
+                                        transition={{ delay: index * 0.1 }}
                                         viewport={{ once: true }}
                                         className="flex items-center gap-4 bg-gray-50 rounded-2xl p-5 border border-gray-100"
                                     >
@@ -447,7 +451,7 @@ export default function MissedCall() {
                                     key={index}
                                     initial={{ opacity: 0, y: 40 }}
                                     whileInView={{ opacity: 1, y: 0 }}
-                                    transition={{ delay: index*0.15 }}
+                                    transition={{ delay: index * 0.15 }}
                                     viewport={{ once: true }}
                                     whileHover={{ y: -6 }}
                                     className="bg-white border border-gray-200 rounded-[32px] p-8 shadow-lg"

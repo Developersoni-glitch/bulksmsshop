@@ -135,7 +135,7 @@ const features=[
 
 const PromotionalSms=() => {
     return (
-        <PageLayout title="Promotional SMS">
+        <PageLayout>
 
             <div className="bg-white overflow-hidden">
 
@@ -248,38 +248,7 @@ const PromotionalSms=() => {
                                 </p>
 
 
-                                {/* STATS */}
-                                {/* <div className="grid grid-cols-2 md:grid-cols-4 gap-5 mt-14">
-
-                  {stats.map((item, index) => (
-                    <motion.div
-                      key={index}
-                      whileHover={{
-                        y: -8,
-                      }}
-                      className="bg-white border border-gray-200 rounded-3xl p-5 shadow-xl"
-                    >
-
-                      <h3 className="text-3xl font-black text-gray-900">
-
-                        <CountUp
-                          end={item.number}
-                          duration={3}
-
-                        />
-
-                        {item.suffix}
-
-                      </h3>
-
-                      <p className="text-gray-500 text-sm mt-2">
-                        {item.label}
-                      </p>
-
-                    </motion.div>
-                  ))}
-
-                </div> */}
+                             
 
                             </motion.div>
 
@@ -433,13 +402,13 @@ const PromotionalSms=() => {
                             <h2 className="text-4xl lg:text-6xl font-black text-gray-900">
 
                                 Features Of <span className="text-blue-600">
-                                    Bulk SMS Shop
+                                   Promotional Bulk SMS 
                                 </span>
 
                             </h2>
 
                             <p className="text-gray-600 mt-3 max-w-5xl text-sm md:text-base mx-auto leading-relaxed">
-                                Promotional SMS are the SMSes which are sent with an objective of promoting any product or service. This category includes any sales, marketing or any promotional activity messages which may or may not be transmited by the recipients name. As per the Guidelines of TRAI Promotional messages can be send only from 9AM to 9PM and only to numbers that are not the NDNC registry (DND numbers). These SMSes can be transmited by help of internet connection. These SMSes are having a capacity to be transmited to lack of people in a single second. Using promotional SMSes one can even target different locations, regions and even countries. In short Promotional SMS are having a vide range of target locations geographically and can be spread in very less time to a mass number of audience.
+                                Promotional SMS are the SMSes which are sent with an objective of promoting any product or service. This category includes any sales, marketing or any promotional activity messages which may or may not be transmited by the recipients name. As per the Guidelines of TRAI Promotional messages can be send only from 10AM to 8PM and only to numbers that are not the NDNC registry (DND numbers). These SMSes can be transmited by help of internet connection. These SMSes are having a capacity to be transmited to lack of people in a single second. Using promotional SMSes one can even target different locations, regions and even countries. In short Promotional SMS are having a vide range of target locations geographically and can be spread in very less time to a mass number of audience.
                             </p>
 
                         </div>

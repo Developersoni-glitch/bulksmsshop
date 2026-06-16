@@ -20,7 +20,7 @@ import {
     Headphones,
 } from "lucide-react";
 
-const services=[
+const services = [
     {
         icon: <PhoneCall size={28} />,
         title: "Bulk Voice Calls",
@@ -46,7 +46,7 @@ const services=[
     },
 ];
 
-const features=[
+const features = [
     {
         icon: <PhoneForwarded size={30} />,
         title: "Cloud Based Calling",
@@ -66,9 +66,9 @@ const features=[
     },
 ];
 
-const stats=[
+const stats = [
 
-      {
+    {
         icon: <PhoneCall size={30} />,
         number: 100,
         suffix: "M+",
@@ -105,15 +105,49 @@ const stats=[
     },
 ];
 
-const benefits=[
-    "Bulk Voice Broadcasting",
-    "Interactive IVR Solutions",
-    "Cloud Based Voice Calls",
-    "Promotional Voice Campaigns",
-    "Real-Time Voice Reports",
-    "24x7 Technical Support",
-];
+// const benefits=[
+//     "Bulk Voice Broadcasting",
+//     "Interactive IVR Solutions",
+//     "Cloud Based Voice Calls",
+//     "Promotional Voice Campaigns",
+//     "Real-Time Voice Reports",
+//     "24x7 Technical Support",
+// ];
 
+const benefits = [
+    {
+        title: "Auto Dialer",
+        desc: "Automatically dials numbers from the uploaded campaign list."
+    },
+    {
+        title: "Promotional Voice",
+        desc: "Send promotional voice campaigns to targeted customers."
+    },
+    {
+        title: "Transactional Voice",
+        desc: "Deliver important transactional voice notifications."
+    },
+    {
+        title: "Free Setup",
+        desc: "No setup charges, pay only for the service usage."
+    },
+    {
+        title: "Auto Redial",
+        desc: "Automatically retries calls that were not answered."
+    },
+    {
+        title: "Scheduling",
+        desc: "Schedule voice campaigns for any date and time."
+    },
+    {
+        title: "SMS Validity",
+        desc: "Flexible validity options for campaigns."
+    },
+    {
+        title: "Reports",
+        desc: "Detailed delivery and call reports in real time."
+    },
+];
 export default function VoiceCall() {
     return (
         <PageLayout title="Voice Call">
@@ -312,6 +346,21 @@ export default function VoiceCall() {
             <section className="py-24 bg-white">
 
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div className="inline-flex items-center gap-2 bg-blue-50 border border-blue-100 px-5 py-2 rounded-full text-blue-700 text-sm font-semibold mb-6">
+                        <Sparkles size={18} />
+                        Why Choose Us
+                    </div>
+
+                    <h2 className="text-4xl md:text-[55px] font-black text-gray-900 leading-tight">
+                        Intelligent Voice <span className="text-blue-600">
+                            Communication Platform
+                        </span>
+                    </h2>
+
+                    <p className="text-gray-600 text-lg leading-relaxed mt-3">
+                        Voice Calls are also known as Outbound Dialing (OBD), these are the system made dialing process. This system automatically dials call to a list of mobile users provided by the user. OBD transmited the pre-recorded audio messages in automated manner using telephony based voice calls. One can even transmit the voice in different languages using prerecorded audio message. OBD Campaign can be managed with a redialer facity for the one who is not picking up the call, one can even shedule the voice as per date and time.
+
+                    </p>
 
                     <div className="grid lg:grid-cols-2 gap-16 items-center">
 
@@ -323,23 +372,9 @@ export default function VoiceCall() {
                             viewport={{ once: true }}
                         >
 
-                            <div className="inline-flex items-center gap-2 bg-blue-50 border border-blue-100 px-5 py-2 rounded-full text-blue-700 text-sm font-semibold mb-6">
-                                <Sparkles size={18} />
-                                Why Choose Us
-                            </div>
 
-                            <h2 className="text-4xl lg:text-6xl font-black text-gray-900 leading-tight">
-                                Intelligent Voice
-                                <span className="block text-blue-600">
-                                    Communication Platform
-                                </span>
-                            </h2>
 
-                            <p className="text-gray-600 text-lg leading-relaxed mt-8">
-                                Our Voice Call platform provides advanced communication
-                                services including voice broadcasting, IVR automation,
-                                cloud telephony and customer engagement solutions.
-                            </p>
+
 
                             <div className="space-y-5 mt-10">
 
@@ -348,18 +383,24 @@ export default function VoiceCall() {
                                         key={index}
                                         initial={{ opacity: 0, x: -20 }}
                                         whileInView={{ opacity: 1, x: 0 }}
-                                        transition={{ delay: index*0.1 }}
+                                        transition={{ delay: index * 0.1 }}
                                         viewport={{ once: true }}
-                                        className="flex items-center gap-4 bg-gray-50 rounded-2xl p-5 border border-gray-100"
+                                        className="flex gap-4 bg-gray-50 rounded-2xl p-5 border border-gray-100"
                                     >
 
-                                        <div className="w-10 h-10 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 flex items-center justify-center text-white">
+                                        <div className="w-10 h-10 shrink-0 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 flex items-center justify-center text-white">
                                             <CheckCircle2 size={20} />
                                         </div>
 
-                                        <span className="text-gray-800 font-semibold">
-                                            {item}
-                                        </span>
+                                        <div>
+                                            <h4 className="text-gray-800 font-semibold">
+                                                {item.title}
+                                            </h4>
+
+                                            <p className="text-sm text-gray-500 mt-1 leading-relaxed">
+                                                {item.desc}
+                                            </p>
+                                        </div>
 
                                     </motion.div>
                                 ))}
@@ -376,10 +417,10 @@ export default function VoiceCall() {
                                     key={index}
                                     initial={{ opacity: 0, y: 40 }}
                                     whileInView={{ opacity: 1, y: 0 }}
-                                    transition={{ delay: index*0.15 }}
+                                    transition={{ delay: index * 0.15 }}
                                     viewport={{ once: true }}
                                     whileHover={{ y: -6 }}
-                                    className="bg-white border border-gray-200 rounded-[32px] p-8 shadow-lg"
+                                    className="bg-white border border-gray-200 rounded-[32px] p-8 shadow-lg h-fit flex flex-col"
                                 >
 
                                     <div className="w-16 h-16 rounded-2xl bg-gradient-to-r from-cyan-500 to-blue-600 text-white flex items-center justify-center mb-6 shadow-lg">
@@ -390,7 +431,7 @@ export default function VoiceCall() {
                                         {item.title}
                                     </h3>
 
-                                    <p className="text-gray-600 leading-relaxed">
+                                    <p className="text-gray-600 leading-relaxed flex-1">
                                         {item.desc}
                                     </p>
 
@@ -405,7 +446,7 @@ export default function VoiceCall() {
 
             </section>
 
-            
+
 
         </PageLayout>
     );

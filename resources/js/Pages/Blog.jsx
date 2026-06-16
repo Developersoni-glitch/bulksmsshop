@@ -29,7 +29,7 @@ const filteredBlogs = blogs.filter((blog) =>
 
 
     return (
-        <PageLayout title="Blog - BULK SMS SHOP">
+        <PageLayout>
 
             {/* Hero */}
             <section className="pt-20 bg-gradient-to-br from-cyan-50 via-white to-blue-50">

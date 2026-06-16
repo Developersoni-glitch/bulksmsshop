@@ -294,7 +294,7 @@ export default function Navbar() {
 
 
                 {/* AUTH BUTTONS + HAMBURGER */}
-                <div className="flex items-center gap-3">
+                <div className="flex items-center gap-3 -mr-10">
                     {auth?.user? (
                         <div
                             className="relative"
@@ -537,6 +537,57 @@ export default function Navbar() {
                             Contact Us
                         </Link>
 
+
+                        {/* Mobile Auth Section */}
+<div className="border-t mt-3 pt-3">
+    {!auth?.user ? (
+        <div className="flex flex-col gap-2">
+            <button
+                onClick={() => {
+                    setTab("login");
+                    setAuthModal(true);
+                }}
+                className="w-full px-3 py-3 rounded-lg border border-blue-500 text-blue-600 font-semibold"
+            >
+                Login
+            </button>
+
+            <button
+                onClick={() => {
+                    setTab("register");
+                    setAuthModal(true);
+                }}
+                className="w-full px-3 py-3 rounded-lg bg-blue-600 text-white font-semibold"
+            >
+                Register
+            </button>
+        </div>
+    ) : (
+        <div className="flex flex-col gap-2">
+            <Link
+                href={dashboardRoute}
+                className="px-3 py-3 rounded-lg bg-gray-100 font-semibold"
+            >
+                Dashboard
+            </Link>
+
+            <Link
+                href={route("logout")}
+                method="post"
+                as="button"
+                className="px-3 py-3 rounded-lg bg-red-50 text-red-600 font-semibold text-left"
+            >
+                Logout
+            </Link>
+        </div>
+    )}
+</div>
+
+                       
+
+                        
+
+                    
                     </div>
                 </div>
             </div>

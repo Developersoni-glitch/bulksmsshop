@@ -351,7 +351,7 @@ export default function RcsBusinessMessaging() {
                                             playsInline
                                             className="w-full h-auto object-cover"
                                         >
-                                            <source src="/videos/rcs (2).mp4" type="video/mp4" />
+                                            <source src="/videos/rcs.mp4" type="video/mp4" />
                                         </video>
                                     </div>
                                     {/* Video overlay gradient */}

@@ -142,10 +142,10 @@ export default function About() {
 
     ];
 
-    
+
 
     return (
-        <PageLayout title="About Us - BULK SMS SHOP">
+        <PageLayout>
             {/* HERO SECTION */}
             <section className="relative overflow-hidden bg-white py-24 ">
                 {/* BG */}
@@ -485,12 +485,10 @@ export default function About() {
                 <div className="max-w-7xl mx-auto px-4 ">
                     <div className="text-center mb-16">
 
-                         <span className="inline-block px-5 py-2 rounded-full bg-cyan-100 text-cyan-700 font-semibold text-sm uppercase tracking-wider">
-                              Certified Excellence
-                        </span>
-                      
-                        <h2 className="mt-4 text-4xl md:text-5xl font-bold">
-                            Trusted Care
+                        <p class="uppercase tracking-[0.3em] text-sm text-slate-500">Our Certifications</p>
+
+                        <h2 className="mt-4 text-4xl md:text-5xl font-black">
+                            Certified Excellence. Trusted Care.
                         </h2>
                     </div>
 
@@ -553,20 +551,7 @@ export default function About() {
                             </h3>
 
                             <p className="text-gray-600 leading-8 text-[17px]">
-                                Our mission is to deliver our Bulk SMS and other
-                                services to as many corporate and individuals in
-                                our country with the strong service backend. Our
-                                eye is not in becoming No.1 in the industry but
-                                to manage and serve with our best to all of our
-                                users which are currently taking services from
-                                us. Our practice is to follow all of our
-                                accounts by taking regular feedback about the
-                                satisfaction of our service. Even after having
-                                the strong backend we have the clause of money
-                                refund in case of any user is facing any problem
-                                due to any downtime from our end. Our team is
-                                really working hard to achieve our mission with
-                                all of your support.
+                                Our mission is to deliver our bulk sms and other services to as many corporate and individuals in our country with the strong service backend. Our eye is not in becoming No.1 in the industry but to manage and serve with our best to all of our users which are currently taking services from us. Our practice is to follow all of our accounts by taking regular feedback about the satisfaction of our service. Even after having the strong backend we have the clause of money refund in case of any user is facing any problem due to any downtime from our end. Our team is really working hard to achieve our mission with all of your support.
                             </p>
                         </div>
 
@@ -580,12 +565,26 @@ export default function About() {
                                 Our Vision
                             </h3>
 
-                            <p className="text-gray-600 leading-8 text-[17px]">
+                            <p className="mb-3 text-gray-600 leading-8 text-[17px]">
                                 Our Group of Companies are having a single vision in the industry to "Deliver the Best Of Our Services" which always helps in a regular growth in business.
-                                We've been supporting WordPress since the beginning.
-                                Perfect for large sites or agencies managing multiple clients.
-                                Our easy-to-use control panel and API let you spend
                             </p>
+
+                            <ul className="space-y-4 text-gray-600 text-[17px]">
+                                <li className="flex gap-3">
+                                    <span className="mt-2 h-3 w-3 rounded-full bg-gradient-to-r from-cyan-500 to-blue-600 shrink-0"></span>
+                                    <span>We've been supporting WordPress since the beginning.</span>
+                                </li>
+
+                                <li className="flex gap-3">
+                                    <span className="mt-2 h-3 w-3 rounded-full bg-gradient-to-r from-cyan-500 to-blue-600 shrink-0"></span>
+                                    <span>Perfect for large sites or agencies managing multiple clients.</span>
+                                </li>
+
+                                <li className="flex gap-3">
+                                    <span className="mt-2 h-3 w-3 rounded-full bg-gradient-to-r from-cyan-500 to-blue-600 shrink-0"></span>
+                                    <span>Our easy-to-use control panel and API let you spend.</span>
+                                </li>
+                            </ul>
                         </div>
                     </div>
                 </div>

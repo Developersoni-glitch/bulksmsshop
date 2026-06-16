@@ -23,15 +23,16 @@ import {
   PhoneCall,
   AirplayIcon,
   MessageCircle,
-    LogsIcon,
-    Calendar,
-    User,
-    DollarSign,
-    Bolt,
-    Clock,
-    Link,
-    Globe,
-    CheckCircle,
+  LogsIcon,
+  Calendar,
+  User,
+  DollarSign,
+  Bolt,
+  Clock,
+  Link,
+  Globe,
+  CheckCircle,
+  Languages
 
 
 
@@ -103,7 +104,13 @@ const features = [
     icon: <CheckCircle size={30} />,
     title: "DLT Approved Templates",
     desc: "Deliver messages to DND numbers using pre-approved transactional templates."
-  }
+  },
+
+  {
+    icon: <Languages size={30} />,
+    title: "Multilingual Support",
+    desc: "Deliver SMS in regional and international languages."
+},
 ];
 
 
@@ -120,7 +127,7 @@ const stats = [
     icon: <Zap size={28} />,
     number: 99,
     suffix: "%",
-    label: <>Delivery <br/> Rate</>,
+    label: <>Delivery <br /> Rate</>,
     color: "text-blue-500",
   },
 
@@ -143,7 +150,7 @@ const stats = [
 
 const TransactionalSMS = () => {
   return (
-    <PageLayout title="Transactional SMS">
+    <PageLayout title="Transactional SMS - BULK SMS SHOP">
 
       <div className="bg-white overflow-hidden">
 
@@ -237,73 +244,37 @@ const TransactionalSMS = () => {
 
                 </div>
 
-                  <h1 className="text-5xl lg:text-7xl font-black text-gray-900 leading-[1.2]">
+                <h1 className="text-5xl lg:text-7xl font-black text-gray-900 leading-[1.2]">
                   Secure
                   <span className="block bg-gradient-to-r from-cyan-500 via-blue-500 to-indigo-600 bg-clip-text text-transparent pb-5">
-                      Transactional Message
+                    Transactional Message
                   </span>
-              </h1>
+                </h1>
 
-                <p className="text-gray-600 text-lg leading-relaxed mt-8 max-w-2xl">
+                <p className="text-gray-600 text-lg leading-relaxed mt-2 max-w-2xl">
 
-                Best Transactional SMS service in India. We are India’s leading and fast growing bulk SMS provider and aggregator.
-                Transactional SMS are usually informational message sent to already registered or subscribed customers/users.to share their details regarding info on bills, delivery, refund, order status etc.
+                  Best Transactional SMS service in India. We are India’s leading and fast growing bulk SMS provider and aggregator.
+                  Transactional SMS are usually informational message sent to already registered or subscribed customers/users.to share their details regarding info on bills, delivery, refund, order status etc.
 
                 </p>
 
                 <p className="text-gray-500 text-lg leading-relaxed mt-5">
                   It can be useful to retailers to maintain good relations with already existing clients on their products and services.
-                 For schools, institutions, Transactional SMS can be used for sending alerts on admissions, results educational reminders, fees and important circulars on school updates.
+                  For schools, institutions, Transactional SMS can be used for sending alerts on admissions, results educational reminders, fees and important circulars on school updates.
 
                 </p>
 
 
 
                 <p className="text-gray-500 text-lg leading-relaxed mt-5">
-                 Transactional SMS can be used for e-commerce alerts like cancellation, order delivery return, booking confirmation, returns etc.
-                Transactional SMS can be used for ticket confirmation status in railways, gas bookings air tickets doctor appointments events etc.
-                Transactional SMS can be used for financial alerts like credits, transfers, EMI updates salary transfers etc.
+                  Transactional SMS can be used for e-commerce alerts like cancellation, order delivery return, booking confirmation, returns etc.
+                  Transactional SMS can be used for ticket confirmation status in railways, gas bookings air tickets doctor appointments events etc.
+                  Transactional SMS can be used for financial alerts like credits, transfers, EMI updates salary transfers etc.
 
                 </p>
 
 
-                {/* STATS */}
-                {/* <div className="grid grid-cols-2 md:grid-cols-4 gap-5 mt-14">
-
-                  {stats.map((item, index) => (
-                    <motion.div
-                      key={index}
-                      whileHover={{
-                        y: -8,
-                      }}
-                      className="bg-white border border-gray-200 rounded-3xl p-5 shadow-xl"
-                    >
-
-                      <div className={`${item.color} mb-4`}>
-                        {item.icon}
-                      </div>
-
-                      <h3 className="text-3xl font-black text-gray-900">
-
-                        <CountUp
-                          end={item.number}
-                          duration={3}
-
-                        />
-
-                        {item.suffix}
-
-                      </h3>
-
-                      <p className="text-gray-500 text-sm mt-2">
-                        {item.label}
-                      </p>
-
-                    </motion.div>
-                  ))}
-
-                </div> */}
-
+              
               </motion.div>
 
               {/* RIGHT */}
@@ -366,68 +337,65 @@ const TransactionalSMS = () => {
 
         </section>
 
-        
-           {/* Features */}
-                <section className="py-24 bg-gray-50">
 
-                  <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Features */}
+        <section className="py-24 bg-gray-50">
 
-                    <div className="text-center">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
-                      <h2 className="text-4xl lg:text-6xl font-black text-gray-900">
+            <div className="text-center">
 
-                        Features Of <span className="text-blue-600">
-                          Transactional SMS
-                        </span>
+              <h2 className="text-3xl md:text-[60px] font-black text-gray-900">
+                Features Of <span className="text-blue-600">
+                 International SMS
+                </span>
+              </h2>
+              <p className="text-gray-600 mt-3 max-w-8xl text-sm md:text-base mx-auto leading-relaxed pt-3">
+                Transactional SMS are the SMSes which are sent to your specific customer (which have opted to recieve information) to pass on information necessary for using your product or services. As per the TRAI transactional Bulk SMS can only be by passed verifying the Pre-approval of message templates. These can be acknowledgement to the actions performed by a user on any app / website. Any online transaction, school information, banking updates or any informative message. Such messages are delivered to all users weather registered under TRAI DND list or not. These messages are supposed to work 24×7, and are supposed to be delivered instantly to confirm or validate certain transactions or registrations so are supposed to be delivered within seconds.
+              </p>
+            </div>
 
-                      </h2>
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mt-16">
 
-                      <p className="text-gray-600 mt-3 max-w-8xl text-sm md:text-base mx-auto leading-relaxed">
-                       Transactional SMS are the SMSes which are sent to your specific customer (which have opted to recieve information) to pass on information necessary for using your product or services. As per the TRAI transactional Bulk SMS can only be by passed verifying the Pre-approval of message templates. These can be acknowledgement to the actions performed by a user on any app / website. Any online transaction, school information, banking updates or any informative message. Such messages are delivered to all users weather registered under TRAI DND list or not. These messages are supposed to work 24×7, and are supposed to be delivered instantly to confirm or validate certain transactions or registrations so are supposed to be delivered within seconds.
-                         </p>
-                    </div>
-
-                    <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mt-16">
-
-                      {features.map((item, index) => (
-                        <motion.div
-                           key={index}
-                            initial={{ opacity: 0, y: 30 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            transition={{ delay: index * 0.1 }}
-                            viewport={{ once: true }}
-                            className="group relative bg-white rounded-3xl border border-gray-200 p-8 shadow-lg overflow-hidden
+              {features.map((item, index) => (
+                <motion.div
+                  key={index}
+                  initial={{ opacity: 0, y: 30 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  transition={{ delay: index * 0.1 }}
+                  viewport={{ once: true }}
+                  className="group relative bg-white rounded-3xl border border-gray-200 p-8 shadow-lg overflow-hidden
                             hover:-translate-y-3 hover:border-blue-200
                             hover:shadow-[0_20px_60px_rgba(59,130,246,0.20)]
                             transition-all duration-500"
-                                            >
+                >
 
 
-                       {/* Hover Gradient */}
-          <div className="absolute top-0 left-0 w-0 h-1 bg-gradient-to-r from-cyan-500 to-blue-600 group-hover:w-full transition-all duration-500"></div>
+                  {/* Hover Gradient */}
+                  <div className="absolute top-0 left-0 w-0 h-1 bg-gradient-to-r from-cyan-500 to-blue-600 group-hover:w-full transition-all duration-500"></div>
 
-                          <div className="w-14 h-14 rounded-2xl bg-gradient-to-r from-cyan-500 to-blue-600 text-white flex items-center justify-center shadow-lg mb-6">
-                                 {item.icon}
-                            {/* <Zap size={24} /> */}
-
-                          </div>
-
-                          <h3 className="text-2xl font-black text-gray-900">
-                            {item.title}
-                          </h3>
-
-                          <p className="text-gray-600 mt-4 leading-relaxed">
-                            {item.desc}
-                          </p>
-
-                        </motion.div>
-                      ))}
-
-                    </div>
+                  <div className="w-14 h-14 rounded-2xl bg-gradient-to-r from-cyan-500 to-blue-600 text-white flex items-center justify-center shadow-lg mb-6">
+                    {item.icon}
+                    {/* <Zap size={24} /> */}
 
                   </div>
 
-                </section>
+                  <h3 className="text-2xl font-black text-gray-900">
+                    {item.title}
+                  </h3>
+
+                  <p className="text-gray-600 mt-4 leading-relaxed">
+                    {item.desc}
+                  </p>
+
+                </motion.div>
+              ))}
+
+            </div>
+
+          </div>
+
+        </section>
 
       </div>
 

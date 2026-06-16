@@ -68,43 +68,7 @@ export default function TollFreeNumber() {
     },
   ];
 
-//   const stats = [
-//     {
-//       icon: <Users size={30} />,
-//       number: 5000,
-//       suffix: "+",
-//       label: "Businesses Connected",
-//       color: "text-cyan-500",
-//       border: "border-cyan-100",
-//     },
 
-//     {
-//       icon: <Zap size={30} />,
-//       number: 99.9,
-//       suffix: "%",
-//       label: "Network Uptime",
-//       color: "text-blue-500",
-//       border: "border-blue-100",
-//     },
-
-//     {
-//       icon: <Clock3 size={30} />,
-//       number: 24,
-//       suffix: "/7",
-//       label: "Customer Support",
-//       color: "text-yellow-500",
-//       border: "border-yellow-100",
-//     },
-
-//     {
-//       icon: <Globe2 size={30} />,
-//       number: 190,
-//       suffix: "+",
-//       label: "Coverage Cities",
-//       color: "text-green-500",
-//       border: "border-green-100",
-//     },
-//   ];
 
   const benefits = [
     "Cloud Toll Free Number",
@@ -190,7 +154,7 @@ export default function TollFreeNumber() {
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
 
-          <div className="grid lg:grid-cols-2 gap-16 items-center">
+          <div className="grid lg:grid-cols-2 gap-16">
 
             {/* LEFT */}
             <motion.div
@@ -198,29 +162,55 @@ export default function TollFreeNumber() {
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.7 }}
             >
-
               <div className="inline-flex items-center gap-2 bg-cyan-50 border border-cyan-200 px-5 py-2 rounded-full text-cyan-700 text-sm font-semibold mb-6">
                 <Sparkles size={18} />
                 Toll Free Number Provider
               </div>
 
-              <h1 className="text-5xl lg:text-7xl font-black text-gray-900 leading-tight">
-                Smart
-                <span className="block bg-gradient-to-r from-cyan-500 via-blue-500 to-indigo-600 bg-clip-text text-transparent">
+              <h1 className="text-4xl md:text-[48px] font-black text-gray-900 leading-tight">
+                Smart <span className="bg-gradient-to-r from-cyan-500 via-blue-500 to-indigo-600 bg-clip-text text-transparent">
                   Toll Free Number
                 </span>
               </h1>
 
-              <p className="text-gray-600 text-lg leading-relaxed mt-8 max-w-2xl">
-               We at bulk SMS shop provides best Toll free number services, Toll free number service is provided to enhance business. This service allows customers to contact your business for free.
+              <p className="text-gray-600 text-lg leading-relaxed mt-4 max-w-2xl">
+                We at bulk SMS shop provides best Toll free number services. Toll free number service is provided to enhance business. This service allows customers to contact your business for free.
 
 
               </p>
 
-              <p className="text-gray-500 text-lg leading-relaxed mt-5">
-              A toll free number is a telephone number that does not cost the person making the call. The recipient of the call usually a business or customer care pays for the call received.it is beneficial for long distance call as customers can reach to a business that are not in their local area or nearby.
+              <p className="text-gray-600 text-lg leading-relaxed mt-3 max-w-2xl">
+                A toll free number is a telephone number that does not cost the person making the call. The recipient of the call usually a business or customer care pays for the call received.it is beneficial for long distance call as customers can reach to a business that are not in their local area or nearby.
+
+
               </p>
 
+
+              {/* <div className="mt-5">
+        <h3 className="font-bold text-xl text-gray-900 mb-3">
+            We Provide:
+        </h3>
+
+        <ul className="grid sm:grid-cols-2 gap-3 font-medium leading-relaxed text-gray-500">
+            <li>✓ Premium 1800 Numbers</li>
+            <li>✓ Flexible Plans</li>
+            <li>✓ Quick Setup</li>
+            <li>✓ HD Call Quality</li>
+            <li>✓ Dedicated Support</li>
+            <li>✓ Call Tracking</li>
+            <li>✓ Multi-Level IVR Systems</li>
+            <li>✓ Real-Time Call Routing</li>
+        </ul>
+    </div>
+
+    <p className="text-gray-500 text-lg leading-relaxed mt-5">
+       At bulk SMS shop we provide you intelligent network with easy to remember series to the enterprises.
+       You can use our Toll free number service to enhance your customers free number service to enhance your customer service by always staying in touch with them. It helps businesses to maximize the call volume, drive better sales and improve retention rate.
+    </p>
+
+    <p className="text-gray-500 text-lg leading-relaxed mt-3">
+      Toll Free Number are numbers start from 1800-0000-000 , this number is being used as same for all India and no prefix is required, this number is a complete office automation tool , as this number is cost free for those who are dialing this, this number is having an option of call forwarding to multiple operators in real times, as this number is integrated with pri-lines which are high bandwidth lines, toll free number as is free of cost so the queries are high so as the response comes on sales, this toll free solution is best for all type of businesses, as we see these numbers are majorly used for real estate companies / marketing agencies / shopping portals / placement agencies etc who are looking for high number of responses per day. We provide best solutions with best price for your requirements, for more info call us now.
+    </p> */}
 
 
             </motion.div>
@@ -280,66 +270,12 @@ export default function TollFreeNumber() {
 
       </section>
 
-      {/* STATS */}
-      {/* <section className="py-20 bg-gray-50">
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-6">
-
-            {stats.map((item, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 40 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ delay: index * 0.1 }}
-                viewport={{ once: true }}
-                whileHover={{ y: -8 }}
-                className={`bg-white border ${item.border} rounded-3xl p-8 text-center shadow-lg`}
-              >
-
-                <motion.div
-                  animate={{
-                    y: [0, -5, 0],
-                  }}
-                  transition={{
-                    duration: 2,
-                    repeat: Infinity,
-                  }}
-                  className={`${item.color} flex justify-center mb-4`}
-                >
-                  {item.icon}
-                </motion.div>
-
-                <h3 className="text-4xl font-black text-gray-900">
-
-                  <CountUp
-                    end={item.number}
-                    duration={3}
-                    decimals={item.number % 1 !== 0 ? 1 : 0}
-                  />
-
-                  {item.suffix}
-
-                </h3>
-
-                <p className="text-gray-500 mt-2">
-                  {item.label}
-                </p>
-
-              </motion.div>
-            ))}
-
-          </div>
-
-        </div>
-
-      </section> */}
 
       {/* ABOUT CONTENT */}
       <section className="py-24 bg-white">
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto px-4 md:px-0 ">
 
           <div className="grid lg:grid-cols-2 gap-16 items-center">
 
@@ -433,7 +369,98 @@ export default function TollFreeNumber() {
 
       </section>
 
-    
+
+      {/* TOLL FREE DETAILS */}
+      <section className="pb-10 bg-gradient-to-b from-white to-cyan-50">
+        <div className="max-w-7xl mx-auto px-4 md:px-0">
+
+          <div className="text-center mb-8">
+            <span className="inline-flex items-center gap-2 bg-cyan-50 border border-cyan-200 px-5 py-2 rounded-full text-cyan-700 text-sm font-semibold">
+              <Sparkles size={18} />
+              Toll Free Services
+            </span>
+
+            <h2 className="mt-6 text-4xl lg:text-5xl font-black text-gray-900">
+              1800
+              <span className="text-blue-600">  Toll Free Numbers</span>
+            </h2>
+
+            <p className="mt-6 text-lg text-gray-600 max-w-3xl mx-auto">
+              Enhance customer communication with intelligent toll free
+              solutions designed for businesses of all sizes.
+            </p>
+          </div>
+
+          <div className="grid lg:grid-cols-1 gap-12 items-start">
+
+            {/* LEFT */}
+            <div>
+
+              <h3 className="text-2xl font-black text-gray-900 mb-6">
+                We Provide
+              </h3>
+
+              <div className="grid sm:grid-cols-3 gap-4">
+
+                {[
+                  "Flexible plans",
+                  "Quick setups",
+                  "Call quality",
+                  "Support",
+                  "Tracking",
+                  "Multi level IVR systems",
+                  "Real time routing.",
+                ].map((item, index) => (
+                  <div
+                    key={index}
+                    className="flex items-center gap-3 bg-white border border-gray-200 rounded-2xl p-4 shadow-sm"
+                  >
+                    <CheckCircle2
+                      size={20}
+                      className="text-green-500"
+                    />
+
+                    <span className="font-medium text-gray-700">
+                      {item}
+                    </span>
+                  </div>
+                ))}
+
+              </div>
+
+            </div>
+
+
+
+
+          </div>
+
+          {/* BOTTOM CONTENT */}
+          <div className="mt-8 bg-white rounded-[32px] border border-gray-200 p-8 lg:p-12 shadow-lg">
+
+
+
+            <p className="text-gray-600 leading-8 mb-6">
+              At bulk SMS shop we provide you intelligent network with easy to remember series to the enterprises.
+
+
+            </p>
+
+            <p className="text-gray-600 leading-8 mb-6">
+              Our Toll-Free Number service helps businesses strengthen customer support by ensuring seamless and cost-free communication for their customers. It enables organizations to handle higher call volumes efficiently, increase sales opportunities, enhance customer satisfaction, and improve customer retention.
+
+            </p>
+
+            <p className="text-gray-600 leading-8">
+              Toll Free Number are numbers start from 1800, this number is being used as same for all India and no prefix is required, this number is a complete office automation tool , as this number is cost free for those who are dialing this, this number is having an option of call forwarding to multiple operators in real times, as this number is integrated with pri-lines which are high bandwidth lines, toll free number as is free of cost so the queries are high so as the response comes on sales, this toll free solution is best for all type of businesses, as we see these numbers are majorly used for real estate companies / marketing agencies / shopping portals / placement agencies etc who are looking for high number of responses per day. We provide best solutions with best price for your requirements, for more info call us now.
+            </p>
+
+          </div>
+
+        </div>
+      </section>
+
+
     </PageLayout>
   );
 }

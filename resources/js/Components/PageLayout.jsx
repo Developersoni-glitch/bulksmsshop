@@ -5,95 +5,89 @@ import Breadcrumb from "@/Components/Breadcrumb";
 import { useEffect, useState } from "react";
 import { ChevronUp } from "lucide-react";
 
-export default function PageLayout({ title, description,
-    keywords, children }) {
-
-   
-
+export default function PageLayout({
+    title,
+    description,
+    keywords,
+    children,
+}) {
     const { seo, websiteSettings } = usePage().props;
-// const { url } = usePage();
 
-const { url = "/" } = usePage().props ?? {};
+    // Inertia URL (correct way)
+    const { url = "/" } = usePage();
 
-const cleanUrl = url || "/";
-
-const pageKey =
-    cleanUrl === "/" || cleanUrl === ""
-        ? "home"
-        : cleanUrl.split("/")[1];
+    const cleanUrl = url || "/";
 
     // Home page check
-    const isHomePage=url==="/";
+    const isHomePage = cleanUrl === "/";
 
-    // Scroll Button State
-    const [showScroll, setShowScroll]=useState(false);
+    // Page key for SEO map
+    const pageKey = cleanUrl.split("/")[1] || "home";
+
+    // SEO for current page
+    const pageSeo = seo?.[pageKey];
+
+    // Scroll button state
+    const [showScroll, setShowScroll] = useState(false);
 
     useEffect(() => {
-        const handleScroll=() => {
-            if (window.scrollY>300) {
-                setShowScroll(true);
-            } else {
-                setShowScroll(false);
-            }
+        const handleScroll = () => {
+            setShowScroll(window.scrollY > 300);
         };
 
         window.addEventListener("scroll", handleScroll);
-
         return () => window.removeEventListener("scroll", handleScroll);
-
     }, []);
 
-    // Scroll To Top
-    const scrollToTop=() => {
+    const scrollToTop = () => {
         window.scrollTo({
             top: 0,
             behavior: "smooth",
         });
     };
 
-const hideBreadcrumbPages = ['/dashboard', '/orders','/billing','/profile'];
+    // Breadcrumb hide pages
+    const hideBreadcrumbPages = [
+        "/dashboard",
+        "/orders",
+        "/billing",
+        "/profile",
+    ];
 
-const shouldHideBreadcrumb =
-    isHomePage || hideBreadcrumbPages.includes(window.location.pathname);
+    const shouldHideBreadcrumb =
+        isHomePage || hideBreadcrumbPages.includes(cleanUrl);
+
+    // SEO fallback system
+    const metaTitle =
+        title ||
+        pageSeo?.meta_title ||
+        websiteSettings?.meta_title ||
+        websiteSettings?.site_name;
+
+    const metaDescription =
+        description ||
+        pageSeo?.meta_description ||
+        websiteSettings?.meta_description;
+
+    const metaKeywords =
+        keywords ||
+        pageSeo?.meta_keywords ||
+        websiteSettings?.meta_keywords;
 
 
- 
-
-    // const pageKey = window.location.pathname.split("/")[1];
-    // const pageKey = url === "/" ? "home" : url.split("/")[1];
-
-    const pageSeo = seo?.[pageKey];
-    
-
-     // SEO fallback system
-const metaTitle =
-    title ||
-    pageSeo?.meta_title ||
-    websiteSettings?.meta_title ||
-    websiteSettings?.site_name;
-
-const metaDescription =
-    description ||
-    pageSeo?.meta_description ||
-    websiteSettings?.meta_description;
-
-const metaKeywords =
-    keywords ||
-    pageSeo?.meta_keywords ||
-    websiteSettings?.meta_keywords
 
     return (
         <>
-           <Head title={metaTitle}>
-              <meta name="description" content={metaDescription} />
+            <Head title={metaTitle}>
+                <meta name="description" content={metaDescription} />
                 <meta name="keywords" content={metaKeywords} />
 
                 {/* OG TAGS */}
                 <meta property="og:title" content={metaTitle} />
                 <meta property="og:description" content={metaDescription} />
-                <meta property="og:url" content={url} />
+                <meta property="og:url" content={cleanUrl} />
 
-                 <meta
+                <meta
                     property="og:image"
                     content={
                         websiteSettings?.logo
@@ -114,11 +108,10 @@ const metaKeywords =
             </Head>
 
             <div className="min-h-screen bg-white text-black">
-
                 <Navbar />
 
-                {/* Breadcrumb Hide on Home Page */}
-                    {!shouldHideBreadcrumb && (
+                {/* Breadcrumb */}
+                {!shouldHideBreadcrumb && (
                     <div className="border-b bg-gray-50">
                         <div className="mx-auto max-w-7xl px-4 py-3">
                             <Breadcrumb />
@@ -126,25 +119,21 @@ const metaKeywords =
                     </div>
                 )}
 
-                <main>
-                    {children}
-                </main>
-
-                {/* <CTA /> */}
+                <main>{children}</main>
 
                 <Footer />
 
-                {/* SCROLL TO TOP BUTTON */}
+                {/* SCROLL TO TOP */}
                 <button
                     onClick={scrollToTop}
-                    className={`fixed bottom-6 right-6 z-50 flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-r from-cyan-500 to-blue-600 text-white shadow-[0_10px_30px_rgba(0,0,0,0.2)] transition-all duration-500 hover:scale-110 ${showScroll
-                        ? "translate-y-0 opacity-100"
-                        :"pointer-events-none translate-y-10 opacity-0"
-                        }`}
+                    className={`fixed bottom-6 right-6 z-50 flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-r from-cyan-500 to-blue-600 text-white shadow-[0_10px_30px_rgba(0,0,0,0.2)] transition-all duration-500 hover:scale-110 ${
+                        showScroll
+                            ? "translate-y-0 opacity-100"
+                            : "pointer-events-none translate-y-10 opacity-0"
+                    }`}
                 >
                     <ChevronUp size={26} />
                 </button>
-
             </div>
         </>
     );

@@ -174,7 +174,7 @@ const Payment=() => {
     };
 
     return (
-        <PageLayout title="Payment - BULK SMS SHOP">
+        <PageLayout>
 
             <div className="bg-white overflow-hidden">
 
@@ -264,7 +264,7 @@ const Payment=() => {
                                     <div className="absolute top-0 right-0 w-60 h-60 bg-cyan-200/40 rounded-full blur-3xl"></div>
 
                                     <img
-                                        src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?q=80&w=1400&auto=format&fit=crop"
+                                        src="/assets/img/payment.jpg"
                                         alt="Secure Payment"
                                         className="relative z-10 rounded-3xl w-full h-[450px] object-cover"
                                     />

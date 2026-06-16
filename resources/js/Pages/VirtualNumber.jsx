@@ -10,6 +10,8 @@ import {
     Workflow,
     PhoneForwarded,
     CheckCircle2,
+    Users,
+    Wallet, 
 } from "lucide-react";
 import { Link } from "@inertiajs/react";
 
@@ -55,6 +57,19 @@ const features = [
         title: "Secure & Reliable",
         content:
             "Built with secure telecom infrastructure to ensure stable connectivity, privacy, and uninterrupted communication.",
+    },
+
+    {
+        icon: <Users size={24} />,
+        title: "Multi-Agent Connectivity",
+        content:
+            "Connect multiple agents and departments on a single virtual number, ensuring efficient call handling and improved customer experience.",
+    },
+    {
+        icon: <Wallet size={24} />,
+        title: "Cost Effective Communication",
+        content:
+            "Reduce communication costs with affordable virtual number solutions while maintaining professional and reliable customer interactions.",
     },
 ];
 
@@ -168,7 +183,7 @@ export default function VirtualNumber() {
                                 </h1>
 
                                 <p className="mt-8 text-lg leading-8 text-gray-600">
-                                 A virtual phone number has no physical phone line associated with it. Grow your business with the help of virtual phone number. Calls from virtual phone number can be made from anywhere worldwide. By activating virtual phone number for your business you can create the impression that your business has locations in all of the world’s top markets which will add to your brand and prestige.
+                                    A virtual phone number has no physical phone line associated with it. Grow your business with the help of virtual phone number. Calls from virtual phone number can be made from anywhere worldwide. By activating virtual phone number for your business you can create the impression that your business has locations in all of the world’s top markets which will add to your brand and prestige.
                                 </p>
 
                                 <p className="mt-8 text-lg leading-8 text-gray-600">
@@ -256,7 +271,7 @@ export default function VirtualNumber() {
                                         {item.title}
                                     </h3>
 
-                                    <p className="relative z-10 mt-4 text-[15px] leading-7 text-gray-600">
+                                    <p className="relative z-10 mt-2 text-[15px] leading-7 text-gray-600">
                                         {item.content}
                                     </p>
                                 </motion.div>
@@ -264,7 +279,53 @@ export default function VirtualNumber() {
                         </div>
                     </div>
                 </section>
+
+
+
+                {/* PREMIUM PRODUCT CTA MODAL */}
+                <div className="mx-auto  mb-24 w-full max-w-4xl mx-auto rounded-3xl border border-white/30 bg-gradient-to-br from-white/90 to-white/70 p-8 shadow-2xl backdrop-blur-2xl md:flex md:items-center md:justify-between">
+
+                    {/* TEXT */}
+                    <div className="text-center md:text-left">
+                        <p className="text-xs font-semibold uppercase tracking-wider text-cyan-600">
+                            Limited Time Offer
+                        </p>
+
+                        <h3 className="mt-2 text-2xl font-extrabold text-gray-900 md:text-3xl">
+                            Get Premium Virtual Number
+                        </h3>
+
+                        <p className="mt-2 text-sm text-gray-600">
+                            Instant activation • Global coverage • 24×7 Business support
+                        </p>
+                    </div>
+
+                    {/* CTA BUTTON */}
+                    <div className="mt-6 flex justify-center md:mt-0">
+                         <a href="https://wa.me/9999107492"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                           
+                            className="group relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-2xl bg-gradient-to-r from-cyan-500 via-blue-600 to-indigo-600 px-9 py-4 text-sm font-semibold text-white shadow-[0_10px_40px_rgba(0,120,255,0.35)] transition-all duration-300 hover:scale-105 hover:shadow-[0_15px_60px_rgba(0,120,255,0.55)]"
+                        >
+                            {/* ICON */}
+                           <PhoneCall size={18} className="relative z-10 transition-transform duration-300 group-hover:rotate-12 group-hover:scale-110" />
+
+                            {/* TEXT */}
+                            <span className="relative z-10 tracking-wide">
+                                Get Now
+                            </span>
+
+                            {/* SHINE EFFECT */}
+                            <span className="absolute inset-0 -translate-x-full bg-gradient-to-r from-white/0 via-white/25 to-white/0 transition-transform duration-700 group-hover:translate-x-full"></span>
+
+                            {/* GLOW DOT */}
+                            <span className="absolute -top-10 left-1/2 h-20 w-20 -translate-x-1/2 rounded-full bg-white/20 blur-2xl opacity-0 transition group-hover:opacity-100"></span>
+                        </a>
+                    </div>
+                </div>
             </div>
+
         </PageLayout>
     );
 }
