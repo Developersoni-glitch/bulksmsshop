@@ -98,7 +98,7 @@ function Counter({ end, suffix="", duration=2000 }) {
 
 export default function AffiliateCampaigns() {
     return (
-        <PageLayout title="Affiliate Campaigns - BULK SMS SHOP">
+        <PageLayout>
 
             <div className="relative overflow-hidden bg-white text-gray-900">
 

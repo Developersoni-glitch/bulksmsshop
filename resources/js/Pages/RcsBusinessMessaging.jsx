@@ -208,7 +208,7 @@ export default function RcsBusinessMessaging() {
     ];
 
     return (
-        <PageLayout title="RCS Business Messaging">
+        <PageLayout>
 
             {/* ════════════════════════════════════════
                 HERO SECTION

@@ -221,7 +221,7 @@ export default function WhatsAppBusinessAPI() {
         };
     }, []);
     return (
-        <PageLayout title="WhatsApp Business API">
+        <PageLayout >
 
             <div className="px-4 bg-gray-50">
 

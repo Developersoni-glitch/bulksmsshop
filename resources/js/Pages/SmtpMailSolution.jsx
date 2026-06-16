@@ -12,7 +12,7 @@ import {
     CheckCircle2,
 } from "lucide-react";
 
-const features = [
+const features=[
     {
         icon: <Mail size={24} />,
         title: "SMTP Mail",
@@ -63,19 +63,19 @@ const features = [
     },
 ];
 
-function Counter({ end, suffix = "" }) {
-    const [count, setCount] = useState(0);
+function Counter({ end, suffix="" }) {
+    const [count, setCount]=useState(0);
 
     useEffect(() => {
-        let start = 0;
+        let start=0;
 
-        const duration = 2000;
-        const increment = end / (duration / 20);
+        const duration=2000;
+        const increment=end/(duration/20);
 
-        const timer = setInterval(() => {
-            start += increment;
+        const timer=setInterval(() => {
+            start+=increment;
 
-            if (start >= end) {
+            if (start>=end) {
                 setCount(end);
                 clearInterval(timer);
             } else {
@@ -96,7 +96,7 @@ function Counter({ end, suffix = "" }) {
 
 export default function SmtpMailSolution() {
     return (
-        <PageLayout title="SMTP Mail">
+        <PageLayout >
 
             <div className="relative overflow-hidden bg-white text-gray-900">
 
@@ -220,7 +220,7 @@ export default function SmtpMailSolution() {
                                     alt="SMTP Mail"
                                     className="h-full w-full rounded-[28px] object-cover"
                                     onError={(e) => {
-                                        e.target.src =
+                                        e.target.src=
                                             "https://images.unsplash.com/photo-1557200134-90327ee9fafa?q=80&w=1200&auto=format&fit=crop";
                                     }}
                                 />
@@ -298,7 +298,7 @@ export default function SmtpMailSolution() {
                                     whileInView={{ opacity: 1, y: 0 }}
                                     transition={{
                                         duration: 0.5,
-                                        delay: index * 0.08,
+                                        delay: index*0.08,
                                     }}
                                     whileHover={{
                                         y: -10,
@@ -335,41 +335,41 @@ export default function SmtpMailSolution() {
 
 
                 {/* SMTP BENEFITS SECTION */}
-<section className="relative z-10 px-4 pb-24">
-    <div className="mx-auto max-w-7xl">
+                <section className="relative z-10 px-4 pb-24">
+                    <div className="mx-auto max-w-7xl">
 
-        <div className="rounded-[40px] border border-cyan-100 bg-gradient-to-br from-cyan-50 to-blue-50 p-8 md:p-12 shadow-[0_10px_60px_rgba(0,0,0,0.08)]">
+                        <div className="rounded-[40px] border border-cyan-100 bg-gradient-to-br from-cyan-50 to-blue-50 p-8 md:p-12 shadow-[0_10px_60px_rgba(0,0,0,0.08)]">
 
-            <div className="max-w-7xl">
+                            <div className="max-w-7xl">
 
-    
-          
 
-                <p className="mt-8 text-lg leading-8 text-gray-600">
-                    Get sure your email always gets delivered. We make sure prevent delivery of spam messages, understands bounce messages. Use your dedicated ip address to increase your sender reputation.
-                </p>
-                
 
-                <p className="mt-5 text-lg leading-8 text-gray-600">
-                   Our smtp services send your emails using secured connections. You can check all the reports on your own computer. Integrate your existing subscriber data seamlessly into our services. Save your valuable time and effort and start sending out campaigns in no time with smtp services at Bulk SMS shop.
 
-Integrate & start sending instantly. No complicated configuration / setting. Our smart hosting offers outbound filtering. Get real time statistics, analytics and logs.
-                </p>
+                                <p className="mt-8 text-lg leading-8 text-gray-600">
+                                    Get sure your email always gets delivered. We make sure prevent delivery of spam messages, understands bounce messages. Use your dedicated ip address to increase your sender reputation.
+                                </p>
 
-                <p className="mt-5 text-lg leading-8 text-gray-600">
-                 Trust us and grow your e-mail programmer with safe data. We have expertise to optimize your programmer, troubleshoot and resolve issues. Drive useful outcomes. Leveraging automation to get maximum outcome
 
-From an e-mail market campaigns.
+                                <p className="mt-5 text-lg leading-8 text-gray-600">
+                                    Our smtp services send your emails using secured connections. You can check all the reports on your own computer. Integrate your existing subscriber data seamlessly into our services. Save your valuable time and effort and start sending out campaigns in no time with smtp services at Bulk SMS shop.
 
-Choose e-mail marketing and get more everyday. Improve your inbox placement for worry free sending at bulksmsshop.com
-                </p>
+                                    Integrate & start sending instantly. No complicated configuration / setting. Our smart hosting offers outbound filtering. Get real time statistics, analytics and logs.
+                                </p>
 
-            </div>
+                                <p className="mt-5 text-lg leading-8 text-gray-600">
+                                    Trust us and grow your e-mail programmer with safe data. We have expertise to optimize your programmer, troubleshoot and resolve issues. Drive useful outcomes. Leveraging automation to get maximum outcome
 
-        </div>
+                                    From an e-mail market campaigns.
 
-    </div>
-</section>
+                                    Choose e-mail marketing and get more everyday. Improve your inbox placement for worry free sending at bulksmsshop.com
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+                </section>
 
             </div>
 

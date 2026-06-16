@@ -11,54 +11,10 @@ import {
     BellRing,
 } from "lucide-react";
 
-const sections = [
-    {
-        icon: <Shield size={24} />,
-        title: "Information Collection",
-        content:
-            "We may collect personal information including name, email address, phone number, billing details, and account-related data when users register or interact with our services.",
-    },
-    {
-        icon: <Lock size={24} />,
-        title: "Data Security",
-        content:
-            "We implement industry-standard security measures to protect your information from unauthorized access, misuse, disclosure, or alteration.",
-    },
-    {
-        icon: <Database size={24} />,
-        title: "Usage of Information",
-        content:
-            "Collected information is used to provide services, improve platform performance, process payments, deliver communication services, and enhance customer support.",
-    },
-    {
-        icon: <Eye size={24} />,
-        title: "Third Party Disclosure",
-        content:
-            "We do not sell or rent personal information to third parties. Information may only be shared when required by law, telecom regulations, or trusted service providers.",
-    },
-    {
-        icon: <UserCheck size={24} />,
-        title: "User Responsibility",
-        content:
-            "Users are responsible for maintaining the confidentiality of their account credentials and ensuring secure access to their accounts.",
-    },
-    {
-        icon: <Globe size={24} />,
-        title: "Cookies & Analytics",
-        content:
-            "Our platform may use cookies and analytics tools to enhance browsing experience, monitor traffic, and improve service quality.",
-    },
-    {
-        icon: <BellRing size={24} />,
-        title: "Policy Updates",
-        content:
-            "We reserve the right to modify or update this Privacy Policy at any time. Continued use of services after changes indicates acceptance of the updated policy.",
-    },
-];
 
 export default function PrivacyPolicy() {
     return (
-        <PageLayout title="Privacy Policy - BULK SMS SHOP">
+        <PageLayout>
 
             <div className="relative overflow-hidden bg-white text-gray-900">
 

@@ -9,44 +9,11 @@ export default function InvoiceModal({
     customer,
     plan,
     // paymentId,
-     orderNumber,
+    orderNumber,
 }) {
     if (!isOpen) return null;
 
-// const downloadInvoice = async () => {
-//     try {
-//         const invoice = document.getElementById("invoice-content");
 
-//         if (!invoice) {
-//             console.error("Invoice not found");
-//             return;
-//         }
-
-//         const canvas = await html2canvas(invoice, {
-//             scale: 2,
-//             useCORS: true,
-//             backgroundColor: "#ffffff",
-//         });
-
-//         const imgData = canvas.toDataURL("image/png");
-
-//         const pdf = new jsPDF("p", "mm", "a4");
-
-//         const pdfWidth = pdf.internal.pageSize.getWidth();
-
-//         const imgProps = pdf.getImageProperties(imgData);
-
-//         const pdfHeight =
-//             (imgProps.height * pdfWidth) / imgProps.width;
-
-//         pdf.addImage(imgData, "PNG", 0, 0, pdfWidth, pdfHeight);
-
-//         pdf.save(`Invoice-${paymentId}.pdf`);
-
-//     } catch (error) {
-//         console.error("PDF Error:", error);
-//     }
-// };
     return (
         <AnimatePresence>
             <motion.div
@@ -73,7 +40,7 @@ export default function InvoiceModal({
                         </button>
 
                         <img
-                            src={window.location.origin + "/assets/img/logo.png"}
+                            src={window.location.origin+"/assets/img/logo.png"}
                             alt="Logo"
                             className="h-12 mx-auto mb-4"
                         />
@@ -118,97 +85,97 @@ export default function InvoiceModal({
 
                     {/* Invoice Body */}
                     <div className="p-8">
-                    <div id="invoice-content">
-                        <div className="flex items-center justify-between border-b pb-4 mb-6">
+                        <div id="invoice-content">
+                            <div className="flex items-center justify-between border-b pb-4 mb-6">
 
 
-                        </div>
-                        <div className="flex justify-between items-center mb-6">
-                            <h3 className="text-xl font-bold">
-                                Invoice
-                            </h3>
+                            </div>
+                            <div className="flex justify-between items-center mb-6">
+                                <h3 className="text-xl font-bold">
+                                    Invoice
+                                </h3>
 
-                            <span className="px-3 py-1 rounded-full bg-green-100 text-green-700 text-sm font-medium">
-                                PAID
-                            </span>
-                        </div>
+                                <span className="px-3 py-1 rounded-full bg-green-100 text-green-700 text-sm font-medium">
+                                    PAID
+                                </span>
+                            </div>
 
-                       <div className="grid md:grid-cols-2 gap-4">
+                            <div className="grid md:grid-cols-2 gap-4">
 
-                        {/* CUSTOMER DETAILS */}
-                        <div className="space-y-3">
-                            <h4 className="font-semibold text-gray-500 uppercase text-sm">
-                                Customer Details
-                            </h4>
+                                {/* CUSTOMER DETAILS */}
+                                <div className="space-y-3">
+                                    <h4 className="font-semibold text-gray-500 uppercase text-sm">
+                                        Customer Details
+                                    </h4>
 
-                            <p>
-                                <strong>Name:</strong> {customer?.name}
-                            </p>
+                                    <p>
+                                        <strong>Name:</strong> {customer?.name}
+                                    </p>
 
-                            <p>
-                                <strong>Email:</strong> {customer?.email}
-                            </p>
+                                    <p>
+                                        <strong>Email:</strong> {customer?.email}
+                                    </p>
 
-                            <p>
-                                <strong>Mobile:</strong> {customer?.mobile}
-                            </p>
+                                    <p>
+                                        <strong>Mobile:</strong> {customer?.mobile}
+                                    </p>
 
-                            {/* COMPANY (optional) */}
-                            {customer?.company_name && (
-                                <p>
-                                    <strong>Company:</strong> {customer.company_name}
-                                </p>
-                            )}
+                                    {/* COMPANY (optional) */}
+                                    {customer?.company_name&&(
+                                        <p>
+                                            <strong>Company:</strong> {customer.company_name}
+                                        </p>
+                                    )}
 
-                            {/* GST (ONLY IF EXISTS) */}
-                            {customer?.gst_number && customer.gst_number.trim() !== "" && (
-                                <p>
-                                    <strong>GST:</strong> {customer.gst_number}
-                                </p>
-                            )}
+                                    {/* GST (ONLY IF EXISTS) */}
+                                    {customer?.gst_number&&customer.gst_number.trim()!==""&&(
+                                        <p>
+                                            <strong>GST:</strong> {customer.gst_number}
+                                        </p>
+                                    )}
 
-                            {/* ADDRESS (ONLY IF EXISTS) */}
-                            {customer?.address && customer.address.trim() !== "" && (
-                                <p>
-                                    <strong>Address:</strong> {customer.address}
-                                </p>
-                            )}
-                        </div>
+                                    {/* ADDRESS (ONLY IF EXISTS) */}
+                                    {customer?.address&&customer.address.trim()!==""&&(
+                                        <p>
+                                            <strong>Address:</strong> {customer.address}
+                                        </p>
+                                    )}
+                                </div>
 
-                        {/* PAYMENT DETAILS */}
-                        <div className="space-y-3">
-                            <h4 className="font-semibold text-gray-500 uppercase text-sm">
-                                Payment Details
-                            </h4>
+                                {/* PAYMENT DETAILS */}
+                                <div className="space-y-3">
+                                    <h4 className="font-semibold text-gray-500 uppercase text-sm">
+                                        Payment Details
+                                    </h4>
 
-                            <p>
-                                <strong>Plan:</strong> {plan?.title}
-                            </p>
+                                    <p>
+                                        <strong>Plan:</strong> {plan?.title}
+                                    </p>
 
-                            <p>
-                                <strong>Price:</strong> <strong className="text-green-600 pl-1">
-                                    {plan?.total}
-                                </strong>
-                            </p>
+                                    <p>
+                                        <strong>Price:</strong> <strong className="text-green-600 pl-1">
+                                            {plan?.total}
+                                        </strong>
+                                    </p>
 
-                      <div className="flex items-center gap-2">
-                    <strong className="text-gray-700">Order No(#):</strong>
+                                    <div className="flex items-center gap-2">
+                                        <strong className="text-gray-700">Order No(#):</strong>
 
-                    <span className="text-sm font-semibold text-blue-600 bg-blue-50 px-2 py-1 rounded-md">
-                        {orderNumber}
-                    </span>
-                </div>
+                                        <span className="text-sm font-semibold text-blue-600 bg-blue-50 px-2 py-1 rounded-md">
+                                            {orderNumber}
+                                        </span>
+                                    </div>
 
-                            <p>
-                                <strong>Date:</strong> {new Date().toLocaleString()}
-                            </p>
+                                    <p>
+                                        <strong>Date:</strong> {new Date().toLocaleString()}
+                                    </p>
+                                </div>
+
+                            </div>
+
                         </div>
 
                     </div>
-
-                         </div>
-
-                          </div>
 
 
                 </motion.div>

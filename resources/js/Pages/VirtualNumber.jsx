@@ -11,11 +11,11 @@ import {
     PhoneForwarded,
     CheckCircle2,
     Users,
-    Wallet, 
+    Wallet,
 } from "lucide-react";
 import { Link } from "@inertiajs/react";
 
-const features = [
+const features=[
     {
         icon: <PhoneCall size={24} />,
         title: "Smart Call Management",
@@ -73,32 +73,10 @@ const features = [
     },
 ];
 
-// const plans=[
-//     {
-//         duration: "1 Month",
-//         price: "₹2000",
-//         gst: "₹2360 Inclusive GST",
-//     },
-//     {
-//         duration: "3 Months",
-//         price: "₹1667",
-//         gst: "₹5900 Inclusive GST",
-//     },
-//     {
-//         duration: "6 Months",
-//         price: "₹1500",
-//         gst: "₹10620 Inclusive GST",
-//     },
-//     {
-//         duration: "12 Months",
-//         price: "₹1333",
-//         gst: "₹18880 Inclusive GST",
-//     },
-// ];
 
 export default function VirtualNumber() {
     return (
-        <PageLayout title="Virtual Number">
+        <PageLayout>
             <div className="relative overflow-hidden bg-white text-gray-900">
                 {/* BACKGROUND */}
                 <div className="absolute inset-0 overflow-hidden">
@@ -254,7 +232,7 @@ export default function VirtualNumber() {
                                     whileInView={{ opacity: 1, y: 0 }}
                                     transition={{
                                         duration: 0.5,
-                                        delay: index * 0.08,
+                                        delay: index*0.08,
                                     }}
                                     whileHover={{
                                         y: -10,
@@ -302,14 +280,14 @@ export default function VirtualNumber() {
 
                     {/* CTA BUTTON */}
                     <div className="mt-6 flex justify-center md:mt-0">
-                         <a href="https://wa.me/9999107492"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                           
+                        <a href="https://wa.me/9999107492"
+                            target="_blank"
+                            rel="noopener noreferrer"
+
                             className="group relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-2xl bg-gradient-to-r from-cyan-500 via-blue-600 to-indigo-600 px-9 py-4 text-sm font-semibold text-white shadow-[0_10px_40px_rgba(0,120,255,0.35)] transition-all duration-300 hover:scale-105 hover:shadow-[0_15px_60px_rgba(0,120,255,0.55)]"
                         >
                             {/* ICON */}
-                           <PhoneCall size={18} className="relative z-10 transition-transform duration-300 group-hover:rotate-12 group-hover:scale-110" />
+                            <PhoneCall size={18} className="relative z-10 transition-transform duration-300 group-hover:rotate-12 group-hover:scale-110" />
 
                             {/* TEXT */}
                             <span className="relative z-10 tracking-wide">

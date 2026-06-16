@@ -14,7 +14,7 @@ import {
     BriefcaseBusiness,
 } from "lucide-react";
 
-const features = [
+const features=[
     {
         icon: <Target size={24} />,
         title: "High Quality Leads",
@@ -65,18 +65,18 @@ const features = [
     },
 ];
 
-function Counter({ end, suffix = "", duration = 2000 }) {
-    const [count, setCount] = useState(0);
+function Counter({ end, suffix="", duration=2000 }) {
+    const [count, setCount]=useState(0);
 
     useEffect(() => {
-        let start = 0;
+        let start=0;
 
-        const increment = end / (duration / 16);
+        const increment=end/(duration/16);
 
-        const timer = setInterval(() => {
-            start += increment;
+        const timer=setInterval(() => {
+            start+=increment;
 
-            if (start >= end) {
+            if (start>=end) {
                 setCount(end);
                 clearInterval(timer);
             } else {
@@ -97,7 +97,7 @@ function Counter({ end, suffix = "", duration = 2000 }) {
 
 export default function LeadGenerationBFSI() {
     return (
-        <PageLayout title="Lead Generation BFSI CPA CPL - BULK SMS SHOP">
+        <PageLayout>
 
             <div className="relative overflow-hidden bg-white text-gray-900">
 
@@ -256,7 +256,7 @@ export default function LeadGenerationBFSI() {
 
                 </section>
 
-                
+
 
                 {/* FEATURES */}
                 <section className="relative z-10 px-4 py-24">
@@ -292,7 +292,7 @@ export default function LeadGenerationBFSI() {
                                     whileInView={{ opacity: 1, y: 0 }}
                                     transition={{
                                         duration: 0.5,
-                                        delay: index * 0.08,
+                                        delay: index*0.08,
                                     }}
                                     whileHover={{
                                         y: -10,
@@ -324,42 +324,42 @@ export default function LeadGenerationBFSI() {
                         </div>
 
 
-                             {/* HOW IT WORKS */}
-                <section className="relative z-10 px-4 pt-32">
-                    <div className="mx-auto max-w-7xl">
+                        {/* HOW IT WORKS */}
+                        <section className="relative z-10 px-4 pt-32">
+                            <div className="mx-auto max-w-7xl">
 
-                        <div className="max-w-7xl mx-auto text-center">
+                                <div className="max-w-7xl mx-auto text-center">
 
-                            <h2 className="text-5xl font-black text-gray-900">
-                                How It
-                                <span className="bg-gradient-to-r from-cyan-600 to-blue-700 bg-clip-text text-transparent">
-                                    {" "}Works
-                                </span>
-                            </h2>
+                                    <h2 className="text-5xl font-black text-gray-900">
+                                        How It
+                                        <span className="bg-gradient-to-r from-cyan-600 to-blue-700 bg-clip-text text-transparent">
+                                            {" "}Works
+                                        </span>
+                                    </h2>
 
-                            <p className="mt-8 text-lg leading-8 text-gray-600 ">
-                                We ensure lead quality feedback through affiliated campaigns. Our team with your team together set metrics and standard based on agreed level of leads through right approach. At bulk sms shop we are skilled in working on organizations that sells b2b products & services.
+                                    <p className="mt-8 text-lg leading-8 text-gray-600 ">
+                                        We ensure lead quality feedback through affiliated campaigns. Our team with your team together set metrics and standard based on agreed level of leads through right approach. At bulk sms shop we are skilled in working on organizations that sells b2b products & services.
 
-                                We generate leads through CPA/ CPL and drive web traffic
+                                        We generate leads through CPA/ CPL and drive web traffic
 
-                                Cost per acquisition: in affiliate marketing the lead action can be making a purchase, getting a quote, watching a video or filling out a form.
-
-                                
-                            </p>
-
-                            <p className="mt-3 text-lg leading-8 text-gray-600">
-                               CPA is a financial metric used to measure the revenue impact of a marketing campaign.
-
-                                Ad network will give customer the option of choosing between cpa/cpc(cost per click),
-
-                                Most of the time CPA is preferred by marketers as in this you are paying for a direct result.
-                            </p>
-
-                        </div>
+                                        Cost per acquisition: in affiliate marketing the lead action can be making a purchase, getting a quote, watching a video or filling out a form.
 
 
-                    </div>
-                </section>
+                                    </p>
+
+                                    <p className="mt-3 text-lg leading-8 text-gray-600">
+                                        CPA is a financial metric used to measure the revenue impact of a marketing campaign.
+
+                                        Ad network will give customer the option of choosing between cpa/cpc(cost per click),
+
+                                        Most of the time CPA is preferred by marketers as in this you are paying for a direct result.
+                                    </p>
+
+                                </div>
+
+
+                            </div>
+                        </section>
 
                         {/* BOTTOM SECTION */}
                         <motion.div
@@ -426,7 +426,7 @@ export default function LeadGenerationBFSI() {
 
                 </section>
 
-           
+
 
             </div>
 

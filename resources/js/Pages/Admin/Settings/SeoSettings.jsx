@@ -5,24 +5,24 @@ import { useEffect } from "react";
 
 export default function SeoSettings({ settings }) {
 
-    const { data, setData, post, processing, errors } = useForm({
+    const { data, setData, post, processing, errors }=useForm({
         page_key: "home",
-        meta_title: settings?.home?.meta_title || "",
-        meta_description: settings?.home?.meta_description || "",
+        meta_title: settings?.home?.meta_title||"",
+        meta_description: settings?.home?.meta_description||"",
         // meta_keywords: settings?.home?.meta_keywords || "",
     });
 
     useEffect(() => {
-        const pageData = settings?.[data.page_key];
+        const pageData=settings?.[data.page_key];
 
         setData((prev) => ({
             ...prev,
-            meta_title: pageData?.meta_title || "",
-            meta_description: pageData?.meta_description || "",
+            meta_title: pageData?.meta_title||"",
+            meta_description: pageData?.meta_description||"",
         }));
     }, [data.page_key]);
 
-    const submit = (e) => {
+    const submit=(e) => {
         e.preventDefault();
 
         post(route("settings.seo.update"), {
@@ -38,7 +38,7 @@ export default function SeoSettings({ settings }) {
         });
     };
 
-    const pages = [
+    const pages=[
         { key: "home", label: "Home" },
 
         { key: "about-us", label: "About Us" },
@@ -61,6 +61,7 @@ export default function SeoSettings({ settings }) {
         { key: "toll-free-number", label: "Toll Free Number" },
         { key: "voice-call", label: "Voice Call" },
         { key: "virtual-number", label: "Virtual Number" },
+        { key: "miss-call", label: "Missed Call" },
 
         { key: "rcs-business-messaging", label: "RCS Business Messaging" },
 
@@ -73,10 +74,9 @@ export default function SeoSettings({ settings }) {
         { key: "smtp-mail", label: "SMTP Mail Solution" },
         { key: "whatsapp-business-api", label: "WhatsApp Business API" },
 
-        { key: "qrcodes", label: "QR Codes" },
-        { key: "miss-call", label: "Miss Call" },
 
         { key: "affiliate-campaigns", label: "Affiliate Campaigns" },
+        { key: "qrcodes", label: "QR Codes" },
     ];
 
     return (
@@ -99,13 +99,13 @@ export default function SeoSettings({ settings }) {
                         <select
                             value={data.page_key}
                             onChange={(e) => {
-                                const pageKey = e.target.value;
-                                const pageData = settings?.[pageKey];
+                                const pageKey=e.target.value;
+                                const pageData=settings?.[pageKey];
 
                                 setData({
                                     page_key: pageKey,
-                                    meta_title: pageData?.meta_title || "",
-                                    meta_description: pageData?.meta_description || "",
+                                    meta_title: pageData?.meta_title||"",
+                                    meta_description: pageData?.meta_description||"",
                                 });
                             }}
                             className="w-full border p-3 rounded-xl"
@@ -127,7 +127,7 @@ export default function SeoSettings({ settings }) {
                             onChange={(e) => setData("meta_title", e.target.value)}
                             className="w-full border p-3 rounded-xl"
                         />
-                        {errors.meta_title && (
+                        {errors.meta_title&&(
                             <p className="text-red-500 text-sm mt-1">
                                 {errors.meta_title}
                             </p>
@@ -152,7 +152,7 @@ export default function SeoSettings({ settings }) {
                         disabled={processing}
                         className="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-xl w-full transition flex items-center justify-center gap-2 disabled:opacity-70"
                     >
-                        {processing ? (
+                        {processing? (
                             <>
                                 <svg
                                     className="animate-spin h-5 w-5 text-white"
@@ -177,7 +177,7 @@ export default function SeoSettings({ settings }) {
 
                                 Saving...
                             </>
-                        ) : (
+                        ):(
                             "Save SEO Settings"
                         )}
                     </button>

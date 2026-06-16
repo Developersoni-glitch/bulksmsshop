@@ -1,10 +1,10 @@
-import { X, ShieldCheck, MapPin, Loader2, Mail, LogIn } from "lucide-react";
+import { X, ShieldCheck, MapPin, Loader2, Mail, LogIn, CreditCard, UserPlus } from "lucide-react";
 import Swal from "sweetalert2";
 import { motion, AnimatePresence } from "framer-motion";
 import { useEffect, useState } from "react";
 import AuthModal from "@/Components/Auth/AuthModal";
+import { usePage, router, useForm } from "@inertiajs/react";
 
-import { useForm, usePage } from "@inertiajs/react";
 
 
 export default function PurchaseModal({
@@ -14,132 +14,117 @@ export default function PurchaseModal({
     customer,
     setCustomer,
     onPay,
-    loading,
     authUser,
-    emailVerified,
-    verificationPassword,
-    setVerificationPassword,
-    sendVerification,
-    verifyPassword,
-    emailSent
+
 }) {
-    // const isLoggedIn = Boolean(authUser?.id || authUser?.email);
 
-    //  auth model
-    // const [authModal, setAuthModal] = useState(false);
 
-    // const [tab, setTab] = useState("form");
+    const { auth }=usePage().props;
+    const [isRegistering, setIsRegistering]=useState(false);
 
-const { auth } = usePage().props;
+    const form=useForm({
+        name: "",
+        email: "",
+        phone_number: "",
+        company_name: "",
+        gst_no: "",
+        address: "",
+        password: "",
+    });
 
-const form = useForm({
-    name: "",
-    email: "",
-    phone_number: "",
-    company_name: "",
-    gst_no: "",
-    address: "",
-    password: "",
-});
-const handlePayClick = async () => {
-    try {
-        // 1. VALIDATION (use form data, NOT customer)
-        if (
-            !form.data.name ||
-            !form.data.email ||
-            !form.data.phone_number ||
-            !form.data.address
-        ) {
+    const handlePayClick=async () => {
+        try {
+
+            if (
+                !customer.name||
+                !customer.email||
+                !customer.mobile||
+                !customer.address
+            ) {
+                Swal.fire({
+                    icon: "warning",
+                    title: "Missing Details",
+                    text: "Please fill all fields",
+                });
+                return;
+            }
+
+            const isLoggedIn=!!authUser?.id;
+
+            if (!isLoggedIn) {
+
+                router.post(
+                    "/register-price",
+                    {
+                        name: customer.name,
+                        email: customer.email,
+                        phone_number: customer.mobile,
+                        company_name: customer.company_name,
+                        gst_no: customer.gst_number,
+                        address: customer.address,
+                    },
+                    {
+                        preserveScroll: true,
+
+                        onStart: () => {
+                            setIsRegistering(true);
+
+                        },
+
+                        onSuccess: async (response) => {
+                            setIsRegistering(false);
+                            await onPay({
+                                payment: response,
+                                plan: selectedPlan,
+                            });
+                            onClose();
+
+                        },
+
+                        onError: (errors) => {
+
+                            setIsRegistering(false);
+                            Swal.fire({
+                                icon: "error",
+                                title: "Registration Failed",
+                                text: Object.values(errors)[0]||"Something went wrong",
+                            });
+                        },
+                        onFinish: () => {
+                            setIsRegistering(false);
+                        },
+                    }
+                );
+
+                return;
+            }
+
+            onPay();
+
+        } catch (error) {
+            console.log("FULL ERROR:", error);
+
             Swal.fire({
-                icon: "warning",
-                title: "Missing Details",
-                text: "Please fill all fields",
+                icon: "error",
+                title: "Error",
+                text: "Something went wrong",
             });
-            return;
         }
+    };
 
-        const isLoggedIn = !!authUser?.id;
-
-        // 2. REGISTER IF NOT LOGGED IN
-        if (!isLoggedIn) {
-            await form.post("/register-price", {
-                preserveScroll: true,
-
-                onStart: () => {
-                    Swal.fire({
-                        title: "Creating Account...",
-                        allowOutsideClick: false,
-                        didOpen: () => Swal.showLoading(),
-                    });
-                },
-
-                onSuccess: () => {
-                    Swal.close();
-
-                    Swal.fire({
-                        icon: "success",
-                        title: "Account Created",
-                        timer: 1500,
-                        showConfirmButton: false,
-                    });
-
-                    window.location.reload(); // simple safe fix
-                },
-
-                onError: () => {
-                    Swal.close();
-
-                    Swal.fire({
-                        icon: "error",
-                        title: "Registration Failed",
-                    });
-                },
-            });
-
-            return; // 🔥 IMPORTANT: stop execution
-        }
-
-        // 3. PAYMENT
-        onPay();
-
-    } catch (error) {
-        console.log("FULL ERROR:", error);
-        console.log("RESPONSE:", error?.response?.data);
-
-        Swal.fire({
-            icon: "error",
-            title: "Error",
-            text: "Something went wrong",
-        });
-    }
-};
-
-
-    // useEffect(() => {
-    //     if (authUser && !customer.name) {
-    //         setCustomer({
-    //             name: authUser.name || "",
-    //             email: authUser.email || "",
-    //             mobile: authUser.phone_number || "",
-    //             company_name: authUser.company_name || "",
-    //             gst_number: authUser.gst_number || "",
-    //             address: authUser.address || "",
-    //         });
-    //     }
-    // }, [authUser]);
 
     useEffect(() => {
-    if (auth?.user) {
-        form.setData({
-            name: auth.user.name || "",
-            email: auth.user.email || "",
-            phone_number: auth.user.phone_number || "",
-            company_name: auth.user.company_name || "",
-            gst_no: auth.user.gst_no || "",
-            address: auth.user.address || "",
-        });
-    }
-}, [auth]);
+        if (auth?.user) {
+            setCustomer({
+                name: auth.user.name||"",
+                email: auth.user.email||"",
+                mobile: auth.user.phone_number||"",
+                company_name: auth.user.company_name||"",
+                gst_number: auth.user.gst_no||"",
+                address: auth.user.address||"",
+            });
+        }
+    }, [auth]);
 
 
     if (!isOpen) return null;
@@ -148,7 +133,7 @@ const handlePayClick = async () => {
 
     return (
         <AnimatePresence>
-            {isOpen && (
+            {isOpen&&(
                 <motion.div
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
@@ -221,11 +206,11 @@ const handlePayClick = async () => {
                                                 transition"
                                 />
 
-                                
+
                             </div>
 
 
-                           
+
 
                             <div className="grid md:grid-cols-2 gap-4">
                                 <div className="flex items-center border border-gray-200 rounded-xl overflow-hidden focus-within:ring-2 focus-within:ring-blue-200 focus-within:border-blue-500">
@@ -256,7 +241,7 @@ const handlePayClick = async () => {
                                 <input
                                     type="text"
                                     placeholder="Company Name"
-                                    value={customer.company_name || ""}
+                                    value={customer.company_name||""}
                                     onChange={(e) =>
                                         setCustomer({
                                             ...customer,
@@ -270,7 +255,7 @@ const handlePayClick = async () => {
                             <input
                                 type="text"
                                 placeholder="GST Number (Optional)"
-                                value={customer.gst_number || ""}
+                                value={customer.gst_number||""}
                                 onChange={(e) =>
                                     setCustomer({
                                         ...customer,
@@ -284,7 +269,7 @@ const handlePayClick = async () => {
                             <div className="space-y-2">
                                 <textarea
                                     placeholder="Address..."
-                                    value={customer.address || ""}
+                                    value={customer.address||""}
                                     onChange={(e) =>
                                         setCustomer({
                                             ...customer,
@@ -299,77 +284,40 @@ const handlePayClick = async () => {
                             </div>
                         </div>
 
-                        <div className="mt-6 rounded-2xl bg-gradient-to-r from-cyan-50 to-blue-50 p-4 border border-cyan-100">
+                        <div className="mt-6 rounded-2xl bg-gradient-to-r from-cyan-50 to-blue-50 p-4 border border-cyan-100 mb-6">
                             <h3 className="font-semibold text-gray-700">
                                 {plan?.title}
                             </h3>
 
                             <p className="text-3xl font-bold text-blue-600 mt-2">
-                                ₹{Number(plan?.total || 0).toLocaleString("en-IN")}
+                                ₹{Number(plan?.total||0).toLocaleString("en-IN")}
                             </p>
                         </div>
 
 
                         <button
                             onClick={handlePayClick}
-                            disabled={loading}
-                            className="mt-6 w-full py-3 rounded-xl font-semibold transition-all flex items-center justify-center gap-2
-        bg-gradient-to-r from-cyan-500 to-blue-600 text-white
-        hover:scale-[1.02] active:scale-95 disabled:opacity-60 disabled:cursor-not-allowed"
+                            disabled={isRegistering}
+                            className="w-full bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-xl disabled:opacity-70 disabled:cursor-not-allowed flex items-center justify-center gap-2"
                         >
-                            {loading ? (
+                            {isRegistering? (
                                 <>
-                                    <Loader2 className="w-5 h-5 animate-spin" />
-                                    Processing...
+                                    <Loader2 className="h-5 w-5 animate-spin" />
+                                    Creating Account...
                                 </>
-                            ) : !auth?.user? (
+                            ):(
                                 <>
-                                    <LogIn className="w-5 h-5" />
-                                    Login / Register to Pay
-                                </>
-                            ) : (
-                                <>
-                                    <ShieldCheck className="w-5 h-5" />
-                                    Secure Payment
+                                    <CreditCard className="h-5 w-5" />
+                                    Pay Now
                                 </>
                             )}
                         </button>
 
-                        {/* <button
-                    onClick={handlePayClick}
-                    className={`mt-6 w-full py-3 rounded-xl font-semibold transition-all flex items-center justify-center gap-2
-                        ${isLoggedIn 
-                            ? "bg-gradient-to-r from-cyan-500 to-blue-600 text-white hover:scale-[1.02] active:scale-95"
-                            : "bg-slate-500 text-white hover:bg-slate-600"
-                        }`}
-                >
-                    {loading ? (
-                        <>
-                            <Loader2 className="w-5 h-5 animate-spin" />
-                            Processing...
-                        </>
-                    ) : isLoggedIn ? (
-                        <>
-                            <ShieldCheck className="w-5 h-5" />
-                            Secure Payment
-                        </>
-                    ) : (
-                        <>
-                            <LogIn className="w-5 h-5" />
-                            Login to Continue
-                        </>
-                    )}
-                </button> */}
+
                     </motion.div>
                 </motion.div>
             )}
 
-            {/* <AuthModal
-                            open={authModal}
-                            setOpen={setAuthModal}
-                            tab={tab}
-                            setTab={setTab}
-                        /> */}
         </AnimatePresence>
     );
 }

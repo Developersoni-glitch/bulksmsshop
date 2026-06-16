@@ -33,7 +33,7 @@ const DltGuideline=() => {
     ];
 
     return (
-        <PageLayout title="DLT Guideline - BULK SMS SHOP">
+        <PageLayout>
 
             {/* Hero Section */}
 
@@ -208,7 +208,7 @@ const DltGuideline=() => {
                         { name: "VI (Vodafone Idea)", link: "https://www.vilpower.in/", recommended: true },
                         { name: "MTNL", link: "https://www.ucc-mtnl.in/", recommended: false },
                         { name: "BSNL", link: "https://www.ucc-bsnl.co.in/", recommended: false },
-                        { name: "STPL", link: "https://smartping.live/entity/register-with",recommended: false},
+                        { name: "STPL", link: "https://smartping.live/entity/register-with", recommended: false },
                         { name: "Tata Teleservices", link: "https://www.tatatelebusiness.com/dlt-details/", recommended: false },
                     ].map((op, i) => (
                         <a
@@ -220,7 +220,7 @@ const DltGuideline=() => {
                         >
 
                             {/* Recommended badge */}
-                            {op.recommended && (
+                            {op.recommended&&(
                                 <span className="absolute top-4 right-4 text-xs bg-gradient-to-r from-green-500 to-emerald-500 text-white px-2 py-1 rounded-full font-semibold shadow">
                                     Recommended
                                 </span>
@@ -271,7 +271,7 @@ const DltGuideline=() => {
                         </h2>
                     </div>
 
-                    
+
                     <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
 
                         {steps.slice(0, 3).map((item, index) => (
@@ -301,7 +301,7 @@ const DltGuideline=() => {
 
                 </div>
             </section>
-            
+
 
             {/* Required Documents */}
 

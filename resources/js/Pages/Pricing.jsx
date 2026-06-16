@@ -30,58 +30,9 @@ import {
 } from "lucide-react";
 
 
-// const smsPlans=[
-//     {
-//         title: "10,000 SMS",
-//         price: "₹0.18 / SMS",
-//         total: "₹2,124",
-//         features: [
-//             "DLT Compliance Account",
-//             "Unlimited Sender ID",
-//             "Validity 1 Year",
-//             "DLT Template Support",
-//         ],
-//     },
-
-//     {
-//         title: "25,000 SMS",
-//         price: "₹0.17 / SMS",
-//         total: "₹5,015",
-//         features: [
-//             "DLT Compliance Account",
-//             "Unlimited Sender ID",
-//             "Validity 1 Year",
-//             "DLT Template Support",
-//         ],
-//     },
-
-//     {
-//         title: "50,000 SMS",
-//         price: "₹0.16 / SMS",
-//         total: "₹9,440",
-//         features: [
-//             "DLT Compliance Account",
-//             "Unlimited Sender ID",
-//             "Validity 1 Year",
-//             "DLT Template Support",
-//         ],
-//     },
-
-//     {
-//         title: "1,00,000 SMS",
-//         price: "₹0.13 / SMS",
-//         total: "₹15,340",
-//         features: [
-//             "DLT Compliance Account",
-//             "Unlimited Sender ID",
-//             "Validity 1 Year",
-//             "DLT Template Support",
-//         ],
-//     },
-// ];
 
 
-const smsPlans = [
+const smsPlans=[
     {
         title: "10,000 SMS",
         smsCount: 10000,
@@ -131,93 +82,9 @@ const smsPlans = [
     },
 ];
 
-// const emails = [
-//     {
-//         title: "1,00,000 Email",
-//         price: "₹0.06 / Email",
-//         total: "₹7,080",
-//         features: [
-//             "Validity 1 Year",
-
-//         ],
-//     },
-
-//     {
-//         title: "2,00,000 Email",
-//         price: "₹0.05 / Email",
-//         total: "₹11,800",
-//         features: [
-//             "Validity 1 Year",
-//         ],
-//     },
 
 
-
-//     {
-//         title: "5,00,000 Email",
-//         price: "₹0.04 / Email",
-//         total: "₹23,600",
-//         features: [
-
-//             "Validity 1 Year",
-
-//         ],
-//     },
-
-//     {
-//         title: "10,00,000 Email",
-//         price: "₹0.03 / Email",
-//         total: "₹35,400",
-//         features: [
-//             "Validity 1 Year",
-//         ],
-//     },
-// ];
-
-// const smtpEmails = [
-//     {
-//         title: "1,00,000 SMTP",
-//         price: "₹0.08/ SMTP",
-//         total: "₹9,440",
-//         features: [
-//             "Validity 1 Year",
-
-//         ],
-//     },
-
-//     {
-//         title: "2,00,000 SMTP",
-//         price: "₹0.07/ SMTP",
-//         total: "₹16,520",
-//         features: [
-//             "Validity 1 Year",
-//         ],
-//     },
-
-
-
-//     {
-//         title: "5,00,000 SMTP",
-//         price: "₹0.06/ SMTP",
-//         total: "₹35,400",
-//         features: [
-
-//             "Validity 1 Year",
-
-//         ],
-//     },
-
-//     {
-//         title: "10,00,000 SMTP",
-//         price: "₹0.05/ SMTP",
-//         total: "₹59,000",
-//         features: [
-//             "Validity 1 Year",
-//         ],
-//     },
-// ];
-
-const emails = [
+const emails=[
     {
         title: "1,00,000 Email",
         emailCount: 100000,
@@ -257,7 +124,7 @@ const emails = [
 
 
 
-const smtpEmails = [
+const smtpEmails=[
     {
         title: "1,00,000 SMTP",
         smtpCount: 100000,
@@ -294,48 +161,10 @@ const smtpEmails = [
         ],
     },
 ];
-// const rcsServices = [
-//     {
-//         title: "100,000 RCS",
-//         price: "₹0.18 / RCS",
-//         total: "₹21,240",
-//         features: [
-//             "Rich Interactive Messages",
-//             "Verified Business Branding",
-//             "Interactive Call-to-Action Buttons",
-//             "Real-Time Analytics & Engagement Tracking"
-//         ],
-//     },
-
-//     {
-//         title: "200,000 RCS",
-//         price: "₹0.16 / RCS",
-//         total: "₹37,760",
-//         features: [
-//             "Rich Interactive Messages",
-//             "Verified Business Branding",
-//             "Interactive Call-to-Action Buttons",
-//             "Real-Time Analytics & Engagement Tracking"
-//         ],
-//     },
-
-//     {
-//         title: "500,000 RCS",
-//         price: "₹0.14 / RCS",
-//         total: "₹82,600",
-//         features: [
-//             "Rich Interactive Messages",
-//             "Verified Business Branding",
-//             "Interactive Call-to-Action Buttons",
-//             "Real-Time Analytics & Engagement Tracking"
-//         ],
-//     },
 
 
-// ];
 
-
-const rcsServices = [
+const rcsServices=[
     {
         title: "100,000 RCS",
         rcsCount: 100000,
@@ -373,51 +202,9 @@ const rcsServices = [
     },
 ];
 
-// const whatsappMarketing = [
-//     {
-//         title: "100,000 WhatsApp",
-//         price: "₹0.98/ WhatsApp",
-//         total: "₹115,640",
-//         features: [
-//             "Instant Communication",
-//             "Personalized Engagement",
-//             "Rich Media Support",
-//             "Automated Notifications & Campaigns",
-
-//         ],
-//     },
-
-//     {
-//         title: "200,000 WhatsApp",
-//         price: "₹0.95/ WhatsApp",
-//         total: "₹224,200",
-//         features: [
-//             "Instant Communication",
-//             "Personalized Engagement",
-//             "Rich Media Support",
-//             "Automated Notifications & Campaigns",
-
-//         ],
-//     },
-
-//     {
-//         title: "500,000 WhatsApp",
-//         price: "₹0.91/ WhatsApp",
-//         total: "₹536,900",
-//         features: [
-//             "Instant Communication",
-//             "Personalized Engagement",
-//             "Rich Media Support",
-//             "Automated Notifications & Campaigns",
-
-//         ],
-//     },
 
 
-// ];
-
-
-const whatsappMarketing = [
+const whatsappMarketing=[
     {
         title: "100,000 WhatsApp",
         whatsappCount: 100000,
@@ -457,50 +244,7 @@ const whatsappMarketing = [
 
 
 
-// const missedCall = [
-//     {
-//         title: "3 Month Missed Call Number",
-//         price: "₹3,813/ Month",
-//         total: "₹11,440",
-//         features: [
-//             // "Missed Call Data",
-//             "Auto Reply Sms",
-//             // "Welcome SMS",
-//             "Reports",
-//             "Number of Choice",
-//         ],
-//     },
-
-//     {
-//         title: "6 Month Missed Call Number",
-//         price: "₹2,693/ Month",
-//         total: "₹16,160",
-//         features: [
-//             // "Missed Call Data",
-//             "Auto Reply Sms",
-//             // "Welcome SMS",
-//             "Reports",
-//             "Number of Choice",
-//         ],
-//     },
-
-//     {
-//         title: "12 Month Missed Call Number",
-//         price: "₹1,936/ Month",
-//         total: "₹23,240",
-//         features: [
-//             // "Missed Call Data",
-//             "Auto Reply Sms",
-//             // "Welcome SMS",
-//             "Reports",
-//             "Number of Choice",
-//         ],
-//     },
-
-
-// ];
-
-const missedCall = [
+const missedCall=[
     {
         title: "3 Month Missed Call Number",
         months: 3,
@@ -536,32 +280,30 @@ const missedCall = [
 ];
 
 
-const Pricing = () => {
-    const [activeTab, setActiveTab] = useState("email");
-    const [showModal, setShowModal] = useState(false);
+const Pricing=() => {
+    const [activeTab, setActiveTab]=useState("email");
+    const [showModal, setShowModal]=useState(false);
 
-    const [selectedPlan, setSelectedPlan] = useState(null);
+    const [selectedPlan, setSelectedPlan]=useState(null);
 
-    const [processing, setProcessing] = useState(false);
+    const [processing, setProcessing]=useState(false);
 
-    const [showInvoice, setShowInvoice] = useState(false);
-    const [paymentId, setPaymentId] = useState("");
-    const [orderNumber, setOrderNumber] = useState("");
+    const [showInvoice, setShowInvoice]=useState(false);
+    const [paymentId, setPaymentId]=useState("");
+    const [orderNumber, setOrderNumber]=useState("");
 
-    const [emailVerified, setEmailVerified] = useState(false);
-    const [verificationPassword, setVerificationPassword] = useState("");
-    const [emailSent, setEmailSent] = useState(false);
+    const [emailVerified, setEmailVerified]=useState(false);
+    const [verificationPassword, setVerificationPassword]=useState("");
+    const [emailSent, setEmailSent]=useState(false);
 
-    const [loading, setLoading] = useState(false);
-
-    //  auth model
-    const [authModal, setAuthModal] = useState(false);
-    const [tab, setTab] = useState("login");
-
-    const { auth } = usePage().props;
+    const [loading, setLoading]=useState(false);
 
 
-    const [customer, setCustomer] = useState({
+
+    const { auth }=usePage().props;
+
+
+    const [customer, setCustomer]=useState({
         name: "",
         email: "",
         mobile: "",
@@ -571,21 +313,46 @@ const Pricing = () => {
     });
 
 
-    useEffect(() => {
-        if (auth?.user) {
-            setCustomer({
-                name: auth.user.name || "",
-                email: auth.user.email || "",
-                mobile: auth.user.phone_number || "",
-                company_name: auth.user.company_name || "",
-                address: auth.user.address || "",
-            });
-        }
-    }, [auth]);
+    const openModal=(plan) => {
+        console.log(plan)
+        const count=
+            plan.smsCount??
+            plan.emailCount??
+            plan.smtpCount??
+            plan.whatsappCount??
 
+            plan.months??
+            plan.rcsCount??
+            0;
+
+        const smsCount=Number(count);
+        const rate=Number(plan.rate);
+
+        const price=smsCount*rate;
+        const gstAmount=price*0.18;
+        const total=Math.round(price+gstAmount);
+
+        setSelectedPlan({
+            ...plan,
+            subtotal: price,
+            gstAmount,
+            total,
+        });
+
+        setCustomer({
+            name: auth?.user?.name||"",
+            email: auth?.user?.email||"",
+            mobile: auth?.user?.phone_number||"",
+            company_name: auth?.user?.company_name||"",
+            gst_number: auth?.user?.gst_no||"",
+            address: auth?.user?.address||"",
+        });
+
+        setShowModal(true);
+    };
 
     // Reset function
-    const resetForm = () => {
+    const resetForm=() => {
         setCustomer({
             name: "",
             email: "",
@@ -601,222 +368,87 @@ const Pricing = () => {
     };
 
     // Close function
-    const handleCloseModal = () => {
+    const handleCloseModal=() => {
         resetForm();
         setShowModal(false);
     };
 
 
-    const handlePayment = async () => {
-    try {
-        const amount = Number(selectedPlan?.total ?? 0);
+    const handlePayment=async () => {
+        try {
+            const amount=Number(selectedPlan?.total??0);
 
-        const options = {
-            key: import.meta.env.VITE_RAZORPAY_KEY,
-            amount: amount * 100,
-            currency: "INR",
+            const options={
+                key: import.meta.env.VITE_RAZORPAY_KEY,
+                amount: amount*100,
+                currency: "INR",
 
-            name: "Bulk SMS Shop",
-            description: selectedPlan?.title,
+                name: "Bulk SMS Shop",
+                description: selectedPlan?.title,
 
-            prefill: {
-                name: customer.name,
-                email: customer.email,
-                contact: customer.mobile,
-            },
-
-            modal: {
-                ondismiss: function () {
-                    Swal.fire({
-                        icon: "info",
-                        title: "Payment Cancelled",
-                    });
+                prefill: {
+                    name: customer.name,
+                    email: customer.email,
+                    contact: customer.mobile,
                 },
-            },
 
-            handler: async function (response) {
-                try {
-                    setProcessing(true);
+                modal: {
+                    ondismiss: function () {
+                        Swal.fire({
+                            icon: "info",
+                            title: "Payment Cancelled",
+                        });
+                    },
+                },
 
-                    Swal.fire({
-                        title: "Processing...",
-                        didOpen: () => Swal.showLoading(),
-                    });
+                handler: async function (response) {
+                    try {
+                        setProcessing(true);
 
-                    const res = await axios.post("/payment/store", {
-                        ...customer,
-                        plan_name: selectedPlan.title,
-                        amount,
-                        payment_id: response.razorpay_payment_id,
-                    });
+                        Swal.fire({
+                            title: "Processing...",
+                            didOpen: () => Swal.showLoading(),
+                        });
 
-                    Swal.close();
+                        const res=await axios.post("/payment/store", {
+                            ...customer,
+                            plan_name: selectedPlan.title,
+                            amount,
+                            payment_id: response.razorpay_payment_id,
+                        });
 
-                    setPaymentId(response.razorpay_payment_id);
-                    setOrderNumber(res.data.order.order_number);
+                        Swal.close();
 
-                    setShowModal(false);
-                    setShowInvoice(true);
+                        setPaymentId(response.razorpay_payment_id);
+                        setOrderNumber(res.data.order.order_number);
 
-                } catch (error) {
-                    Swal.fire({
-                        icon: "error",
-                        title: "Error",
-                        text: "Failed to save order.",
-                    });
-                } finally {
-                    setProcessing(false);
-                }
-            },
-        };
+                        setShowModal(false);
+                        setShowInvoice(true);
 
-        const razor = new window.Razorpay(options);
-        razor.open();
+                    } catch (error) {
+                        Swal.fire({
+                            icon: "error",
+                            title: "Error",
+                            text: "Failed to save order.",
+                        });
+                    } finally {
+                        setProcessing(false);
+                    }
+                },
+            };
 
-    } catch (error) {
-        Swal.fire({
-            icon: "error",
-            title: "Error",
-            text: error?.message || "Something went wrong",
-        });
-    }
-};
+            const razor=new window.Razorpay(options);
+            razor.open();
 
-// const handlePayment = async () => {
-//     try {
-//         const isLoggedIn = !!auth?.user?.id;
+        } catch (error) {
+            Swal.fire({
+                icon: "error",
+                title: "Error",
+                text: error?.message||"Something went wrong",
+            });
+        }
+    };
 
-//         // 1. VALIDATION
-//         // if (!customer.name || !customer.email || !customer.mobile || !customer.address) {
-//         //     Swal.fire({
-//         //         icon: "warning",
-//         //         title: "Missing Details",
-//         //         text: "Please fill all details before proceeding.",
-//         //     });
-//         //     return;
-//         // }
-//         // if (!isLoggedIn) {
-//         //     Swal.fire({
-//         //         title: "Creating Account...",
-//         //         allowOutsideClick: false,
-//         //         didOpen: () => Swal.showLoading(),
-//         //     });
-
-//         //     const res = await axios.post("/register-price", {
-//         //         name: customer.name,
-//         //         email: customer.email,
-//         //         mobile: customer.mobile,
-//         //         company_name: customer.company_name,
-//         //         gst_number: customer.gst_number,
-//         //         address: customer.address,
-//         //         password: customer.mobile,
-//         //     });
-
-//         //     Swal.close();
-
-//         //    window.location.reload();
-//         //     return;
-//         //             }
-
-    
-//         const amount = Number(selectedPlan?.total ?? 0);
-
-//         // 4. RAZORPAY OPTIONS
-//         const options = {
-//             key: import.meta.env.VITE_RAZORPAY_KEY,
-//             amount: amount * 100,
-//             currency: "INR",
-
-//             name: "Bulk SMS Shop",
-//             description: selectedPlan?.title,
-
-//             prefill: {
-//                 name: customer.name,
-//                 email: customer.email,
-//                 contact: customer.mobile,
-//             },
-
-//             modal: {
-//                 ondismiss: function () {
-//                     Swal.fire({
-//                         icon: "info",
-//                         title: "Payment Cancelled",
-//                     });
-//                 },
-//             },
-
-//             handler: async function (response) {
-//                 try {
-//                     setProcessing(true);
-
-//                     Swal.fire({
-//                         title: "Processing...",
-//                         didOpen: () => Swal.showLoading(),
-//                     });
-
-//                     const res = await axios.post("/payment/store", {
-//                         ...customer,
-//                         plan_name: selectedPlan.title,
-//                         amount: amount,
-//                         payment_id: response.razorpay_payment_id,
-//                     });
-
-//                     Swal.close();
-
-//                     setPaymentId(response.razorpay_payment_id);
-//                     setOrderNumber(res.data.order.order_number);
-
-//                     setShowModal(false);
-//                     setShowInvoice(true);
-
-//                 } catch (error) {
-//                     Swal.fire({
-//                         icon: "error",
-//                         title: "Error",
-//                         text: "Failed to save order.",
-//                     });
-//                 } finally {
-//                     setProcessing(false);
-//                 }
-//             },
-//         };
-
-//         const razor = new window.Razorpay(options);
-
-//         // FAILED PAYMENT
-//         razor.on("payment.failed", async function (response) {
-//             try {
-//                 setProcessing(true);
-
-//                 await axios.post("/payment/failed", {
-//                     ...customer,
-//                     plan_name: selectedPlan.title,
-//                     amount: amount,
-//                     failure_code: response.error.code,
-//                     failure_reason: response.error.description,
-//                 });
-
-//                 Swal.fire({
-//                     icon: "error",
-//                     title: "Payment Failed",
-//                     text: response.error.description,
-//                 });
-
-//             } finally {
-//                 setProcessing(false);
-//             }
-//         });
-
-//         razor.open();
-
-//     } catch (error) {
-//         Swal.fire({
-//             icon: "error",
-//             title: "Error",
-//             text: error?.response?.data?.message || "Something went wrong",
-//         });
-//     }
-// };
 
     return (
         <PageLayout title="Pricing - BULK SMS SHOP">
@@ -1023,9 +655,9 @@ const Pricing = () => {
                         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8 mt-20">
 
                             {smsPlans.map((plan, index) => {
-                                const subtotal = plan.smsCount * plan.rate;
-                                const gstAmount = subtotal * 0.18;
-                                const total = subtotal + gstAmount;
+                                const subtotal=plan.smsCount*plan.rate;
+                                const gstAmount=subtotal*0.18;
+                                const total=subtotal+gstAmount;
 
                                 return (
                                     <motion.div
@@ -1072,85 +704,13 @@ const Pricing = () => {
                                                 ))}
                                             </div>
 
-                                            {/* <button
-                                                onClick={() => {
-                                                    if (!auth?.user) {
-                                                        setTab("login");
-                                                        setAuthModal(true);
-                                                        return;
-                                                    }
-
-                                                    setSelectedPlan({
-                                                        ...plan,
-                                                        subtotal,
-                                                        gstAmount,
-                                                        total,
-                                                    });
-
-                                                    setShowModal(true);
-                                                }}
-                                                 className={`mt-10 w-full py-4 rounded-2xl font-bold flex items-center justify-center gap-2 transition-all
-                                                   ${auth?.user
-                                                        ? "bg-gradient-to-r from-cyan-500 to-blue-600 text-white hover:scale-[1.02] active:scale-95"
-                                                        : "bg-gray-300 text-gray-500 cursor-pointer opacity-80"
-                                                    }
-                                                  `}
-                                            >
-                                                {auth?.user ? (
-                                                    <>
-                                                        <ShoppingCart className="w-5 h-5" />
-                                                        Buy Now
-                                                    </>
-                                                ) : (
-                                                    <>
-                                                        <LogIn className="w-5 h-5" />
-                                                        Login to Buy
-                                                    </>
-                                                )}
-                                            </button> */}
-
 
                                             <button
-                                                onClick={() => {
-                                                    if (!auth?.user) {
-                                                        setSelectedPlan({
-                                                            ...plan,
-                                                            subtotal,
-                                                            gstAmount,
-                                                            total,
-                                                        });
-
-                                                        setShowModal(true); 
-                                                        return;
-                                                    }
-
-                                                    setSelectedPlan({
-                                                        ...plan,
-                                                        subtotal,
-                                                        gstAmount,
-                                                        total,
-                                                    });
-
-                                                    setShowModal(true);
-                                                }}
-                                                className={`mt-10 w-full py-4 rounded-2xl font-bold flex items-center justify-center gap-2 transition-all
-                                                       ${auth?.user
-                                                        ? "bg-gradient-to-r from-cyan-500 to-blue-600 text-white hover:scale-[1.02] active:scale-95"
-                                                        : "bg-gradient-to-r from-cyan-500 to-blue-600 text-white hover:scale-[1.02] active:scale-95"
-                                                    }
-                                    `}
+                                                onClick={() => openModal(plan)}
+                                                className="mt-10 w-full py-4 rounded-2xl font-bold flex items-center justify-center gap-2 bg-gradient-to-r from-cyan-500 to-blue-600 text-white hover:scale-[1.02] active:scale-95 transition-all"
                                             >
-                                                {auth?.user ? (
-                                                    <>
-                                                        <ShoppingCart className="w-5 h-5" />
-                                                        Buy Now
-                                                    </>
-                                                ) : (
-                                                    <>
-                                                       <ShoppingCart className="w-5 h-5" />
-                                                        Buy Now
-                                                    </>
-                                                )}
+                                                <ShoppingCart className="w-5 h-5" />
+                                                Buy Now
                                             </button>
 
 
@@ -1191,9 +751,9 @@ const Pricing = () => {
 
                                 <button
                                     onClick={() => setActiveTab("email")}
-                                    className={`flex items-center gap-2 px-8 py-3 rounded-xl font-semibold transition-all ${activeTab === "email"
+                                    className={`flex items-center gap-2 px-8 py-3 rounded-xl font-semibold transition-all ${activeTab==="email"
                                         ? "bg-gradient-to-r from-cyan-500 to-blue-600 text-white shadow-lg"
-                                        : "text-gray-600 hover:bg-white"
+                                        :"text-gray-600 hover:bg-white"
                                         }`}
                                 >
                                     <Mail size={18} />
@@ -1202,9 +762,9 @@ const Pricing = () => {
 
                                 <button
                                     onClick={() => setActiveTab("smtp")}
-                                    className={`flex items-center gap-2 px-8 py-3 rounded-xl font-semibold transition-all ${activeTab === "smtp"
+                                    className={`flex items-center gap-2 px-8 py-3 rounded-xl font-semibold transition-all ${activeTab==="smtp"
                                         ? "bg-gradient-to-r from-cyan-500 to-blue-600 text-white shadow-lg"
-                                        : "text-gray-600 hover:bg-white"
+                                        :"text-gray-600 hover:bg-white"
                                         }`}
                                 >
                                     <Server size={18} />
@@ -1218,12 +778,12 @@ const Pricing = () => {
 
                         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8 mt-20">
 
-                            {(activeTab === "email" ? emails : smtpEmails).map((plan, index) => {
+                            {(activeTab==="email"? emails:smtpEmails).map((plan, index) => {
 
-                                const count = plan.emailCount || plan.smtpCount;
-                                const subtotal = count * plan.rate;
-                                const gstAmount = subtotal * 0.18;
-                                const total = subtotal + gstAmount;
+                                const count=plan.emailCount||plan.smtpCount;
+                                const subtotal=count*plan.rate;
+                                const gstAmount=subtotal*0.18;
+                                const total=subtotal+gstAmount;
 
                                 return (
                                     <motion.div
@@ -1240,7 +800,7 @@ const Pricing = () => {
                                             </h3>
 
                                             <p className="text-cyan-600 font-semibold mt-6">
-                                                ₹{plan.rate.toFixed(2)} / {activeTab === "email" ? "Email" : "SMTP Email"}
+                                                ₹{plan.rate.toFixed(2)} / {activeTab==="email"? "Email":"SMTP Email"}
                                             </p>
 
                                             <h4 className="text-3xl font-bold text-gray-900 mt-3">
@@ -1270,40 +830,11 @@ const Pricing = () => {
                                             </div>
 
                                             <button
-                                                onClick={() => {
-                                                    if (!auth?.user) {
-                                                        setTab("login");
-                                                        setAuthModal(true);
-                                                        return;
-                                                    }
-
-                                                    setSelectedPlan({
-                                                        ...plan,
-                                                        subtotal,
-                                                        gstAmount,
-                                                        total,
-                                                    });
-
-                                                    setShowModal(true);
-                                                }}
-                                                className={`mt-10 w-full py-4 rounded-2xl font-bold flex items-center justify-center gap-2 transition-all
-        ${auth?.user
-                                                        ? "bg-gradient-to-r from-cyan-500 to-blue-600 text-white hover:scale-[1.02] active:scale-95"
-                                                        : "bg-gray-300 text-gray-500 cursor-pointer opacity-80"
-                                                    }
-    `}
+                                                onClick={() => openModal(plan)}
+                                                className="mt-10 w-full py-4 rounded-2xl font-bold flex items-center justify-center gap-2 bg-gradient-to-r from-cyan-500 to-blue-600 text-white hover:scale-[1.02] active:scale-95 transition-all"
                                             >
-                                                {auth?.user ? (
-                                                    <>
-                                                        <ShoppingCart className="w-5 h-5" />
-                                                        Buy Now
-                                                    </>
-                                                ) : (
-                                                    <>
-                                                        <LogIn className="w-5 h-5" />
-                                                        Login to Buy
-                                                    </>
-                                                )}
+                                                <ShoppingCart className="w-5 h-5" />
+                                                Buy Now
                                             </button>
 
                                         </div>
@@ -1342,9 +873,9 @@ const Pricing = () => {
 
                             {rcsServices.map((plan, index) => {
 
-                                const subtotal = plan.rcsCount * plan.rate;
-                                const gstAmount = subtotal * 0.18;
-                                const total = subtotal + gstAmount;
+                                const subtotal=plan.rcsCount*plan.rate;
+                                const gstAmount=subtotal*0.18;
+                                const total=subtotal+gstAmount;
 
                                 return (
                                     <motion.div
@@ -1392,40 +923,11 @@ const Pricing = () => {
 
                                             </div>
                                             <button
-                                                onClick={() => {
-                                                    if (!auth?.user) {
-                                                        setTab("login");
-                                                        setAuthModal(true);
-                                                        return;
-                                                    }
-
-                                                    setSelectedPlan({
-                                                        ...plan,
-                                                        subtotal,
-                                                        gstAmount,
-                                                        total,
-                                                    });
-
-                                                    setShowModal(true);
-                                                }}
-                                                className={`mt-10 w-full py-4 rounded-2xl font-bold flex items-center justify-center gap-2 transition-all
-                                                        ${auth?.user
-                                                        ? "bg-gradient-to-r from-cyan-500 to-blue-600 text-white hover:scale-[1.02] active:scale-95"
-                                                        : "bg-gray-300 text-gray-500 cursor-pointer opacity-80"
-                                                    }
-                                                    `}
+                                                onClick={() => openModal(plan)}
+                                                className="mt-10 w-full py-4 rounded-2xl font-bold flex items-center justify-center gap-2 bg-gradient-to-r from-cyan-500 to-blue-600 text-white hover:scale-[1.02] active:scale-95 transition-all"
                                             >
-                                                {auth?.user ? (
-                                                    <>
-                                                        <ShoppingCart className="w-5 h-5" />
-                                                        Buy Now
-                                                    </>
-                                                ) : (
-                                                    <>
-                                                        <LogIn className="w-5 h-5" />
-                                                        Login to Buy
-                                                    </>
-                                                )}
+                                                <ShoppingCart className="w-5 h-5" />
+                                                Buy Now
                                             </button>
 
                                         </div>
@@ -1465,9 +967,9 @@ const Pricing = () => {
 
                             {whatsappMarketing.map((plan, index) => {
 
-                                const subtotal = plan.whatsappCount * plan.rate;
-                                const gstAmount = subtotal * 0.18;
-                                const total = subtotal + gstAmount;
+                                const subtotal=plan.whatsappCount*plan.rate;
+                                const gstAmount=subtotal*0.18;
+                                const total=subtotal+gstAmount;
 
                                 return (
                                     <motion.div
@@ -1514,42 +1016,12 @@ const Pricing = () => {
                                                 ))}
 
                                             </div>
-
                                             <button
-                                                onClick={() => {
-                                                    if (!auth?.user) {
-                                                        setTab("login");
-                                                        setAuthModal(true);
-                                                        return;
-                                                    }
-
-                                                    setSelectedPlan({
-                                                        ...plan,
-                                                        subtotal,
-                                                        gstAmount,
-                                                        total,
-                                                    });
-
-                                                    setShowModal(true);
-                                                }}
-                                                className={`mt-10 w-full py-4 rounded-2xl font-bold flex items-center justify-center gap-2 transition-all
-                                                        ${auth?.user
-                                                        ? "bg-gradient-to-r from-cyan-500 to-blue-600 text-white hover:scale-[1.02] active:scale-95"
-                                                        : "bg-gray-300 text-gray-500 cursor-pointer opacity-80"
-                                                    }
-                                                    `}
+                                                onClick={() => openModal(plan)}
+                                                className="mt-10 w-full py-4 rounded-2xl font-bold flex items-center justify-center gap-2 bg-gradient-to-r from-cyan-500 to-blue-600 text-white hover:scale-[1.02] active:scale-95 transition-all"
                                             >
-                                                {auth?.user ? (
-                                                    <>
-                                                        <ShoppingCart className="w-5 h-5" />
-                                                        Buy Now
-                                                    </>
-                                                ) : (
-                                                    <>
-                                                          <ShoppingCart className="w-5 h-5" />
-                                                        Buy Now
-                                                    </>
-                                                )}
+                                                <ShoppingCart className="w-5 h-5" />
+                                                Buy Now
                                             </button>
 
                                         </div>
@@ -1590,9 +1062,9 @@ const Pricing = () => {
 
                             {missedCall.map((plan, index) => {
 
-                                const subtotal = plan.months * plan.rate;
-                                const gstAmount = subtotal * 0.18;
-                                const total = subtotal + gstAmount;
+                                const subtotal=plan.months*plan.rate;
+                                const gstAmount=subtotal*0.18;
+                                const total=subtotal+gstAmount;
 
                                 return (
                                     <motion.div
@@ -1639,40 +1111,11 @@ const Pricing = () => {
                                             </div>
 
                                             <button
-                                                onClick={() => {
-                                                    if (!auth?.user) {
-                                                        setTab("login");
-                                                        setAuthModal(true);
-                                                        return;
-                                                    }
-
-                                                    setSelectedPlan({
-                                                        ...plan,
-                                                        subtotal,
-                                                        gstAmount,
-                                                        total,
-                                                    });
-
-                                                    setShowModal(true);
-                                                }}
-                                                className={`mt-10 w-full py-4 rounded-2xl font-bold flex items-center justify-center gap-2 transition-all
-                                                        ${auth?.user
-                                                        ? "bg-gradient-to-r from-cyan-500 to-blue-600 text-white hover:scale-[1.02] active:scale-95"
-                                                        : "bg-gray-300 text-gray-500 cursor-pointer opacity-80"
-                                                    }
-                                                    `}
+                                                onClick={() => openModal(plan)}
+                                                className="mt-10 w-full py-4 rounded-2xl font-bold flex items-center justify-center gap-2 bg-gradient-to-r from-cyan-500 to-blue-600 text-white hover:scale-[1.02] active:scale-95 transition-all"
                                             >
-                                                {auth?.user ? (
-                                                    <>
-                                                        <ShoppingCart className="w-5 h-5" />
-                                                        Buy Now
-                                                    </>
-                                                ) : (
-                                                    <>
-                                                        <LogIn className="w-5 h-5" />
-                                                        Login to Buy
-                                                    </>
-                                                )}
+                                                <ShoppingCart className="w-5 h-5" />
+                                                Buy Now
                                             </button>
 
                                         </div>
