@@ -608,45 +608,16 @@ const Pricing = () => {
 
 
     const handlePayment = async () => {
-        const isLoggedIn = !!auth?.user?.id || !!auth?.user?.email;
-
-        if (!customer.name || !customer.email || !customer.mobile || !customer.address) {
-            Swal.fire({
-                icon: "warning",
-                title: "Missing Details",
-                text: "Please fill all details before proceeding.",
-                confirmButtonColor: "#2563eb",
-            });
-            return;
-        }
-
-        if (!isLoggedIn && !emailVerified) {
-            Swal.fire({
-                icon: "warning",
-                title: "Verify Email First",
-                text: "Please verify your email before payment.",
-            });
-            return;
-        }
-
-        //Safe amount conversion
-        const amount = Number(selectedPlan.total.replace(/[₹,]/g, ""));
-
-
-        // HERE (SESSION STORE)
-        // await axios.post("/guest/session-store", {
-        //     customer,
-        //     plan_id: selectedPlan.id,
-        // });
+    try {
+        const amount = Number(selectedPlan?.total ?? 0);
 
         const options = {
             key: import.meta.env.VITE_RAZORPAY_KEY,
-
             amount: amount * 100,
             currency: "INR",
 
             name: "Bulk SMS Shop",
-            description: selectedPlan.title,
+            description: selectedPlan?.title,
 
             prefill: {
                 name: customer.name,
@@ -654,61 +625,45 @@ const Pricing = () => {
                 contact: customer.mobile,
             },
 
-            // Cancel handler (fixed position)
             modal: {
                 ondismiss: function () {
                     Swal.fire({
                         icon: "info",
                         title: "Payment Cancelled",
-                        text: "You closed the payment window.",
                     });
                 },
             },
 
-            // SUCCESS HANDLER
             handler: async function (response) {
                 try {
                     setProcessing(true);
 
                     Swal.fire({
-                        title: "Please Wait...",
-                        text: "Verifying payment and creating order.",
-                        allowOutsideClick: false,
-                        allowEscapeKey: false,
-                        didOpen: () => {
-                            Swal.showLoading();
-                        },
+                        title: "Processing...",
+                        didOpen: () => Swal.showLoading(),
                     });
 
                     const res = await axios.post("/payment/store", {
-                        name: customer.name,
-                        email: customer.email,
-                        mobile: customer.mobile,
-                        company_name: customer.company_name,
-                        gst_number: customer.gst_number,
-                        address: customer.address,
-
+                        ...customer,
                         plan_name: selectedPlan.title,
-                        amount: amount,
+                        amount,
                         payment_id: response.razorpay_payment_id,
                     });
 
                     Swal.close();
-                    console.log("ORDER NUMBER:", res.data.order.order_number);
+
                     setPaymentId(response.razorpay_payment_id);
                     setOrderNumber(res.data.order.order_number);
+
                     setShowModal(false);
                     setShowInvoice(true);
 
                 } catch (error) {
-                    console.error(error);
-
                     Swal.fire({
                         icon: "error",
                         title: "Error",
                         text: "Failed to save order.",
                     });
-
                 } finally {
                     setProcessing(false);
                 }
@@ -716,42 +671,153 @@ const Pricing = () => {
         };
 
         const razor = new window.Razorpay(options);
-
-        // FAILED PAYMENT HANDLER
-        razor.on("payment.failed", async function (response) {
-            try {
-                setProcessing(true);
-
-                await axios.post("/payment/failed", {
-                    name: customer.name,
-                    email: customer.email,
-                    mobile: customer.mobile,
-                    company_name: customer.company_name,
-                    gst_number: customer.gst_number,
-                    address: customer.address,
-
-                    plan_name: selectedPlan.title,
-                    amount: amount,
-
-                    failure_code: response.error.code,
-                    failure_reason: response.error.description,
-                });
-
-                Swal.fire({
-                    icon: "error",
-                    title: "Payment Failed",
-                    text: response.error.description,
-                });
-
-            } catch (error) {
-                console.error(error);
-            } finally {
-                setProcessing(false);
-            }
-        });
-
         razor.open();
-    };
+
+    } catch (error) {
+        Swal.fire({
+            icon: "error",
+            title: "Error",
+            text: error?.message || "Something went wrong",
+        });
+    }
+};
+
+// const handlePayment = async () => {
+//     try {
+//         const isLoggedIn = !!auth?.user?.id;
+
+//         // 1. VALIDATION
+//         // if (!customer.name || !customer.email || !customer.mobile || !customer.address) {
+//         //     Swal.fire({
+//         //         icon: "warning",
+//         //         title: "Missing Details",
+//         //         text: "Please fill all details before proceeding.",
+//         //     });
+//         //     return;
+//         // }
+//         // if (!isLoggedIn) {
+//         //     Swal.fire({
+//         //         title: "Creating Account...",
+//         //         allowOutsideClick: false,
+//         //         didOpen: () => Swal.showLoading(),
+//         //     });
+
+//         //     const res = await axios.post("/register-price", {
+//         //         name: customer.name,
+//         //         email: customer.email,
+//         //         mobile: customer.mobile,
+//         //         company_name: customer.company_name,
+//         //         gst_number: customer.gst_number,
+//         //         address: customer.address,
+//         //         password: customer.mobile,
+//         //     });
+
+//         //     Swal.close();
+
+//         //    window.location.reload();
+//         //     return;
+//         //             }
+
+    
+//         const amount = Number(selectedPlan?.total ?? 0);
+
+//         // 4. RAZORPAY OPTIONS
+//         const options = {
+//             key: import.meta.env.VITE_RAZORPAY_KEY,
+//             amount: amount * 100,
+//             currency: "INR",
+
+//             name: "Bulk SMS Shop",
+//             description: selectedPlan?.title,
+
+//             prefill: {
+//                 name: customer.name,
+//                 email: customer.email,
+//                 contact: customer.mobile,
+//             },
+
+//             modal: {
+//                 ondismiss: function () {
+//                     Swal.fire({
+//                         icon: "info",
+//                         title: "Payment Cancelled",
+//                     });
+//                 },
+//             },
+
+//             handler: async function (response) {
+//                 try {
+//                     setProcessing(true);
+
+//                     Swal.fire({
+//                         title: "Processing...",
+//                         didOpen: () => Swal.showLoading(),
+//                     });
+
+//                     const res = await axios.post("/payment/store", {
+//                         ...customer,
+//                         plan_name: selectedPlan.title,
+//                         amount: amount,
+//                         payment_id: response.razorpay_payment_id,
+//                     });
+
+//                     Swal.close();
+
+//                     setPaymentId(response.razorpay_payment_id);
+//                     setOrderNumber(res.data.order.order_number);
+
+//                     setShowModal(false);
+//                     setShowInvoice(true);
+
+//                 } catch (error) {
+//                     Swal.fire({
+//                         icon: "error",
+//                         title: "Error",
+//                         text: "Failed to save order.",
+//                     });
+//                 } finally {
+//                     setProcessing(false);
+//                 }
+//             },
+//         };
+
+//         const razor = new window.Razorpay(options);
+
+//         // FAILED PAYMENT
+//         razor.on("payment.failed", async function (response) {
+//             try {
+//                 setProcessing(true);
+
+//                 await axios.post("/payment/failed", {
+//                     ...customer,
+//                     plan_name: selectedPlan.title,
+//                     amount: amount,
+//                     failure_code: response.error.code,
+//                     failure_reason: response.error.description,
+//                 });
+
+//                 Swal.fire({
+//                     icon: "error",
+//                     title: "Payment Failed",
+//                     text: response.error.description,
+//                 });
+
+//             } finally {
+//                 setProcessing(false);
+//             }
+//         });
+
+//         razor.open();
+
+//     } catch (error) {
+//         Swal.fire({
+//             icon: "error",
+//             title: "Error",
+//             text: error?.response?.data?.message || "Something went wrong",
+//         });
+//     }
+// };
+
     return (
         <PageLayout title="Pricing - BULK SMS SHOP">
 
@@ -1006,7 +1072,7 @@ const Pricing = () => {
                                                 ))}
                                             </div>
 
-                                            <button
+                                            {/* <button
                                                 onClick={() => {
                                                     if (!auth?.user) {
                                                         setTab("login");
@@ -1023,12 +1089,12 @@ const Pricing = () => {
 
                                                     setShowModal(true);
                                                 }}
-                                                className={`mt-10 w-full py-4 rounded-2xl font-bold flex items-center justify-center gap-2 transition-all
-        ${auth?.user
+                                                 className={`mt-10 w-full py-4 rounded-2xl font-bold flex items-center justify-center gap-2 transition-all
+                                                   ${auth?.user
                                                         ? "bg-gradient-to-r from-cyan-500 to-blue-600 text-white hover:scale-[1.02] active:scale-95"
                                                         : "bg-gray-300 text-gray-500 cursor-pointer opacity-80"
                                                     }
-    `}
+                                                  `}
                                             >
                                                 {auth?.user ? (
                                                     <>
@@ -1041,7 +1107,52 @@ const Pricing = () => {
                                                         Login to Buy
                                                     </>
                                                 )}
+                                            </button> */}
+
+
+                                            <button
+                                                onClick={() => {
+                                                    if (!auth?.user) {
+                                                        setSelectedPlan({
+                                                            ...plan,
+                                                            subtotal,
+                                                            gstAmount,
+                                                            total,
+                                                        });
+
+                                                        setShowModal(true); 
+                                                        return;
+                                                    }
+
+                                                    setSelectedPlan({
+                                                        ...plan,
+                                                        subtotal,
+                                                        gstAmount,
+                                                        total,
+                                                    });
+
+                                                    setShowModal(true);
+                                                }}
+                                                className={`mt-10 w-full py-4 rounded-2xl font-bold flex items-center justify-center gap-2 transition-all
+                                                       ${auth?.user
+                                                        ? "bg-gradient-to-r from-cyan-500 to-blue-600 text-white hover:scale-[1.02] active:scale-95"
+                                                        : "bg-gradient-to-r from-cyan-500 to-blue-600 text-white hover:scale-[1.02] active:scale-95"
+                                                    }
+                                    `}
+                                            >
+                                                {auth?.user ? (
+                                                    <>
+                                                        <ShoppingCart className="w-5 h-5" />
+                                                        Buy Now
+                                                    </>
+                                                ) : (
+                                                    <>
+                                                       <ShoppingCart className="w-5 h-5" />
+                                                        Buy Now
+                                                    </>
+                                                )}
                                             </button>
+
 
                                         </div>
                                     </motion.div>
@@ -1301,7 +1412,7 @@ const Pricing = () => {
                                                         ${auth?.user
                                                         ? "bg-gradient-to-r from-cyan-500 to-blue-600 text-white hover:scale-[1.02] active:scale-95"
                                                         : "bg-gray-300 text-gray-500 cursor-pointer opacity-80"
-                                                        }
+                                                    }
                                                     `}
                                             >
                                                 {auth?.user ? (
@@ -1404,7 +1515,7 @@ const Pricing = () => {
 
                                             </div>
 
-                                                  <button
+                                            <button
                                                 onClick={() => {
                                                     if (!auth?.user) {
                                                         setTab("login");
@@ -1425,7 +1536,7 @@ const Pricing = () => {
                                                         ${auth?.user
                                                         ? "bg-gradient-to-r from-cyan-500 to-blue-600 text-white hover:scale-[1.02] active:scale-95"
                                                         : "bg-gray-300 text-gray-500 cursor-pointer opacity-80"
-                                                        }
+                                                    }
                                                     `}
                                             >
                                                 {auth?.user ? (
@@ -1435,8 +1546,8 @@ const Pricing = () => {
                                                     </>
                                                 ) : (
                                                     <>
-                                                        <LogIn className="w-5 h-5" />
-                                                        Login to Buy
+                                                          <ShoppingCart className="w-5 h-5" />
+                                                        Buy Now
                                                     </>
                                                 )}
                                             </button>
@@ -1527,7 +1638,7 @@ const Pricing = () => {
                                                 ))}
                                             </div>
 
-                                                     <button
+                                            <button
                                                 onClick={() => {
                                                     if (!auth?.user) {
                                                         setTab("login");
@@ -1548,7 +1659,7 @@ const Pricing = () => {
                                                         ${auth?.user
                                                         ? "bg-gradient-to-r from-cyan-500 to-blue-600 text-white hover:scale-[1.02] active:scale-95"
                                                         : "bg-gray-300 text-gray-500 cursor-pointer opacity-80"
-                                                        }
+                                                    }
                                                     `}
                                             >
                                                 {auth?.user ? (
@@ -1607,12 +1718,12 @@ const Pricing = () => {
             />
 
 
-            <AuthModal
+            {/* <AuthModal
                 open={authModal}
                 setOpen={setAuthModal}
                 tab={tab}
                 setTab={setTab}
-            />
+            /> */}
         </PageLayout>
     );
 };

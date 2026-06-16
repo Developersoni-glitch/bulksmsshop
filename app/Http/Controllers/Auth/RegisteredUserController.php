@@ -109,8 +109,6 @@ $otp = rand(100000, 999999);
         ->with('success', 'OTP sent to your email. Please verify.');
 }
 
-    
-
 
 
 }

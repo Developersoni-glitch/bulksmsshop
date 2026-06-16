@@ -1,10 +1,10 @@
-import { X, ShieldCheck, MapPin, Loader2, Mail,LogIn  } from "lucide-react";
+import { X, ShieldCheck, MapPin, Loader2, Mail, LogIn } from "lucide-react";
 import Swal from "sweetalert2";
-
-
 import { motion, AnimatePresence } from "framer-motion";
-import { useEffect,useState } from "react";
+import { useEffect, useState } from "react";
 import AuthModal from "@/Components/Auth/AuthModal";
+
+import { useForm, usePage } from "@inertiajs/react";
 
 
 export default function PurchaseModal({
@@ -23,50 +23,126 @@ export default function PurchaseModal({
     verifyPassword,
     emailSent
 }) {
-    const isLoggedIn = Boolean(authUser?.id || authUser?.email);
+    // const isLoggedIn = Boolean(authUser?.id || authUser?.email);
 
     //  auth model
-    const [authModal, setAuthModal] = useState(false);
+    // const [authModal, setAuthModal] = useState(false);
 
-    const [tab, setTab] = useState("form");
+    // const [tab, setTab] = useState("form");
 
-        const handlePayClick = () => {
+const { auth } = usePage().props;
 
-       if (!isLoggedIn) {
-            setAuthModal(true);
-            setTab("login");
+const form = useForm({
+    name: "",
+    email: "",
+    phone_number: "",
+    company_name: "",
+    gst_no: "",
+    address: "",
+    password: "",
+});
+const handlePayClick = async () => {
+    try {
+        // 1. VALIDATION (use form data, NOT customer)
+        if (
+            !form.data.name ||
+            !form.data.email ||
+            !form.data.phone_number ||
+            !form.data.address
+        ) {
+            Swal.fire({
+                icon: "warning",
+                title: "Missing Details",
+                text: "Please fill all fields",
+            });
             return;
-}
+        }
 
-        // if (!emailVerified) {
-        //     Swal.fire({
-        //         icon: "warning",
-        //         title: "Verify Email First",
-        //         text: "Please verify your email before payment.",
-        //     });
-        //     return;
-        // }
+        const isLoggedIn = !!authUser?.id;
 
+        // 2. REGISTER IF NOT LOGGED IN
+        if (!isLoggedIn) {
+            await form.post("/register-price", {
+                preserveScroll: true,
+
+                onStart: () => {
+                    Swal.fire({
+                        title: "Creating Account...",
+                        allowOutsideClick: false,
+                        didOpen: () => Swal.showLoading(),
+                    });
+                },
+
+                onSuccess: () => {
+                    Swal.close();
+
+                    Swal.fire({
+                        icon: "success",
+                        title: "Account Created",
+                        timer: 1500,
+                        showConfirmButton: false,
+                    });
+
+                    window.location.reload(); // simple safe fix
+                },
+
+                onError: () => {
+                    Swal.close();
+
+                    Swal.fire({
+                        icon: "error",
+                        title: "Registration Failed",
+                    });
+                },
+            });
+
+            return; // 🔥 IMPORTANT: stop execution
+        }
+
+        // 3. PAYMENT
         onPay();
-    };
-   
 
+    } catch (error) {
+        console.log("FULL ERROR:", error);
+        console.log("RESPONSE:", error?.response?.data);
+
+        Swal.fire({
+            icon: "error",
+            title: "Error",
+            text: "Something went wrong",
+        });
+    }
+};
+
+
+    // useEffect(() => {
+    //     if (authUser && !customer.name) {
+    //         setCustomer({
+    //             name: authUser.name || "",
+    //             email: authUser.email || "",
+    //             mobile: authUser.phone_number || "",
+    //             company_name: authUser.company_name || "",
+    //             gst_number: authUser.gst_number || "",
+    //             address: authUser.address || "",
+    //         });
+    //     }
+    // }, [authUser]);
 
     useEffect(() => {
-        if (authUser && !customer.name) {
-            setCustomer({
-                name: authUser.name || "",
-                email: authUser.email || "",
-                mobile: authUser.phone_number || "",
-                company_name: authUser.company_name || "",
-                gst_number: authUser.gst_number || "",
-                address: authUser.address || "",
-            });
-        }
-    }, [authUser]);
+    if (auth?.user) {
+        form.setData({
+            name: auth.user.name || "",
+            email: auth.user.email || "",
+            phone_number: auth.user.phone_number || "",
+            company_name: auth.user.company_name || "",
+            gst_no: auth.user.gst_no || "",
+            address: auth.user.address || "",
+        });
+    }
+}, [auth]);
 
 
-     if (!isOpen) return null;
+    if (!isOpen) return null;
 
 
 
@@ -116,110 +192,40 @@ export default function PurchaseModal({
                         </h2>
 
                         <div className="space-y-4">
-                           
+
+                            <input
+                                type="text"
+                                placeholder="Full Name"
+                                value={customer.name}
+                                onChange={(e) =>
+                                    setCustomer({
+                                        ...customer,
+                                        name: e.target.value,
+                                    })
+                                }
+                                className="w-full border rounded-xl p-3 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                            />
+                            <div className="relative">
                                 <input
-                                    type="text"
-                                    placeholder="Full Name"
-                                    value={customer.name}
+                                    type="email"
+                                    placeholder="Email Address"
+                                    value={customer.email}
                                     onChange={(e) =>
                                         setCustomer({
                                             ...customer,
-                                            name: e.target.value,
+                                            email: e.target.value,
                                         })
                                     }
-                                    className="w-full border rounded-xl p-3 focus:outline-none focus:ring-2 focus:ring-blue-500"
-                                />
-                                <div className="relative">
-                                    <input
-                                        type="email"
-                                        placeholder="Email Address"
-                                        value={customer.email}
-                                        onChange={(e) =>
-                                            setCustomer({
-                                                ...customer,
-                                                email: e.target.value,
-                                            })
-                                        }
-                                        className="w-full border rounded-xl p-3 pr-28
+                                    className="w-full border rounded-xl p-3 pr-28
                                                 focus:outline-none focus:ring-2 focus:ring-blue-500
                                                 transition"
-                                    />
+                                />
 
-                                    {/* {!isLoggedIn && (
-                                    <button
-                                        type="button"
-                                        onClick={sendVerification}
-                                        disabled={
-                                            loading ||
-                                            !customer.email ||
-                                            !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(customer.email)
-                                        }
-                                        className="absolute right-2 top-1/2 -translate-y-1/2 flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition disabled:opacity-50 disabled:cursor-not-allowed"
-                                    >
-                                        {loading ? (
-                                            <>
-                                                <Loader2 className="w-4 h-4 animate-spin" />
-                                                Sending
-                                            </>
-                                        ) : (
-                                            <>
-                                                <Mail className="w-4 h-4" />
-                                                Send
-                                            </>
-                                        )}
-                                    </button>
-                                )} */}
-                                </div>
-                           
-
-                            {/* Email Verification */}
-                            {/* {emailSent && (
-                            <div className="mt-4">
-                                <div className="flex items-stretch gap-2">
-                                    <input
-                                        type="text"
-                                        placeholder="Enter code received in email"
-                                        value={verificationPassword}
-                                        onChange={(e) =>
-                                            setVerificationPassword(
-                                                e.target.value,
-                                            )
-                                        }
-                                        className="flex-1 border border-gray-300 rounded-xl px-4 py-3
-                                            focus:outline-none focus:ring-2 focus:ring-blue-500
-                                             transition"
-                                    />
-
-                                    <button
-                                        type="button"
-                                        onClick={verifyPassword}
-                                        disabled={
-                                            !verificationPassword || loading
-                                        }
-                                        className="px-5 py-3 rounded-xl font-semibold text-white
-                                            bg-green-600 hover:bg-green-700 active:scale-95
-                                            transition disabled:opacity-50 disabled:cursor-not-allowed
-                                            flex items-center gap-2 whitespace-nowrap"
-                                    >
-                                        {loading ? (
-                                            <>
-                                                <Loader2 className="w-4 h-4 animate-spin" />
-                                                Verifying
-                                            </>
-                                        ) : (
-                                            <>✓ Verify</>
-                                        )}
-                                    </button>
-                                </div>
-
-                                {emailVerified && (
-                                    <div className="mt-2 flex items-center gap-2 text-green-600 text-sm">
-                                        <span className="w-2 h-2 bg-green-600 rounded-full animate-pulse"></span>
-                                        Email verified successfully
-                                    </div>
-                                )}
+                                
                             </div>
-                            )} */}
+
+
+                           
 
                             <div className="grid md:grid-cols-2 gap-4">
                                 <div className="flex items-center border border-gray-200 rounded-xl overflow-hidden focus-within:ring-2 focus-within:ring-blue-200 focus-within:border-blue-500">
@@ -272,7 +278,7 @@ export default function PurchaseModal({
                                             e.target.value.toUpperCase(),
                                     })
                                 }
-                                className="w-full border rounded-xl p-3 focus:outline-none focus:ring-2 focus:ring-blue-500" 
+                                className="w-full border rounded-xl p-3 focus:outline-none focus:ring-2 focus:ring-blue-500"
                             />
 
                             <div className="space-y-2">
@@ -289,7 +295,7 @@ export default function PurchaseModal({
                                     className="w-full border rounded-xl p-3 resize-none focus:outline-none focus:ring-2 focus:ring-blue-500"
                                 />
 
-                             
+
                             </div>
                         </div>
 
@@ -298,12 +304,38 @@ export default function PurchaseModal({
                                 {plan?.title}
                             </h3>
 
-                             <p className="text-3xl font-bold text-blue-600 mt-2">
-                            ₹{Number(plan?.total || 0).toLocaleString("en-IN")}
-                        </p>
+                            <p className="text-3xl font-bold text-blue-600 mt-2">
+                                ₹{Number(plan?.total || 0).toLocaleString("en-IN")}
+                            </p>
                         </div>
 
-                <button
+
+                        <button
+                            onClick={handlePayClick}
+                            disabled={loading}
+                            className="mt-6 w-full py-3 rounded-xl font-semibold transition-all flex items-center justify-center gap-2
+        bg-gradient-to-r from-cyan-500 to-blue-600 text-white
+        hover:scale-[1.02] active:scale-95 disabled:opacity-60 disabled:cursor-not-allowed"
+                        >
+                            {loading ? (
+                                <>
+                                    <Loader2 className="w-5 h-5 animate-spin" />
+                                    Processing...
+                                </>
+                            ) : !auth?.user? (
+                                <>
+                                    <LogIn className="w-5 h-5" />
+                                    Login / Register to Pay
+                                </>
+                            ) : (
+                                <>
+                                    <ShieldCheck className="w-5 h-5" />
+                                    Secure Payment
+                                </>
+                            )}
+                        </button>
+
+                        {/* <button
                     onClick={handlePayClick}
                     className={`mt-6 w-full py-3 rounded-xl font-semibold transition-all flex items-center justify-center gap-2
                         ${isLoggedIn 
@@ -327,17 +359,17 @@ export default function PurchaseModal({
                             Login to Continue
                         </>
                     )}
-                </button>
+                </button> */}
                     </motion.div>
                 </motion.div>
             )}
 
-              <AuthModal
+            {/* <AuthModal
                             open={authModal}
                             setOpen={setAuthModal}
                             tab={tab}
                             setTab={setTab}
-                        />
+                        /> */}
         </AnimatePresence>
     );
 }

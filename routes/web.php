@@ -79,6 +79,10 @@ Route::post('/payment/failed', [PaymentController::class, 'failed']);
 Route::post('/send-password', [PaymentController::class, 'sendPassword']);
 Route::post('/verify-password', [PaymentController::class, 'verifyPassword']);
 
+Route::post('/register-price', [PaymentController::class, 'RegisterPrice']);
+
+
+
 /* ----------------------Customers Routes------------------------- */
 Route::get('/verify-otp', function () {
     return Inertia::render('Auth/VerifyOtp');

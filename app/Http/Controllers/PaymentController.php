@@ -10,6 +10,7 @@ use Illuminate\Support\Str;
 use App\Models\User;
 use App\Mail\CustomerWelcomeMail;
 use Illuminate\Support\Facades\DB;
+use App\Models\Otp;
 
 class PaymentController extends Controller
 {
@@ -154,6 +155,34 @@ public function failed(Request $request)
 }
 
 
+public function RegisterPrice(Request $request)
+{
 
+dd($request->all());
+    try {
 
+        $user = User::create([
+            'name' => $request->name,
+            'email' => $request->email,
+            'phone_number' => $request->phone_number,
+            'company_name' => $request->company_name,
+            'gst_no' => $request->gst_no,
+            'address' => $request->address,
+            'password' => bcrypt($request->password ?? '123456'),
+        ]);
+
+        auth()->login($user);
+
+        return response()->json([
+            'user' => $user,
+            'message' => 'Registered successfully'
+        ]);
+
+    } catch (\Exception $e) {
+        return response()->json([
+            'message' => 'Server error',
+            'error' => $e->getMessage()
+        ], 500);
+    }
+}
 }

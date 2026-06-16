@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1:3307
--- Generation Time: Jun 15, 2026 at 02:33 PM
+-- Generation Time: Jun 16, 2026 at 02:44 PM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -105,13 +105,6 @@ CREATE TABLE `cache` (
   `expiration` int(11) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
---
--- Dumping data for table `cache`
---
-
-INSERT INTO `cache` (`key`, `value`, `expiration`) VALUES
-('laravel-cache-settings', 'a:11:{s:11:\"mail_mailer\";s:4:\"smtp\";s:9:\"mail_host\";s:14:\"smtp.gmail.com\";s:9:\"mail_port\";s:3:\"587\";s:13:\"mail_username\";s:20:\"ravi982134@gmail.com\";s:13:\"mail_password\";s:16:\"qhvazcyulqaiknpv\";s:15:\"mail_encryption\";s:3:\"tls\";s:17:\"mail_from_address\";s:20:\"ravi982134@gmail.com\";s:14:\"mail_from_name\";s:7:\"laravel\";s:10:\"meta_title\";N;s:16:\"meta_description\";N;s:13:\"meta_keywords\";N;}', 2096882108);
-
 -- --------------------------------------------------------
 
 --
@@ -123,96 +116,6 @@ CREATE TABLE `cache_locks` (
   `owner` varchar(255) NOT NULL,
   `expiration` int(11) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-
--- --------------------------------------------------------
-
---
--- Table structure for table `categories`
---
-
-CREATE TABLE `categories` (
-  `id` int(11) NOT NULL,
-  `name` varchar(100) DEFAULT NULL,
-  `image` varchar(100) DEFAULT NULL,
-  `description` text DEFAULT NULL,
-  `created_at` timestamp NULL DEFAULT NULL,
-  `updated_at` timestamp NULL DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-
---
--- Dumping data for table `categories`
---
-
-INSERT INTO `categories` (`id`, `name`, `image`, `description`, `created_at`, `updated_at`) VALUES
-(1, 'Kerala', '1718097680f-icon-2.png', 'Kerala', '2024-06-11 09:14:28', '2024-06-17 10:57:53'),
-(2, 'Himachal Pradesh', '1718097680f-icon-2.png', 'Himachal Pradesh', '2024-06-11 09:14:28', '2024-06-17 10:58:06'),
-(3, 'Kashmir', '1718097680f-icon-2.png', 'Kashmir', '2024-06-11 09:14:28', '2024-06-17 10:58:14'),
-(4, 'Delhi', NULL, 'Delhi', '2024-06-17 10:58:26', '2024-06-17 10:58:26'),
-(5, 'Nainital', NULL, 'Nainital', '2024-06-17 10:58:33', '2024-06-17 10:58:33'),
-(6, 'Jaipur', NULL, 'Jaipur', '2024-06-17 10:58:39', '2024-06-17 10:58:39'),
-(7, 'Mathura', NULL, 'Mathura', '2024-06-17 10:59:00', '2024-06-17 10:59:00'),
-(8, 'Agra', NULL, 'Agra', '2024-06-17 10:59:08', '2024-06-17 10:59:08'),
-(9, 'Ayodhya', NULL, 'Ayodhya', '2024-06-17 11:06:44', '2024-06-17 11:06:44'),
-(10, 'Gujrat', NULL, 'Gujrat', '2024-07-23 07:50:51', '2024-07-23 07:50:51'),
-(11, 'Odisha', NULL, 'Odisha', '2024-07-24 05:46:41', '2024-07-24 05:46:41'),
-(12, 'West Bengal', NULL, 'West Bengal', '2024-07-24 05:49:04', '2024-07-24 05:49:04');
-
--- --------------------------------------------------------
-
---
--- Table structure for table `category_package`
---
-
-CREATE TABLE `category_package` (
-  `package_id` int(11) NOT NULL,
-  `category_id` int(11) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
-
---
--- Dumping data for table `category_package`
---
-
-INSERT INTO `category_package` (`package_id`, `category_id`) VALUES
-(1, 10),
-(2, 10),
-(3, 11),
-(4, 11),
-(19, 12),
-(20, 11),
-(21, 6),
-(21, 8),
-(22, 5),
-(23, 7),
-(23, 8),
-(24, 4),
-(24, 7),
-(24, 9),
-(25, 1),
-(27, 1),
-(28, 1),
-(29, 1),
-(30, 1),
-(26, 1),
-(1, 10),
-(2, 10),
-(3, 11),
-(4, 11),
-(19, 12),
-(20, 11),
-(21, 6),
-(21, 8),
-(22, 5),
-(23, 7),
-(23, 8),
-(24, 4),
-(24, 7),
-(24, 9),
-(25, 1),
-(27, 1),
-(28, 1),
-(29, 1),
-(30, 1),
-(26, 1);
 
 -- --------------------------------------------------------
 
@@ -269,29 +172,6 @@ CREATE TABLE `failed_jobs` (
   `exception` longtext NOT NULL,
   `failed_at` timestamp NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-
--- --------------------------------------------------------
-
---
--- Table structure for table `homepageslider`
---
-
-CREATE TABLE `homepageslider` (
-  `id` int(11) NOT NULL,
-  `slider1` varchar(100) DEFAULT NULL,
-  `slider1text` varchar(255) DEFAULT NULL,
-  `slider2` varchar(100) DEFAULT NULL,
-  `slider2text` varchar(255) DEFAULT NULL,
-  `created_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
-  `updated_at` timestamp NOT NULL DEFAULT '0000-00-00 00:00:00'
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
-
---
--- Dumping data for table `homepageslider`
---
-
-INSERT INTO `homepageslider` (`id`, `slider1`, `slider1text`, `slider2`, `slider2text`, `created_at`, `updated_at`) VALUES
-(1, '1719288504120-SM738717.jpg', 'Take only memories, leave only footprints.', '1719289424220-SM1075707.jpg', 'Explore the Top Destination of Planet Earth', '2024-06-17 12:13:21', '2024-07-09 10:07:20');
 
 -- --------------------------------------------------------
 
@@ -864,7 +744,15 @@ CREATE TABLE `page_seos` (
 --
 
 INSERT INTO `page_seos` (`id`, `page_key`, `meta_title`, `meta_description`, `meta_keywords`, `created_at`, `updated_at`) VALUES
-(1, 'home', 'Bulk SMS Marketing in Delhi | Transactional SMS Provider in Delhi | OTP Service in Delhi', 'Best SMS service provider in India', NULL, '2026-06-15 05:59:21', '2026-06-15 06:52:31');
+(1, 'home', 'Bulk SMS Marketing in Delhi | Transactional SMS Provider in Delhi | OTP Service in Delhi', 'Best SMS service provider in India', NULL, '2026-06-15 05:59:21', '2026-06-15 06:52:31'),
+(2, 'about-us', 'About Us - BULK SMS SHOP', 'About Us - BULK SMS SHOP', NULL, '2026-06-15 23:08:36', '2026-06-15 23:08:36'),
+(3, 'blog', 'Blog - BULK SMS SHOP', 'Blog - BULK SMS SHOP', NULL, '2026-06-15 23:10:31', '2026-06-15 23:10:31'),
+(4, 'contact-us', 'Contact Us - BULK SMS SHOP', 'Contact Us - BULK SMS SHOP', NULL, '2026-06-15 23:12:46', '2026-06-15 23:12:46'),
+(5, 'promotional-sms', 'Promotional SMS - BULK SMS SHOP', 'Promotional SMS - BULK SMS SHOP', NULL, '2026-06-15 23:37:22', '2026-06-15 23:37:22'),
+(6, 'transactional-sms', 'Transactional SMS - BULK SMS SHOP', 'Transactional SMS - BULK SMS SHOP', NULL, '2026-06-15 23:39:01', '2026-06-15 23:39:01'),
+(7, 'pricing', 'Pricing - BULK SMS SHOP', 'Pricing - BULK SMS SHOP', NULL, '2026-06-15 23:40:02', '2026-06-15 23:40:02'),
+(8, 'payment', 'Payment - BULK SMS SHOP', 'Payment - BULK SMS SHOP', NULL, '2026-06-15 23:41:01', '2026-06-15 23:41:01'),
+(9, 'terms-conditions', 'Terms & Conditions', 'Terms & Conditions', NULL, '2026-06-15 23:42:22', '2026-06-15 23:42:22');
 
 -- --------------------------------------------------------
 
@@ -1080,7 +968,8 @@ INSERT INTO `users` (`id`, `name`, `email`, `email_verified_at`, `phone_number`,
 (4, 'Ravi kumar', 'ravi@gmail.com', '2026-06-08 01:42:32', '9821345742', 'abc', 'dsfsf', NULL, '$2y$12$WjIP.05XEh.tn8dBN6cJe.MymnAPUkPzgNL8pXcwc/y9dN3F9RP8a', 'customer', 'active', NULL, NULL, '2026-06-08 01:42:27', '2026-06-08 01:42:32'),
 (32, 'karan', 'karan@gmail.com', '2026-06-09 23:36:40', '9821345742', NULL, NULL, NULL, '$2y$12$98CBdkWk3MkUdU5nnmjVReuBwNcn4sjim3N4mmZao.QmcDzczasdC', 'customer', 'active', NULL, NULL, '2026-06-09 23:36:40', '2026-06-09 23:36:40'),
 (33, 'Abhishek kumar', 'abhijhr003@gmail.com', '2026-06-10 04:50:39', '8981150731', NULL, NULL, NULL, '$2y$12$U2/ThoXkcZ55BSCz9cBgJ.5rpQZoTBkn.ecD2dTMyqagtNag5YPLq', 'customer', 'active', NULL, NULL, '2026-06-10 04:50:39', '2026-06-10 04:50:39'),
-(34, 'Ravi kumar', 'ravi982134@gmail.com', '2026-06-10 22:54:19', '9821345742', NULL, NULL, NULL, '$2y$12$3Jb/r9sES7hhx8mXK.bE7urhOadwUIJfB7Y9PbFaXdLuSeDJPGAxS', 'customer', 'active', 'profile-images/WoZ2js4foTUNkGLFdrVi1V4kJymdaOh4TzrfHUUU.jpg', '8Ept0admTJlVCH8d2al8IYqn1mLjSdYkTYYBkenI7oSJqdhzZNvSpDdeOSM3', '2026-06-10 22:54:19', '2026-06-14 12:41:57');
+(34, 'Ravi kumar', 'ravi982134@gmail.com', '2026-06-10 22:54:19', '9821345742', NULL, NULL, NULL, '$2y$12$3Jb/r9sES7hhx8mXK.bE7urhOadwUIJfB7Y9PbFaXdLuSeDJPGAxS', 'customer', 'active', 'profile-images/WoZ2js4foTUNkGLFdrVi1V4kJymdaOh4TzrfHUUU.jpg', '0aK3XMr0D6sjpDMk3Q1zPMYZehy0piYFsPcnBOT2XZ23W6jGwGobXfqYvlW4', '2026-06-10 22:54:19', '2026-06-14 12:41:57'),
+(36, 'Ravi kumar', 'ravi395950@gmail.com', '2026-06-16 01:09:51', '9821345742', NULL, NULL, NULL, '$2y$12$B2LRvtu5r7ZECYXNgEKZCukDQhDl0wbHZROzo4YomexPsiXNq2ZBm', 'customer', 'active', NULL, NULL, '2026-06-16 01:09:51', '2026-06-16 01:09:51');
 
 -- --------------------------------------------------------
 
@@ -1112,38 +1001,6 @@ INSERT INTO `utilities` (`id`, `name`, `created_at`, `updated_at`) VALUES
 (4, 'Transport', '2024-06-15 06:07:03', '2024-06-15 06:07:03'),
 (5, 'Flight', '2024-06-15 06:07:13', '2024-06-15 06:07:13'),
 (6, 'Train', '2024-06-17 09:25:11', '2024-06-17 09:25:11');
-
--- --------------------------------------------------------
-
---
--- Table structure for table `websiteconfig`
---
-
-CREATE TABLE `websiteconfig` (
-  `id` int(11) NOT NULL,
-  `logo` varchar(255) DEFAULT NULL,
-  `title` varchar(100) DEFAULT NULL,
-  `description` text DEFAULT NULL,
-  `keyword` text DEFAULT NULL,
-  `mail` varchar(50) DEFAULT NULL,
-  `phone` varchar(20) DEFAULT NULL,
-  `address` varchar(255) DEFAULT NULL,
-  `facebook` varchar(100) DEFAULT NULL,
-  `youtube` varchar(100) DEFAULT NULL,
-  `twitter` varchar(100) DEFAULT NULL,
-  `instagram` varchar(100) DEFAULT NULL,
-  `linkedin` varchar(100) DEFAULT NULL,
-  `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
-  `updated_at` timestamp NOT NULL DEFAULT current_timestamp()
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
-
---
--- Dumping data for table `websiteconfig`
---
-
-INSERT INTO `websiteconfig` (`id`, `logo`, `title`, `description`, `keyword`, `mail`, `phone`, `address`, `facebook`, `youtube`, `twitter`, `instagram`, `linkedin`, `created_at`, `updated_at`) VALUES
-(1, '171869725617180070311717762918logo.png', 'With Blissage Holidays Get Into an Unforgettable Experience', 'Discover the world with Bliss Age Holidays. Explore unique destinations, create lasting memories, and embark on exceptional journeys. Book now!', 'tour, travels, blissage, holidays,', 'info@blissageholidays.com', '9910215358', 'Ms 90, First Floor, MS Block, Nanak Pura, Hari Nagar, New Delhi, Delhi, 110064', 'https://www.facebook.com/profile.php?id=61565710708421', 'https://youtube.com', 'https://x.com/Blissageholiday', 'https://instagram.com', 'https://www.linkedin.com/in/blissageholidays/', '2024-06-07 06:33:42', '2024-10-08 09:10:16'),
-(1, '171869725617180070311717762918logo.png', 'With Blissage Holidays Get Into an Unforgettable Experience', 'Discover the world with Bliss Age Holidays. Explore unique destinations, create lasting memories, and embark on exceptional journeys. Book now!', 'tour, travels, blissage, holidays,', 'info@blissageholidays.com', '9910215358', 'Ms 90, First Floor, MS Block, Nanak Pura, Hari Nagar, New Delhi, Delhi, 110064', 'https://www.facebook.com/profile.php?id=61565710708421', 'https://youtube.com', 'https://x.com/Blissageholiday', 'https://instagram.com', 'https://www.linkedin.com/in/blissageholidays/', '2024-06-07 06:33:42', '2024-10-08 09:10:16');
 
 --
 -- Indexes for dumped tables
@@ -1183,19 +1040,6 @@ ALTER TABLE `cache_locks`
   ADD KEY `cache_locks_expiration_index` (`expiration`);
 
 --
--- Indexes for table `categories`
---
-ALTER TABLE `categories`
-  ADD PRIMARY KEY (`id`);
-
---
--- Indexes for table `category_package`
---
-ALTER TABLE `category_package`
-  ADD KEY `categories` (`category_id`),
-  ADD KEY `packages` (`package_id`);
-
---
 -- Indexes for table `contact_forms`
 --
 ALTER TABLE `contact_forms`
@@ -1207,12 +1051,6 @@ ALTER TABLE `contact_forms`
 ALTER TABLE `failed_jobs`
   ADD PRIMARY KEY (`id`),
   ADD UNIQUE KEY `failed_jobs_uuid_unique` (`uuid`);
-
---
--- Indexes for table `homepageslider`
---
-ALTER TABLE `homepageslider`
-  ADD PRIMARY KEY (`id`);
 
 --
 -- Indexes for table `jobs`
@@ -1332,13 +1170,13 @@ ALTER TABLE `orders`
 -- AUTO_INCREMENT for table `otps`
 --
 ALTER TABLE `otps`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=18;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=19;
 
 --
 -- AUTO_INCREMENT for table `page_seos`
 --
 ALTER TABLE `page_seos`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=10;
 
 --
 -- AUTO_INCREMENT for table `settings`
@@ -1356,7 +1194,7 @@ ALTER TABLE `solo`
 -- AUTO_INCREMENT for table `users`
 --
 ALTER TABLE `users`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=36;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=37;
 
 --
 -- Constraints for dumped tables
