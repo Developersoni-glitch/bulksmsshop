@@ -1,7 +1,8 @@
 import PageLayout from "@/Components/PageLayout";
-import { useForm } from "@inertiajs/react";
+import { useForm, usePage  } from "@inertiajs/react";
 import Swal from "sweetalert2";
 import { useEffect } from "react";
+
 import {
   MapPin,
   Phone,
@@ -19,7 +20,6 @@ import {
 
 import { motion } from "framer-motion";
 import { Link } from "@inertiajs/react";
-import { usePage } from "@inertiajs/react";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 50 },
@@ -97,7 +97,8 @@ const features = [
 ];
 
 export default function Contact() {
-  const { flash } = usePage().props;
+  const { flash,settings } = usePage().props;
+
 const { data, setData, post, processing, errors, reset } = useForm({
     name: "",
     mobile_no: "",
@@ -290,9 +291,20 @@ const { data, setData, post, processing, errors, reset } = useForm({
                   {item.title}
                 </h3>
 
-                <p className="text-blue-600 font-semibold mt-3">
+                    <p className="text-blue-600 font-semibold mt-3">
+              {item.title === "Call Us"
+                ? settings?.phone || item.content
+                : item.title === "Email Support"
+                ? settings?.email || item.content
+                : item.title === "Office Address"
+                ? settings?.address || item.content
+                : settings?.support_text || item.content}
+            </p>
+
+
+                {/* <p className="text-blue-600 font-semibold mt-3">
                   {item.content}
-                </p>
+                </p> */}
 
                 <p className="text-gray-500 mt-4 leading-relaxed">
                   {item.desc}

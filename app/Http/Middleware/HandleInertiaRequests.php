@@ -47,6 +47,9 @@ class HandleInertiaRequests extends Middleware
         'seo' => PageSeo::all()->keyBy('page_key'),
 
 
+        'settings' => SettingService::all(),
+
+
 
     ]);
 

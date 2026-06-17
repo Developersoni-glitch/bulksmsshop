@@ -2,8 +2,8 @@
 -- version 5.2.1
 -- https://www.phpmyadmin.net/
 --
--- Host: 127.0.0.1:3306
--- Generation Time: Jun 16, 2026 at 10:27 PM
+-- Host: 127.0.0.1:3307
+-- Generation Time: Jun 17, 2026 at 10:10 AM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -85,7 +85,7 @@ CREATE TABLE `cache` (
 --
 
 INSERT INTO `cache` (`key`, `value`, `expiration`) VALUES
-('bulk-sms-shop-cache-settings', 'a:11:{s:11:\"mail_mailer\";s:4:\"smtp\";s:9:\"mail_host\";s:14:\"smtp.gmail.com\";s:9:\"mail_port\";s:3:\"587\";s:13:\"mail_username\";s:20:\"ravi982134@gmail.com\";s:13:\"mail_password\";s:16:\"qhvazcyulqaiknpv\";s:15:\"mail_encryption\";s:3:\"tls\";s:17:\"mail_from_address\";s:20:\"ravi982134@gmail.com\";s:14:\"mail_from_name\";s:7:\"laravel\";s:10:\"meta_title\";N;s:16:\"meta_description\";N;s:13:\"meta_keywords\";N;}', 2097001543);
+('bulk-sms-shop-cache-settings', 'a:30:{s:11:\"mail_mailer\";s:4:\"smtp\";s:9:\"mail_host\";s:14:\"smtp.gmail.com\";s:9:\"mail_port\";s:3:\"587\";s:13:\"mail_username\";s:20:\"ravi982134@gmail.com\";s:13:\"mail_password\";s:16:\"qhvazcyulqaiknpv\";s:15:\"mail_encryption\";s:3:\"tls\";s:17:\"mail_from_address\";s:20:\"ravi982134@gmail.com\";s:14:\"mail_from_name\";s:13:\"BULK SMS SHOP\";s:10:\"meta_title\";N;s:16:\"meta_description\";N;s:13:\"meta_keywords\";N;s:9:\"site_name\";s:13:\"BULK SMS SHOP\";s:13:\"contact_email\";s:19:\"info@bulksmsshop.in\";s:13:\"contact_phone\";s:14:\"+91-9810699052\";s:7:\"address\";s:72:\"A-19A , 3rd Flr, Mayapuri Industrial Area,\r\nPh - II, Delhi 110064, INDIA\";s:12:\"footer_about\";s:89:\"Everyday is a new day for us and we work really hard to satisfy our customers everywhere.\";s:14:\"copyright_text\";s:50:\"© 2026 G Tech Web Marketing. All Rights Reserved.\";s:12:\"facebook_url\";s:43:\"https://www.facebook.com/gtechwebmarketing/\";s:13:\"instagram_url\";s:43:\"https://www.instagram.com/gtechwebmarketing\";s:12:\"linkedin_url\";s:51:\"https://www.linkedin.com/company/gtechwebmarketing/\";s:11:\"twitter_url\";s:25:\"https://x.com/gtechweb123\";s:11:\"youtube_url\";s:42:\"https://www.youtube.com/@gtechwebmarketing\";s:4:\"logo\";s:53:\"settings/6Wy6XtIbVXO65TUDTxDawhv1YwQnVyVEnux99dMA.png\";s:7:\"favicon\";s:53:\"settings/u3IQUbcDQGem38y4RkJPf3GhrpRMEozQ9vgusx0L.png\";s:6:\"stamp1\";s:60:\"settings/stamps/YXjhW9R2RECzSzVXJyVQZLE7QoULclBeopW9pGxP.png\";s:6:\"stamp6\";s:60:\"settings/stamps/qSCEqhPSzo9indpIs4OzobUgzvxNoFpYXdDHY5WG.png\";s:6:\"stamp2\";s:60:\"settings/stamps/ahoavFSmrMw041Cb3yr4cvwJRhLaHsDQwQPSWffK.png\";s:6:\"stamp3\";s:60:\"settings/stamps/OjJ8U0qn1XosgSUwVdsdf2RYdwXdVK58Ag0wmTKw.png\";s:6:\"stamp4\";s:60:\"settings/stamps/arfAWnhz6j5qxxJf4n9xmmnowQJFiKCkIDTWlktw.png\";s:6:\"stamp5\";s:60:\"settings/stamps/wzZcZJfN4P1C4asgBD7A8InTfhqhTUM9PfrYlwWp.png\";}', 2097043771);
 
 -- --------------------------------------------------------
 
@@ -137,7 +137,12 @@ INSERT INTO `contact_forms` (`id`, `name`, `mobile_no`, `email`, `designation`, 
 (11, 'karan', '982134574', 'karan@gmail.com', NULL, NULL, NULL, 'test', 'test', '2026-06-11 02:00:51', '2026-06-11 02:00:51'),
 (12, 'karan', '9821345742', 'karan@gmail.com', NULL, NULL, NULL, 'test', 'test', '2026-06-11 02:02:03', '2026-06-11 02:02:03'),
 (13, 'karan', '9821345742', 'karan@gmail.com', NULL, NULL, NULL, 'test', 'test', '2026-06-11 02:05:28', '2026-06-11 02:05:28'),
-(14, 'Ravi kumar', '9821345742', 'ravi@gmail.com', 'devloper', 'abc', 'Toll Free Number', NULL, 'message', '2026-06-11 23:30:25', '2026-06-11 23:30:25');
+(14, 'Ravi kumar', '9821345742', 'ravi@gmail.com', 'devloper', 'abc', 'Toll Free Number', NULL, 'message', '2026-06-11 23:30:25', '2026-06-11 23:30:25'),
+(15, 'ravi', '9821345742', 'ravi@gmail.com', 'devloper', 'sfs', 'Lead generation BFSI CPA / CPL', NULL, 'sfsf', '2026-06-17 04:22:31', '2026-06-17 04:22:31'),
+(16, 'Ravi kumar', '9821345742', 'ravi982134@gmail.com', 'devloper', 'sfsf', 'Virtual Number', NULL, 'sfsf', '2026-06-17 05:16:14', '2026-06-17 05:16:14'),
+(17, 'Ravi kumar', '9821345742', 'ravi982134@gmail.com', 'devloper', 'afd', 'Lead generation BFSI CPA / CPL', NULL, 'sfsf', '2026-06-17 05:19:39', '2026-06-17 05:19:39'),
+(18, 'testing', '9821345742', 'ravi982134@gmail.com', 'devloper', 'sfsf', 'Lead generation BFSI CPA / CPL', NULL, 'sfsf', '2026-06-17 05:26:03', '2026-06-17 05:26:03'),
+(19, 'testing2', '9821345742', 'ravi982134@gmail.com', 'devloper', 'sfsf', 'Lead generation BFSI CPA / CPL', NULL, 'sfsf', '2026-06-17 05:37:42', '2026-06-17 05:37:42');
 
 -- --------------------------------------------------------
 
@@ -498,10 +503,29 @@ INSERT INTO `settings` (`id`, `key`, `value`, `group`, `created_at`, `updated_at
 (5, 'mail_password', 'qhvazcyulqaiknpv', NULL, '2026-06-14 23:15:01', '2026-06-14 23:15:01'),
 (6, 'mail_encryption', 'tls', NULL, '2026-06-14 23:15:01', '2026-06-14 23:15:01'),
 (7, 'mail_from_address', 'ravi982134@gmail.com', NULL, '2026-06-14 23:15:01', '2026-06-14 23:15:01'),
-(8, 'mail_from_name', 'laravel', NULL, '2026-06-14 23:15:01', '2026-06-14 23:15:01'),
+(8, 'mail_from_name', 'BULK SMS SHOP', NULL, '2026-06-14 23:15:01', '2026-06-17 04:57:35'),
 (9, 'meta_title', NULL, NULL, '2026-06-15 05:45:07', '2026-06-15 05:45:07'),
 (10, 'meta_description', NULL, NULL, '2026-06-15 05:45:07', '2026-06-15 05:45:07'),
-(11, 'meta_keywords', NULL, NULL, '2026-06-15 05:45:07', '2026-06-15 05:45:07');
+(11, 'meta_keywords', NULL, NULL, '2026-06-15 05:45:07', '2026-06-15 05:45:07'),
+(12, 'site_name', 'BULK SMS SHOP', NULL, '2026-06-17 03:48:46', '2026-06-17 03:50:39'),
+(13, 'contact_email', 'info@bulksmsshop.in', NULL, '2026-06-17 03:48:46', '2026-06-17 03:50:39'),
+(14, 'contact_phone', '+91-9810699052', NULL, '2026-06-17 03:48:46', '2026-06-17 07:07:39'),
+(15, 'address', 'A-19A , 3rd Flr, Mayapuri Industrial Area,\r\nPh - II, Delhi 110064, INDIA', NULL, '2026-06-17 03:48:46', '2026-06-17 03:51:05'),
+(16, 'footer_about', 'Everyday is a new day for us and we work really hard to satisfy our customers everywhere.', NULL, '2026-06-17 03:48:46', '2026-06-17 07:17:25'),
+(17, 'copyright_text', '© 2026 G Tech Web Marketing. All Rights Reserved.', NULL, '2026-06-17 03:48:46', '2026-06-17 07:33:54'),
+(18, 'facebook_url', 'https://www.facebook.com/gtechwebmarketing/', NULL, '2026-06-17 03:48:46', '2026-06-17 04:24:39'),
+(19, 'instagram_url', 'https://www.instagram.com/gtechwebmarketing', NULL, '2026-06-17 03:48:46', '2026-06-17 04:24:39'),
+(20, 'linkedin_url', 'https://www.linkedin.com/company/gtechwebmarketing/', NULL, '2026-06-17 03:48:46', '2026-06-17 04:24:39'),
+(21, 'twitter_url', 'https://x.com/gtechweb123', NULL, '2026-06-17 03:48:46', '2026-06-17 04:24:39'),
+(22, 'youtube_url', 'https://www.youtube.com/@gtechwebmarketing', NULL, '2026-06-17 03:48:46', '2026-06-17 04:24:39'),
+(23, 'logo', 'settings/6Wy6XtIbVXO65TUDTxDawhv1YwQnVyVEnux99dMA.png', NULL, '2026-06-17 03:55:23', '2026-06-17 04:06:13'),
+(24, 'favicon', 'settings/u3IQUbcDQGem38y4RkJPf3GhrpRMEozQ9vgusx0L.png', NULL, '2026-06-17 03:55:23', '2026-06-17 03:59:27'),
+(25, 'stamp1', 'settings/stamps/YXjhW9R2RECzSzVXJyVQZLE7QoULclBeopW9pGxP.png', NULL, '2026-06-17 04:27:01', '2026-06-17 08:08:54'),
+(26, 'stamp6', 'settings/stamps/qSCEqhPSzo9indpIs4OzobUgzvxNoFpYXdDHY5WG.png', NULL, '2026-06-17 04:41:30', '2026-06-17 04:47:00'),
+(27, 'stamp2', 'settings/stamps/ahoavFSmrMw041Cb3yr4cvwJRhLaHsDQwQPSWffK.png', NULL, '2026-06-17 04:41:30', '2026-06-17 04:41:30'),
+(28, 'stamp3', 'settings/stamps/OjJ8U0qn1XosgSUwVdsdf2RYdwXdVK58Ag0wmTKw.png', NULL, '2026-06-17 04:41:30', '2026-06-17 04:41:30'),
+(29, 'stamp4', 'settings/stamps/arfAWnhz6j5qxxJf4n9xmmnowQJFiKCkIDTWlktw.png', NULL, '2026-06-17 04:41:30', '2026-06-17 04:41:30'),
+(30, 'stamp5', 'settings/stamps/wzZcZJfN4P1C4asgBD7A8InTfhqhTUM9PfrYlwWp.png', NULL, '2026-06-17 04:41:30', '2026-06-17 04:41:30');
 
 -- --------------------------------------------------------
 
@@ -676,7 +700,7 @@ ALTER TABLE `users`
 -- AUTO_INCREMENT for table `contact_forms`
 --
 ALTER TABLE `contact_forms`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=15;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=20;
 
 --
 -- AUTO_INCREMENT for table `failed_jobs`
@@ -718,7 +742,7 @@ ALTER TABLE `page_seos`
 -- AUTO_INCREMENT for table `settings`
 --
 ALTER TABLE `settings`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=12;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=31;
 
 --
 -- AUTO_INCREMENT for table `solo`

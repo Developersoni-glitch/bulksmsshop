@@ -1,8 +1,7 @@
 import React from "react";
 import { motion } from "framer-motion";
 import "@fortawesome/fontawesome-free/css/all.min.css";
-import { Link } from "@inertiajs/react";
-
+import { Link, usePage } from "@inertiajs/react";
 
 const products = [
     {
@@ -80,8 +79,85 @@ const socialLinks = [
 ];
 
 
+// const defaultStamps = [
+//     {
+//         img: "/assets/img/stamps/1.png",
+//         link: "/about-us#certificate",
+//     },
+//     {
+//         img: "/assets/img/stamps/2.png",
+//         link: "/about-us#certificate",
+//     },
+//     {
+//         img: "/assets/img/stamps/ISO Stamp.png",
+//         link: "/about-us#certificate",
+//     },
+//     {
+//         img: "/assets/img/stamps/3.png",
+//         link: "/about-us#certificate",
+//     },
+//     {
+//         img: "/assets/img/stamps/4.png",
+//         link: "/about-us#certificate",
+//     },
+//     {
+//         img: "/assets/img/stamps/5.png",
+//         link: "/about-us#certificate",
+//     },
+// ];
+
+
+
+
 
 export default function Footer() {
+    const { settings } = usePage().props;
+
+    
+
+    //  const stampsData =
+    //     settings?.stamps?.length > 0 ? settings.stamps : defaultStamps;
+
+    //     console.log("STAMPS:", settings?.stamps);
+
+    
+const getImage = (img, fallback) => {
+    if (!img || img.trim() === "") return fallback;
+
+    if (img.startsWith("settings/")) {
+        return `/storage/${img}`;
+    }
+
+    return img;
+};
+
+const stampsData = [
+    {
+        img: getImage(settings?.stamp1, "/assets/img/stamps/1.png"),
+        link: "/about-us#certificate",
+    },
+    {
+        img: getImage(settings?.stamp2, "/assets/img/stamps/2.png"),
+        link: "/about-us#certificate",
+    },
+    {
+        img: getImage(settings?.stamp3, "/assets/img/stamps/ISO Stamp.png"),
+        link: "/about-us#certificate",
+    },
+    {
+        img: getImage(settings?.stamp4, "/assets/img/stamps/3.png"),
+        link: "/about-us#certificate",
+    },
+    {
+        img: getImage(settings?.stamp5, "/assets/img/stamps/4.png"),
+        link: "/about-us#certificate",
+    },
+    {
+        img: getImage(settings?.stamp6, "/assets/img/stamps/5.png"),
+        link: "/about-us#certificate",
+    },
+];
+
     return (
         <footer className="relative overflow-hidden bg-white pt-24 text-gray-800">
 
@@ -154,17 +230,41 @@ export default function Footer() {
                         </a>
 
                         <p className="leading-relaxed text-gray-600 font-semibold">
-                            Everyday is a new day for us and we work really hard to satisfy
-                            our customers everywhere.
+                            {settings?.footer_about ||
+                                "Everyday is a new day for us and we work really hard to satisfy our customers everywhere."}
+
+                            {/* Everyday is a new day for us and we work really hard to satisfy
+                            our customers everywhere. */}
                             <br />
                             <span className="mt-2 block font-semibold text-gray-800 text-md">
-                                <span className="italic text-sm">A Venture of</span> <br /> G Tech Web Marketing Pvt. Ltd.
+                                <span className="italic text-sm">A Venture of</span> <br />
+                                G Tech Web Marketing Pvt. Ltd.
                             </span>
                         </p>
 
                         {/* SOCIAL */}
                         <div className="mt-8 flex flex-wrap gap-3">
-                            {socialLinks.map((social, index) => (
+
+                            {socialLinks.map((item, index) => {
+                            const link =
+                                settings?.social_links?.[item.key] || item.link; 
+
+                            return (
+                                <a
+                                    key={index}
+                                    href={link}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className={`group flex h-8 w-8 items-center justify-center rounded-2xl border border-gray-200 bg-white shadow transition-all duration-500 hover:scale-110 ${item.color}`}
+                                >
+                                    <i  className={`${item.icon} text-md text-gray-700 group-hover:text-white`}></i>
+                                </a>
+                            );
+                        })}
+
+
+                            {/* {socialLinks.map((social, index) => (
+                                
                                 <a
                                     key={index}
                                     href={social.link}
@@ -176,7 +276,7 @@ export default function Footer() {
                                         className={`${social.icon} text-md text-gray-700 group-hover:text-white`}
                                     ></i>
                                 </a>
-                            ))}
+                            ))} */}
                         </div>
                     </div>
 
@@ -230,9 +330,6 @@ export default function Footer() {
                             Contact
                         </h4>
 
-
-
-                   
                         <ul className="space-y-3">
 
                             {/* PHONE */}
@@ -250,16 +347,14 @@ export default function Footer() {
                                         </p>
 
                                         <a
-                                            href="tel:+919810699052"
+                                            href={`tel:${settings?.contact_phone || "+919810699052"}`}
                                             className="text-[0.96rem] font-semibold text-gray-700 transition hover:text-blue-600"
                                         >
-                                            +91-9810699052
+                                            {settings?.contact_phone || "+91-9810699052"}
                                         </a>
                                     </div>
 
                                 </div>
-
-
 
                             </li>
 
@@ -279,10 +374,10 @@ export default function Footer() {
                                         </p>
 
                                         <a
-                                            href="mailto:info@bulksmsshop.in"
+                                            href={`mailto:${settings?.contact_email || "info@bulksmsshop.in"}`}
                                             className="text-[0.96rem] font-semibold text-gray-700 transition hover:text-blue-600"
                                         >
-                                            info@bulksmsshop.in
+                                            {settings?.contact_email || "info@bulksmsshop.in"}
                                         </a>
                                     </div>
 
@@ -303,15 +398,31 @@ export default function Footer() {
                                     </p>
 
                                     <a
-                                        href="https://maps.google.com/?q=G+Tech+Web+Marketing+Pvt.+Ltd+A-19A+3rd+Floor+Mayapuri+Industrial+Area+Phase+II+New+Delhi+110064"
-                                        target="_blank"
+                                        href={`https://maps.google.com/?q=${encodeURIComponent(
+                                            settings?.address || "A-19A , 3rd Flr, Mayapuri Industrial Area, Delhi"
+                                        )}`}
                                         rel="noopener noreferrer"
+                                        target="_blank"
                                         className="text-[0.96rem] font-semibold leading-relaxed text-gray-800 hover:text-blue-600 transition"
                                     >
                                         {/* G Tech Web Marketing Pvt. Ltd.
                                         <br /> */}
                                         <span className="text-[0.96rem] text-gray-700 whitespace-nowrap">
-                                            A-19A , 3rd Flr, Mayapuri Industrial Area, <br />Ph - II, Delhi 110064, INDIA
+                                            {settings?.address ? (
+                                                <>
+                                                    {settings.address.split("Ph - II")[0]}
+                                                    <br />
+                                                    Ph - II{settings.address.split("Ph - II")[1]}
+                                                </>
+                                            ) : (
+                                                <>
+                                                    A-19A , 3rd Flr, Mayapuri Industrial Area,
+                                                    <br />
+                                                    Ph - II, Delhi 110064,
+                                                    INDIA
+                                                </>
+                                            )}
+                                            {/* A-19A , 3rd Flr, Mayapuri Industrial Area, <br />Ph - II, Delhi 110064, INDIA */}
                                         </span>
                                     </a>
                                 </div>
@@ -329,24 +440,63 @@ export default function Footer() {
                 <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 text-sm text-gray-600 lg:flex-row">
 
                     <p>
-                        © {new Date().getFullYear()} <a href="https://www.gtechwebmarketing.com/" className="text-blue-500 hover:underline">G Tech Web Marketing</a>. All Rights Reserved.
+                        {settings?.copyright_text ? (
+                                <span
+                                    dangerouslySetInnerHTML={{
+                                        __html: settings.copyright_text.replace(
+                                            "G Tech Web Marketing",
+                                            `<a href="https://www.gtechwebmarketing.com/" target="_blank" rel="noopener noreferrer" class="text-blue-500 hover:underline">G Tech Web Marketing</a>`
+                                        ),
+                                    }}
+                                />
+                            
+                        ) : (
+                            <>
+                                © {new Date().getFullYear()}{" "}
+                                <a
+                                    href="https://www.gtechwebmarketing.com/"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="text-blue-500 hover:underline"
+                                >
+                                    G Tech Web Marketing
+                                </a>
+                                . All Rights Reserved.
+                            </>
+                        )}
+
+
+
+                        {/* © {new Date().getFullYear()} <a href="https://www.gtechwebmarketing.com/" className="text-blue-500 hover:underline">G Tech Web Marketing</a>. All Rights Reserved. */}
                     </p>
 
+
                     <div className="flex gap-4">
-                        <a  href="/about-us#certificate">
+                    {stampsData.map((item, index) => (
+                        <a key={index} href={item.link}>
+                            <img
+                                src={item.img}
+                                className="h-12 w-12 opacity-70 hover:opacity-100 transition cursor-pointer"
+                            />
+                        </a>
+                    ))}
+                </div>
+
+                    {/* <div className="flex gap-4">
+                        <a href="/about-us#certificate">
                             <img src="/assets/img/stamps/1.png" className="h-12 w-12 opacity-70 hover:opacity-100 transition cursor-pointer" />
                         </a>
                         <a href="/about-us#certificate">
                             <img src="/assets/img/stamps/2.png" className="h-12 w-12 opacity-70 hover:opacity-100 transition cursor-pointer" />
-                             </a>
-                             <a href="/about-us#certificate">
+                        </a>
+                        <a href="/about-us#certificate">
                             <img src="/assets/img/stamps/ISO Stamp.png" className="h-12 w-12 opacity-70 hover:opacity-100 transition cursor-pointer" />
-                            </a>
+                        </a>
 
-                              <a href="/about-us#certificate">
+                        <a href="/about-us#certificate">
                             <img src="/assets/img/stamps/3.png" className="h-12 w-12 opacity-70 hover:opacity-100 transition cursor-pointer" />
-                            </a>
-                       
+                        </a>
+
 
                         <a href="/about-us#certificate">
                             <img src="/assets/img/stamps/4.png" className="h-12 w-12 opacity-70 hover:opacity-100 transition cursor-pointer" />
@@ -354,7 +504,7 @@ export default function Footer() {
                         <a href="/about-us#certificate">
                             <img src="/assets/img/stamps/5.png" className="h-12 w-12 opacity-70 hover:opacity-100 transition cursor-pointer" />
                         </a>
-                    </div>
+                    </div> */}
 
                     <div className="flex items-center gap-6">
 

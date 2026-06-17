@@ -48,9 +48,12 @@ import {
 
 
 export default function Navbar() {
-    const { auth }=usePage().props;
+    const { auth,settings }=usePage().props;
+
     const [open, setOpen]=useState(false);
     const [mobileServicesOpen, setMobileServicesOpen]=useState(false);
+
+   
 
     //  auth model
     const [authModal, setAuthModal]=useState(false);
@@ -110,17 +113,27 @@ export default function Navbar() {
             ? route("admin.dashboard") // baad me route("admin.dashboard")
             :route("dashboard");
 
+
+           
+
+
     return (
         <header className="bg-white shadow sticky top-0 z-50 ">
+
             <div className="max-w-7xl mx-auto flex justify-between items-center px-4 py-3 ">
                 {/* LOGO */}
-                <Link href="/">
-                    <img
-                        src="/assets/img/logo.png"
-                        className="w-[200px] h-auto py-6"
-                        alt="Logo"
-                    />
-                </Link>
+               <Link href="/">
+                <img
+                    src={
+                        settings?.logo
+                            ? `/storage/${settings.logo}`
+                            : "/assets/img/logo.png"
+                    }
+                    className="w-[200px] h-auto py-6"
+                    alt={settings?.site_name || "Logo"}
+                />
+            </Link>
+
 
                
 
@@ -534,8 +547,10 @@ export default function Navbar() {
                             href="/contact-us"
                             className={`px-3 py-2 rounded-lg ${mobileActiveLink("/contact-us")}`}
                         >
-                            Contact Us
+                            Contact Us 
                         </Link>
+
+                        
 
 
                         {/* Mobile Auth Section */}
