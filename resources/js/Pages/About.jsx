@@ -367,6 +367,83 @@ export default function About() {
                 </div>
             </section>
 
+
+                {/* =========================
+                OUR MISSION & VISION
+            ========================= */}
+
+            <section className="py-20 bg-gradient-to-b from-white to-slate-50">
+                <div className="container mx-auto px-4">
+                    {/* Section Heading */}
+                    <div className="text-center mb-16">
+                        <span className="inline-block px-5 py-2 rounded-full bg-cyan-100 text-cyan-700 font-semibold text-sm uppercase tracking-wider">
+                            Mission & Vision
+                        </span>
+
+                        <h2 className="text-4xl lg:text-5xl font-black text-gray-900 mt-5">
+                            Our Purpose & Future Goals
+                        </h2>
+
+                        <p className="text-gray-600 text-lg max-w-3xl mx-auto mt-5">
+                            We are committed to helping businesses communicate
+                            more effectively, connect with customers instantly,
+                            and grow through innovative messaging and digital
+                            marketing solutions.
+                        </p>
+                    </div>
+
+                    {/* Cards */}
+                    <div className="grid lg:grid-cols-2 gap-8 max-w-7xl mx-auto">
+                        {/* Mission Card */}
+                        <div className="group bg-white rounded-3xl p-10 border border-slate-100 shadow-lg hover:shadow-2xl transition-all duration-500 hover:-translate-y-2">
+                            <div className="w-20 h-20 rounded-3xl bg-gradient-to-r from-cyan-500 to-blue-600 flex items-center justify-center text-white shadow-lg mb-8 transition-all duration-300 group-hover:scale-110 group-hover:rotate-6">
+                                <Target size={38} strokeWidth={2.5} />
+                            </div>
+
+                            <h3 className="text-3xl font-black text-gray-900 mb-5">
+                                Our Mission
+                            </h3>
+
+                            <p className="text-gray-600 leading-8 text-[17px]">
+                                Our mission is to deliver our bulk sms and other services to as many corporate and individuals in our country with the strong service backend. Our eye is not in becoming No.1 in the industry but to manage and serve with our best to all of our users which are currently taking services from us. Our practice is to follow all of our accounts by taking regular feedback about the satisfaction of our service. Even after having the strong backend we have the clause of money refund in case of any user is facing any problem due to any downtime from our end. Our team is really working hard to achieve our mission with all of your support.
+                            </p>
+                        </div>
+
+                        {/* Vision Card */}
+                        <div className="group bg-white rounded-3xl p-10 border border-slate-100 shadow-lg hover:shadow-2xl transition-all duration-500 hover:-translate-y-2">
+                            <div className="w-20 h-20 rounded-3xl bg-gradient-to-r from-indigo-500 to-purple-600 flex items-center justify-center text-white shadow-lg mb-8 transition-all duration-300 group-hover:scale-110 group-hover:-rotate-6">
+                                <Rocket size={38} strokeWidth={2.5} />
+                            </div>
+
+                            <h3 className="text-3xl font-black text-gray-900 mb-5">
+                                Our Vision
+                            </h3>
+
+                            <p className="mb-3 text-gray-600 leading-8 text-[17px]">
+                                Our Group of Companies are having a single vision in the industry to "Deliver the Best Of Our Services" which always helps in a regular growth in business.
+                            </p>
+
+                            <ul className="space-y-4 text-gray-600 text-[17px]">
+                                <li className="flex gap-3">
+                                    <span className="mt-2 h-3 w-3 rounded-full bg-gradient-to-r from-cyan-500 to-blue-600 shrink-0"></span>
+                                    <span>We've been supporting WordPress since the beginning.</span>
+                                </li>
+
+                                <li className="flex gap-3">
+                                    <span className="mt-2 h-3 w-3 rounded-full bg-gradient-to-r from-cyan-500 to-blue-600 shrink-0"></span>
+                                    <span>Perfect for large sites or agencies managing multiple clients.</span>
+                                </li>
+
+                                <li className="flex gap-3">
+                                    <span className="mt-2 h-3 w-3 rounded-full bg-gradient-to-r from-cyan-500 to-blue-600 shrink-0"></span>
+                                    <span>Our easy-to-use control panel and API let you spend.</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
             {/* ABOUT CONTENT */}
             <section className="py-20 bg-white">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -514,81 +591,7 @@ export default function About() {
                 </div>
             </section>
 
-            {/* =========================
-                OUR MISSION & VISION
-            ========================= */}
-
-            <section className="py-20 bg-gradient-to-b from-white to-slate-50">
-                <div className="container mx-auto px-4">
-                    {/* Section Heading */}
-                    <div className="text-center mb-16">
-                        <span className="inline-block px-5 py-2 rounded-full bg-cyan-100 text-cyan-700 font-semibold text-sm uppercase tracking-wider">
-                            Mission & Vision
-                        </span>
-
-                        <h2 className="text-4xl lg:text-5xl font-black text-gray-900 mt-5">
-                            Our Purpose & Future Goals
-                        </h2>
-
-                        <p className="text-gray-600 text-lg max-w-3xl mx-auto mt-5">
-                            We are committed to helping businesses communicate
-                            more effectively, connect with customers instantly,
-                            and grow through innovative messaging and digital
-                            marketing solutions.
-                        </p>
-                    </div>
-
-                    {/* Cards */}
-                    <div className="grid lg:grid-cols-2 gap-8 max-w-7xl mx-auto">
-                        {/* Mission Card */}
-                        <div className="group bg-white rounded-3xl p-10 border border-slate-100 shadow-lg hover:shadow-2xl transition-all duration-500 hover:-translate-y-2">
-                            <div className="w-20 h-20 rounded-3xl bg-gradient-to-r from-cyan-500 to-blue-600 flex items-center justify-center text-white shadow-lg mb-8 transition-all duration-300 group-hover:scale-110 group-hover:rotate-6">
-                                <Target size={38} strokeWidth={2.5} />
-                            </div>
-
-                            <h3 className="text-3xl font-black text-gray-900 mb-5">
-                                Our Mission
-                            </h3>
-
-                            <p className="text-gray-600 leading-8 text-[17px]">
-                                Our mission is to deliver our bulk sms and other services to as many corporate and individuals in our country with the strong service backend. Our eye is not in becoming No.1 in the industry but to manage and serve with our best to all of our users which are currently taking services from us. Our practice is to follow all of our accounts by taking regular feedback about the satisfaction of our service. Even after having the strong backend we have the clause of money refund in case of any user is facing any problem due to any downtime from our end. Our team is really working hard to achieve our mission with all of your support.
-                            </p>
-                        </div>
-
-                        {/* Vision Card */}
-                        <div className="group bg-white rounded-3xl p-10 border border-slate-100 shadow-lg hover:shadow-2xl transition-all duration-500 hover:-translate-y-2">
-                            <div className="w-20 h-20 rounded-3xl bg-gradient-to-r from-indigo-500 to-purple-600 flex items-center justify-center text-white shadow-lg mb-8 transition-all duration-300 group-hover:scale-110 group-hover:-rotate-6">
-                                <Rocket size={38} strokeWidth={2.5} />
-                            </div>
-
-                            <h3 className="text-3xl font-black text-gray-900 mb-5">
-                                Our Vision
-                            </h3>
-
-                            <p className="mb-3 text-gray-600 leading-8 text-[17px]">
-                                Our Group of Companies are having a single vision in the industry to "Deliver the Best Of Our Services" which always helps in a regular growth in business.
-                            </p>
-
-                            <ul className="space-y-4 text-gray-600 text-[17px]">
-                                <li className="flex gap-3">
-                                    <span className="mt-2 h-3 w-3 rounded-full bg-gradient-to-r from-cyan-500 to-blue-600 shrink-0"></span>
-                                    <span>We've been supporting WordPress since the beginning.</span>
-                                </li>
-
-                                <li className="flex gap-3">
-                                    <span className="mt-2 h-3 w-3 rounded-full bg-gradient-to-r from-cyan-500 to-blue-600 shrink-0"></span>
-                                    <span>Perfect for large sites or agencies managing multiple clients.</span>
-                                </li>
-
-                                <li className="flex gap-3">
-                                    <span className="mt-2 h-3 w-3 rounded-full bg-gradient-to-r from-cyan-500 to-blue-600 shrink-0"></span>
-                                    <span>Our easy-to-use control panel and API let you spend.</span>
-                                </li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-            </section>
+        
 
 
         </PageLayout>

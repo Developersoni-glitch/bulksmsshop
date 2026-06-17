@@ -2,6 +2,7 @@ import AdminLayout from "@/Layouts/AdminLayout";
 import { Head, useForm } from "@inertiajs/react";
 import Swal from "sweetalert2";
 import { Loader2 } from "lucide-react";
+import React, { useState, useEffect } from "react";
 
 
 export default function WebsiteSettings({ settings = {} }) {
@@ -35,10 +36,41 @@ export default function WebsiteSettings({ settings = {} }) {
         stamp5: null,
     });
 
+
+
+    // logo
+    const [logoPreview, setLogoPreview] = useState(null);
+    useEffect(() => {
+        if (settings?.logo) {
+            setLogoPreview(`/storage/${settings.logo}`);
+        }
+    }, [settings]);
+
+    const [faviconPreview, setFaviconPreview] = useState(
+        settings?.favicon ? `/storage/${settings.favicon}` : null
+    );
+
+    // favicon
+    useEffect(() => {
+        if (settings?.favicon) {
+            setFaviconPreview(`/storage/${settings.favicon}`);
+        }
+    }, [settings]);
+
+
+    const [stampPreviews, setStampPreviews] = useState({
+        1: settings?.stamp1 ? `/storage/${settings.stamp1}` : null,
+        2: settings?.stamp2 ? `/storage/${settings.stamp2}` : null,
+        3: settings?.stamp3 ? `/storage/${settings.stamp3}` : null,
+        4: settings?.stamp4 ? `/storage/${settings.stamp4}` : null,
+        5: settings?.stamp5 ? `/storage/${settings.stamp5}` : null,
+        6: settings?.stamp6 ? `/storage/${settings.stamp6}` : null,
+    });
+
     const submit = (e) => {
         e.preventDefault();
 
-        post(route("admin.settings.website.update"), {
+        post(route("settings.website.update"), {
             forceFormData: true,
 
             onSuccess: () => {
@@ -146,9 +178,34 @@ export default function WebsiteSettings({ settings = {} }) {
                             <input
                                 type="file"
                                 accept="image/*"
-                                onChange={(e) => setData("logo", e.target.files[0])}
+                                onChange={(e) => {
+                                    const file = e.target.files[0];
+
+                                    setData("logo", file);
+
+                                    if (file) {
+                                        setLogoPreview(URL.createObjectURL(file));
+                                    }
+                                }}
                                 className="w-full border rounded-xl p-3"
                             />
+
+                            {/* Preview */}
+                            {logoPreview && (
+                                <div className="mt-4 w-40 h-40">
+                                    <img
+                                        src={logoPreview}
+                                        alt="Website Logo"
+                                        className="w-20 h-20 w-auto object-contain border rounded-lg p-2 bg-white"
+                                        onError={(e) => {
+
+                                            e.target.style.display = "none";
+                                        }}
+                                    />
+                                </div>
+                            )}
+
+
                         </div>
 
                         <div>
@@ -159,9 +216,33 @@ export default function WebsiteSettings({ settings = {} }) {
                             <input
                                 type="file"
                                 accept="image/*"
-                                onChange={(e) => setData("favicon", e.target.files[0])}
+                                onChange={(e) => {
+                                    const file = e.target.files[0];
+
+                                    setData("favicon", file);
+
+                                    if (file) {
+                                        setFaviconPreview(URL.createObjectURL(file));
+                                    }
+                                }}
                                 className="w-full border rounded-xl p-3"
                             />
+
+                            {faviconPreview && (
+                                <div className="mt-4">
+                                    <img
+                                        src={faviconPreview}
+                                        alt="Favicon Preview"
+                                        className="h-16 w-16 object-contain border rounded-lg p-2 bg-white"
+                                        onError={(e) => {
+                                            console.log("Favicon not found:", faviconPreview);
+                                            e.target.style.display = "none";
+                                        }}
+                                    />
+                                </div>
+                            )}
+
+
                         </div>
                     </div>
 
@@ -249,8 +330,8 @@ export default function WebsiteSettings({ settings = {} }) {
 
                     </div>
 
-                    <div className="bg-white rounded-2xl p-6 shadow space-y-5">
 
+                    <div className="bg-white rounded-2xl p-6 shadow space-y-5">
                         <h2 className="text-lg font-semibold text-gray-800 border-b pb-3">
                             Footer Certificate Stamps
                         </h2>
@@ -264,25 +345,72 @@ export default function WebsiteSettings({ settings = {} }) {
                                 <input
                                     type="file"
                                     accept="image/*"
-                                    onChange={(e) =>
-                                        setData(`stamp${num}`, e.target.files[0])
-                                    }
+                                    onChange={(e) => {
+                                        const file = e.target.files[0];
+
+                                        setData(`stamp${num}`, file);
+
+                                        if (file) {
+                                            setStampPreviews((prev) => ({
+                                                ...prev,
+                                                [num]: URL.createObjectURL(file),
+                                            }));
+                                        }
+                                    }}
                                     className="w-full border rounded-xl p-3"
                                 />
+
+                                {stampPreviews[num] && (
+                                    <div className="mt-3">
+                                        <img
+                                            src={stampPreviews[num]}
+                                            alt={`Stamp ${num}`}
+                                            className="h-20 w-auto object-contain border rounded-lg p-2 bg-white"
+                                            onError={(e) => {
+                                                e.target.style.display = "none";
+                                            }}
+                                        />
+                                    </div>
+                                )}
                             </div>
                         ))}
                     </div>
 
-                   
+
 
                     {/* ================= SAVE BUTTON ================= */}
                     <div className="flex justify-end">
                         <button
                             type="submit"
                             disabled={processing}
-                            className="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-xl transition"
+                            className="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-xl transition flex items-center justify-center gap-2 disabled:opacity-60"
                         >
-                            Save Settings
+                            {processing ? (
+                                <>
+                                    <svg
+                                        className="w-5 h-5 animate-spin"
+                                        fill="none"
+                                        viewBox="0 0 24 24"
+                                    >
+                                        <circle
+                                            className="opacity-25"
+                                            cx="12"
+                                            cy="12"
+                                            r="10"
+                                            stroke="currentColor"
+                                            strokeWidth="4"
+                                        />
+                                        <path
+                                            className="opacity-75"
+                                            fill="currentColor"
+                                            d="M4 12a8 8 0 018-8v8H4z"
+                                        />
+                                    </svg>
+                                    Saving...
+                                </>
+                            ) : (
+                                "Save Settings"
+                            )}
                         </button>
                     </div>
 

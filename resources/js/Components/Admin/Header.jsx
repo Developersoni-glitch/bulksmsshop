@@ -67,9 +67,9 @@ const Header = ({ setOpen }) => {
                 <div className="flex items-center gap-4">
 
                     {/* Notification Bell */}
-                    <button className="w-10 h-10 rounded-xl bg-gray-100 hover:bg-gray-200 transition flex items-center justify-center">
+                    {/* <button className="w-10 h-10 rounded-xl bg-gray-100 hover:bg-gray-200 transition flex items-center justify-center">
                         <Bell className="w-5 h-5 text-gray-700" />
-                    </button>
+                    </button> */}
 
                     {/* Profile Dropdown */}
                     <div className="relative group cursor-pointer">

@@ -7,6 +7,7 @@ use Illuminate\Auth\Events\PasswordReset;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Vite;
 use Illuminate\Support\ServiceProvider;
+use App\Services\SettingService;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -15,7 +16,7 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        //
+      
     }
 
     /**
@@ -28,5 +29,36 @@ class AppServiceProvider extends ServiceProvider
             PasswordReset::class,
             SendPasswordChangedMail::class
         );
+
+
+        if (\Schema::hasTable('settings')) {
+
+        config([
+            'mail.default' => SettingService::get('mail_mailer', 'smtp'),
+
+            'mail.mailers.smtp.host' =>
+                SettingService::get('mail_host'),
+
+            'mail.mailers.smtp.port' =>
+                SettingService::get('mail_port'),
+
+            'mail.mailers.smtp.username' =>
+                SettingService::get('mail_username'),
+
+            'mail.mailers.smtp.password' =>
+                SettingService::get('mail_password'),
+
+            'mail.mailers.smtp.encryption' =>
+                SettingService::get('mail_encryption'),
+
+            'mail.from.address' =>
+                SettingService::get('mail_from_address'),
+
+            'mail.from.name' =>
+                SettingService::get('mail_from_name'),
+        ]);
+    }
+
+ 
     }
 }

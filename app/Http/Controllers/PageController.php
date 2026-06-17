@@ -42,6 +42,9 @@ public function SubmitContact(Request $request)
             'message' => $request->message,
         ]);
 
+
+
+
         // Admin mail
         Mail::to('info@bulksmsshop.in')
             ->send(new ContactInquiryMail([
@@ -59,6 +62,9 @@ public function SubmitContact(Request $request)
             ->send(new ContactThankYouMail($contact));
 
         return back()->with('success', 'Message sent successfully!');
+
+        MailConfigService::apply();
+
 
     } catch (\Throwable $e) {
 

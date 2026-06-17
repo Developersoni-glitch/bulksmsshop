@@ -42,6 +42,7 @@ public function websiteSetting()
             'stamp3'            => SettingService::get('stamp3'),
             'stamp4'            => SettingService::get('stamp4'),
             'stamp5'            => SettingService::get('stamp5'),
+            'stamp6'            => SettingService::get('stamp6'),
         ];
 
         return Inertia::render('Admin/Settings/WebsiteSettings', [
@@ -84,6 +85,7 @@ public function updateWebsiteSetting(Request $request)
             'stamp3'            => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
             'stamp4'            => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
             'stamp5'            => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
+            'stamp6'            => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
         ]);
 
         // Normal Fields Save
@@ -95,6 +97,7 @@ public function updateWebsiteSetting(Request $request)
             'stamp3',
             'stamp4',
             'stamp5',
+             'stamp6',
         ]) as $key => $value) {
 
             SettingService::set($key, $value);
@@ -119,7 +122,7 @@ public function updateWebsiteSetting(Request $request)
         }
 
         // Stamp Uploads
-        for ($i = 1; $i <= 5; $i++) {
+        for ($i = 1; $i <= 6; $i++) {
 
             $field = "stamp{$i}";
 
