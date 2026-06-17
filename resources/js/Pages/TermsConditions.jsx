@@ -221,7 +221,7 @@ export default function TermsConditions() {
                 </div>
 
                 {/* HERO */}
-                <section className="relative z-10 px-4 pt-32">
+                <section className="relative z-10 px-4 pt-24">
 
                     <div className="mx-auto max-w-6xl text-center">
 

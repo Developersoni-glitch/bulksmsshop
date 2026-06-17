@@ -165,7 +165,7 @@ export default function AffiliateCampaigns() {
                 </div>
 
                 {/* HERO */}
-                <section className="relative z-10 px-4 pt-32 pb-24">
+                <section className="relative z-10 px-4 pt-24 pb-32">
 
                     <div className="mx-auto grid max-w-7xl items-center gap-16 lg:grid-cols-2">
 

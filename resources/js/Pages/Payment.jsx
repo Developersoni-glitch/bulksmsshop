@@ -19,31 +19,32 @@ import {
     LockKeyhole,
     Zap,
     Sparkles,
+    
 } from "lucide-react";
 
 const paymentMethods=[
     {
         icon: <Wallet size={32} />,
         title: "UPI Payment",
-        desc: "Make instant payments using Google Pay, PhonePe, Paytm, BHIM UPI and all supported UPI applications securely.",
+        desc: "Make instant payments using Google Pay, PhonePe, Paytm & all supported UPI applications securely with real-time transaction processing instant confirmation.",
     },
 
     {
         icon: <CreditCard size={32} />,
         title: "Debit & Credit Cards",
-        desc: "Pay securely using Visa, MasterCard, RuPay and all major domestic & international cards.",
+        desc: "Pay securely using Visa, MasterCard, RuPay, domestic, international cards with advanced encryption, multi-layer security protocols fraud detection systems.",
     },
 
     {
         icon: <Landmark size={32} />,
         title: "Bank Transfer",
-        desc: "Transfer funds directly through NEFT, RTGS, IMPS and online banking services.",
+        desc: "Transfer funds directly through NEFT, RTGS, IMPS & online Banking services, ensuring fast, secure & reliable transactions across different banking platforms",
     },
 
     {
-        icon: <Smartphone size={32} />,
-        title: "Online Payment Gateway",
-        desc: "Secure and fast online payment processing with instant service activation confirmation.",
+        icon: <Banknote size={32} />,
+        title: "Online Payment",
+        desc: "Secure and fast online payment processing with instant service activation confirmation, ensuring that transactions are completed safely accurately.",
     },
 ];
 
@@ -99,44 +100,10 @@ const features=[
         desc: "Your payment information remains secure with advanced online transaction protection.",
     },
 
-    // {
-    //     icon: <Banknote size={28} />,
-    //     title: "Affordable Pricing",
-    //     desc: "Transparent pricing structure with easy payment options for businesses of all sizes.",
-    // },
-
-    // {
-    //     icon: <Headphones size={28} />,
-    //     title: "24x7 Customer Support",
-    //     desc: "Our support team is available anytime to assist with billing and payment related queries.",
-    // },
+    
 ];
 
-// const stats=[
-//     {
-//         icon: <Building2 size={26} />,
-//         value: "5000+",
-//         label: "Business Clients",
-//     },
 
-//     {
-//         icon: <Globe2 size={26} />,
-//         value: "10M+",
-//         label: "Campaigns Delivered",
-//     },
-
-//     {
-//         icon: <BadgeCheck size={26} />,
-//         value: "99.9%",
-//         label: "Secure Transactions",
-//     },
-
-//     {
-//         icon: <Headphones size={26} />,
-//         value: "24/7",
-//         label: "Customer Support",
-//     },
-// ];
 
 const Payment=() => {
 
@@ -179,7 +146,7 @@ const Payment=() => {
             <div className="bg-white overflow-hidden">
 
                 {/* HERO SECTION */}
-                <section className="relative overflow-hidden py-24 ">
+                <section className="relative overflow-hidden pt-[55px] pb-[120px] ">
 
                     {/* BACKGROUND */}
                     <div className="absolute inset-0 overflow-hidden">
@@ -293,45 +260,7 @@ const Payment=() => {
 
                 </section>
 
-                {/* STATS */}
-                {/* <section className="py-20 bg-gray-50">
-
-                    <div className="max-w-7xl mx-auto px-6">
-
-                        <div className="grid grid-cols-2 lg:grid-cols-4 gap-6">
-
-                            {stats.map((item, index) => (
-                                <motion.div
-                                    key={index}
-                                    initial={{ opacity: 0, y: 40 }}
-                                    whileInView={{ opacity: 1, y: 0 }}
-                                    transition={{ delay: index*0.1 }}
-                                    viewport={{ once: true }}
-                                    whileHover={{ y: -8 }}
-                                    className="bg-white border border-gray-100 rounded-3xl p-8 text-center shadow-lg"
-                                >
-
-                                    <div className="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-r from-cyan-500 to-blue-600 flex items-center justify-center text-white shadow-lg">
-                                        {item.icon}
-                                    </div>
-
-                                    <h3 className="mt-6 text-4xl font-black text-gray-900">
-                                        {item.value}
-                                    </h3>
-
-                                    <p className="mt-2 text-gray-500">
-                                        {item.label}
-                                    </p>
-
-                                </motion.div>
-                            ))}
-
-                        </div>
-
-                    </div>
-
-                </section> */}
-
+               
                 {/* ABOUT PAYMENT SECTION */}
                 <section className="pb-8 bg-white py-10">
 
@@ -365,37 +294,7 @@ const Payment=() => {
                                     services instantly with safe online transactions.
                                 </p>
 
-                                {/* <div className="space-y-5 mt-10 mb-20">
-
-                                    {[
-                                        "100% Secure Transactions",
-                                        "Instant Account Activation",
-                                        "UPI, Cards & Net Banking",
-                                        "Fast Verification Process",
-                                        "Safe Payment Gateway",
-                                        "24x7 Customer Support",
-                                    ].map((item, index) => (
-                                        <motion.div
-                                            key={index}
-                                            initial={{ opacity: 0, x: -20 }}
-                                            whileInView={{ opacity: 1, x: 0 }}
-                                            transition={{ delay: index*0.1 }}
-                                            viewport={{ once: true }}
-                                            className="flex items-center gap-4 bg-gray-50 rounded-2xl p-5 border border-gray-100"
-                                        >
-
-                                            <div className="w-10 h-10 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 flex items-center justify-center text-white">
-                                                <CheckCircle2 size={20} />
-                                            </div>
-
-                                            <span className="text-gray-800 font-semibold">
-                                                {item}
-                                            </span>
-
-                                        </motion.div>
-                                    ))}
-
-                                </div> */}
+                                
 
 
                                 <div className="mt-[55px] rounded-[40px] overflow-hidden border border-gray-200 bg-white p-5 shadow-[0_20px_80px_rgba(0,0,0,0.08)]">
@@ -449,75 +348,7 @@ const Payment=() => {
 
                 </section>
 
-                {/* PAYMENT METHODS */}
-                <section className="py-24 bg-gray-50">
-
-                    <div className="max-w-7xl mx-auto px-6">
-
-                        <div className="text-center">
-
-                            <div className="inline-flex items-center gap-2 bg-cyan-50 border border-cyan-200 px-5 py-2 rounded-full text-cyan-700 text-sm font-semibold mb-6">
-                                <Sparkles size={18} />
-                                Payment Options
-                            </div>
-
-                            <h2 className="text-4xl lg:text-5xl font-black text-gray-900">
-                                Multiple Payment <span className="text-blue-600">
-                                    Methods Available
-                                </span>
-                            </h2>
-
-                            <p className="mt-6 text-lg text-gray-600 max-w-3xl mx-auto leading-relaxed">
-                                Choose your preferred payment method and complete
-                                transactions securely using our trusted online payment system.
-                            </p>
-
-                        </div>
-
-                        <div className="grid md:grid-cols-4 gap-8 mt-20">
-
-                            {paymentMethods.map((item, index) => (
-                                <motion.div
-                                    key={index}
-                                    initial={{ opacity: 0, y: 40 }}
-                                    whileInView={{ opacity: 1, y: 0 }}
-                                    transition={{ delay: index*0.1 }}
-                                    viewport={{ once: true }}
-                                    whileHover={{ y: -8 }}
-                                    className="group relative bg-white rounded-[32px] border border-gray-200 p-10 overflow-hidden shadow-lg"
-                                >
-
-                                    <div className="absolute inset-0 bg-gradient-to-br from-cyan-50 to-blue-50 opacity-0 group-hover:opacity-100 transition-all duration-300" />
-
-                                    <div className="relative z-10">
-
-                                        <div className="w-20 h-20 rounded-3xl bg-gradient-to-r from-cyan-500 to-blue-600 flex items-center justify-center shadow-xl text-white">
-                                            {item.icon}
-                                        </div>
-
-                                        <h3 className="mt-8 text-2xl font-black text-gray-900">
-                                            {item.title}
-                                        </h3>
-
-                                        <p className="mt-5 text-gray-600 leading-relaxed text-lg">
-                                            {item.desc}
-                                        </p>
-
-                                        {/* <button className="mt-8 flex items-center gap-2 text-cyan-600 font-semibold">
-                                            Learn More
-                                            <ArrowRight size={18} />
-                                        </button> */}
-
-                                    </div>
-
-                                </motion.div>
-                            ))}
-
-                        </div>
-
-                    </div>
-
-                </section>
+               
 
                 {/* ONLINE PAYMENT OPTION */}
                 <section className="py-24 bg-[#f5f5f5] ">
@@ -541,7 +372,7 @@ const Payment=() => {
 
                 </section>
 
-                <section className="py-24 bg-white">
+                <section className="pt-24 pb-20 bg-white">
 
                     <div className="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-16 items-center">
 
@@ -692,6 +523,74 @@ const Payment=() => {
                             </div>
 
 
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                 {/* PAYMENT METHODS */}
+                <section className="py-20 bg-gray-50">
+
+                    <div className="max-w-7xl mx-auto px-6">
+
+                        <div className="text-center">
+
+                            <div className="inline-flex items-center gap-2 bg-cyan-50 border border-cyan-200 px-5 py-2 rounded-full text-cyan-700 text-sm font-semibold mb-6">
+                                <Sparkles size={18} />
+                                Payment Options
+                            </div>
+
+                            <h2 className="text-4xl lg:text-5xl font-black text-gray-900">
+                                Multiple Payment <span className="text-blue-600">
+                                    Methods Available
+                                </span>
+                            </h2>
+
+                            <p className="mt-6 text-lg text-gray-600 max-w-3xl mx-auto leading-relaxed">
+                                Choose your preferred payment method and complete
+                                transactions securely using our trusted online payment system.
+                            </p>
+
+                        </div>
+
+                        <div className="grid md:grid-cols-4 gap-8 mt-20">
+
+                            {paymentMethods.map((item, index) => (
+                                <motion.div
+                                    key={index}
+                                    initial={{ opacity: 0, y: 40 }}
+                                    whileInView={{ opacity: 1, y: 0 }}
+                                    transition={{ delay: index*0.1 }}
+                                    viewport={{ once: true }}
+                                    whileHover={{ y: -8 }}
+                                    className="group relative bg-white rounded-[32px] border border-gray-200 p-10 overflow-hidden shadow-lg"
+                                >
+
+                                    <div className="absolute inset-0 bg-gradient-to-br from-cyan-50 to-blue-50 opacity-0 group-hover:opacity-100 transition-all duration-300" />
+
+                                    <div className="relative z-10">
+
+                                        <div className="w-20 h-20 rounded-3xl bg-gradient-to-r from-cyan-500 to-blue-600 flex items-center justify-center shadow-xl text-white">
+                                            {item.icon}
+                                        </div>
+
+                                        <h3 className="mt-8 text-xl font-black text-gray-900">
+                                            {item.title}
+                                        </h3>
+
+                                        <p className="mt-2 text-gray-600 leading-relaxed text-md text-justify hyphens-auto">
+                                            {item.desc}
+                                        </p>
+
+                                  
+
+                                    </div>
+
+                                </motion.div>
+                            ))}
 
                         </div>
 

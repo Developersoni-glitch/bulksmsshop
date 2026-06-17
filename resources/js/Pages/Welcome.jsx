@@ -75,7 +75,7 @@ export default function Welcome() {
             //  title="Bulk SMS Marketing in Delhi | Transactional SMS Provider in Delhi | OTP Service in Delhi"
             //  description="Best SMS service provider in India"
              >
-                <div className="min-h-screen bg-white  text-black">
+                <div className="min-h-dvh bg-white  text-black">
                     {/* <Navbar /> */}
 
                     {/* MAIN */}
@@ -218,6 +218,7 @@ export default function Welcome() {
                                         >
                                             <source src="/videos/main_banner video (2).mp4" />
                                         </video>
+                                        
 
                                         <div className="absolute -bottom-5 -left-5 bg-white/90 backdrop-blur px-4 py-3 rounded-xl text-sm shadow-lg border border-white hidden md:block">
                                             Trusted by Enterprises

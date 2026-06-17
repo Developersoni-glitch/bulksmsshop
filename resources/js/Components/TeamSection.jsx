@@ -10,32 +10,32 @@ export default function TeamsSection() {
     const teams = [
         {
             title: "E-Commerce & Retail",
-            desc: "Send instant order updates, promotional offers, and customer notifications that improve shopping experiences",
+            desc: "Send instant order updates, promotional offers & important customer notifications in real time to keep users informed at every step.",
             img: "assets/img/cate/E-Commerce and retail.jpg",
             btnName: "Learn More"
         },
         {
             title: "EdTech",
-            desc: "Keep students, parents, and staff informed with quick alerts, announcements, OTP verification, and important communication updates.",
+            desc: "Keep students, parents & staff informed with quick alerts, announcements, OTP verification & important communication updates.",
             img: "assets/img/cate/Edtech.jpg",
             btnName: "Explore More"
         },
         {
             title: "Healthcare",
-            desc: "Deliver appointment reminders, patient notifications, reports, and emergency alerts with secure and reliable messaging services.",
+            desc: "Deliver appointment reminders, patient notifications, reports & emergency alerts with secure reliable messaging services.",
             img: "assets/img/cate/Health care.jpg",
             btnName: "Discover Solutions"
         },
         {
             title: "BFSI",
-             desc: "Empower Banking, Financial Services & Insurance businesses with secure, reliable, and real-time communication solutions. Send OTPs transaction alerts.",
+             desc: "Empower Banking, Financial Services & Insurance businesses with secure, reliable & real-time communication solutions. Send OTPs transaction alerts.",
             img: "assets/img/cate/BFSI.jpg",
             btnName: "Get Started"
         },
 
         {
             title: "Logistics",
-           desc: "Keep customers informed with instant shipment tracking, delivery confirmations, dispatch alerts, and logistics updates.",
+           desc: "Keep customers informed with instant shipment tracking, delivery confirmations, dispatch alerts & logistics updates.",
             img: "assets/img/cate/Logistics.jpg",
             btnName: "Get Started"
         },
@@ -49,30 +49,12 @@ export default function TeamsSection() {
     btnName: "Get Started"
 }
 
-        //   {
-        //     title: "Logistics",
-        //     desc: "Build stronger customer relationships through automated conversations, personalized messaging, and real-time communication support.",
-        //     img: "assets/img/cate/customer engagement.jpg",
-        //     btnName: "Get Started"
-        // },
-        //    {
-        //     title: "Government",
-        //     desc: "Build stronger customer relationships through automated conversations, personalized messaging, and real-time communication support.",
-        //     img: "assets/img/cate/customer engagement.jpg",
-        //     btnName: "Get Started"
-        // },
-        //   {
-        //     title: "Gaming",
-        //     desc: "Build stronger customer relationships through automated conversations, personalized messaging, and real-time communication support.",
-        //     img: "assets/img/cate/customer engagement.jpg",
-        //     btnName: "Get Started"
-        // }
     ];
 
     return (
         <section className="relative py-28 overflow-hidden ">
 
-            {/* 🌊 TOP WAVE (VISIBLE + COLOR FIXED) */}
+            {/*  TOP WAVE (VISIBLE + COLOR FIXED) */}
             <motion.div
                 animate={{ x: [0, 60, 0] }}
                 transition={{ duration: 6, repeat: Infinity, ease: "linear" }}
@@ -142,7 +124,7 @@ export default function TeamsSection() {
                                             {item.title}
                                         </h3>
 
-                                        <p className="text-sm text-gray-700 mt-3">
+                                        <p className="text-sm text-gray-700 mb-3 text-justify hyphens-auto">
                                             {item.desc}
                                         </p>
                                     </div>

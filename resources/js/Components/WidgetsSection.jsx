@@ -96,20 +96,15 @@ export default function StatsSection() {
                                     {item.icon}
                                 </div>
 
-                                {/* <span className="text-green-500 text-xs sm:text-sm font-semibold">
-                                    +12%
-                                </span> */}
+                              
                             </div>
 
                             <p className="text-gray-500 text-md sm:text-sm mb-1 font-bold">
                                 {item.title}
                             </p>
 
-                            {/* <h3 className="text-xl sm:text-2xl font-bold text-gray-900 group-hover:text-blue-600 transition">
-                                {item.value}
-                            </h3> */}
 
-                            <p className="text-gray-500 text-xs sm:text-sm mb-1">
+                            <p className="text-gray-500 text-xs sm:text-sm mb-1 text-justify hyphens-auto">
                                 {item.description}
                             </p>
 

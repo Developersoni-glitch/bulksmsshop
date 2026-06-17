@@ -78,41 +78,12 @@ export default function PrivacyPolicy() {
                     {/* GRID */}
                     <div className="absolute inset-0 bg-[linear-gradient(rgba(0,0,0,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(56, 56, 56, 0.03)_1px,transparent_1px)] bg-[size:80px_80px]" />
 
-                    {/* TOP WAVE */}
-                    {/* <motion.div
-                        animate={{
-                            x: [0, 60, 0],
-                        }}
-                        transition={{
-                            duration: 12,
-                            repeat: Infinity,
-                            ease: "easeInOut",
-                        }}
-                        className="absolute top-0 left-0 w-full opacity-20"
-                    >
-                        <svg
-                            viewBox="0 0 1440 320"
-                            className="w-full rotate-180"
-                            xmlns="http://www.w3.org/2000/svg"
-                        >
-                            <path
-                                fill="url(#topWave)"
-                                d="M0,128L80,144C160,160,320,192,480,192C640,192,800,160,960,138.7C1120,117,1280,107,1360,101.3L1440,96L1440,0L0,0Z"
-                            />
-
-                            <defs>
-                                <linearGradient id="topWave">
-                                    <stop stopColor="#06b6d4" />
-                                    <stop offset="1" stopColor="#2563eb" />
-                                </linearGradient>
-                            </defs>
-                        </svg>
-                    </motion.div> */}
+                  
 
                 </div>
 
                 {/* HERO */}
-                <section className="relative z-10 px-4 pt-32">
+                <section className="relative z-10 px-4 pt-24">
 
                     <div className="mx-auto max-w-7xl text-center">
 

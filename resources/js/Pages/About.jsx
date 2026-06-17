@@ -1,4 +1,4 @@
-import React from "react";
+import { useState } from "react";
 import PageLayout from "@/Components/PageLayout";
 import { motion } from "framer-motion";
 
@@ -24,6 +24,8 @@ import CountUp from "react-countup";
 import { Link } from "@inertiajs/react";
 
 export default function About() {
+    const [selectedImage, setSelectedImage] = useState(null);
+
     const services = [
         {
             icon: <Globe2 size={28} />,
@@ -368,7 +370,7 @@ export default function About() {
             </section>
 
 
-                {/* =========================
+            {/* =========================
                 OUR MISSION & VISION
             ========================= */}
 
@@ -559,39 +561,69 @@ export default function About() {
 
             {/* CERTIFICATIONS SECTION */}
             <section className="py-20 bg-gray-50" id="certificate">
-                <div className="max-w-7xl mx-auto px-4 ">
-                    <div className="text-center mb-16">
+                <div className="max-w-7xl mx-auto px-4">
 
-                        <p class="uppercase tracking-[0.3em] text-sm text-slate-500">Our Certifications</p>
+                    {/* TITLE */}
+                    <div className="text-center mb-16">
+                        <p className="uppercase tracking-[0.3em] text-sm text-slate-500">
+                            Our Certifications
+                        </p>
 
                         <h2 className="mt-4 text-4xl md:text-5xl font-black">
                             Certified Excellence. Trusted Care.
                         </h2>
                     </div>
 
+                    {/* GRID */}
                     <div className="grid gap-10 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3">
                         {[
-                            "assets/img/certificate/1.jpg",
-                            "assets/img/certificate/2.jpg",
-                            "assets/img/certificate/cerfi1.jpg",
-
+                            "/assets/img/certificate/1.jpg",
+                            "/assets/img/certificate/2.jpg",
+                            "/assets/img/certificate/cerfi1.jpg",
                         ].map((src, i) => (
                             <div
                                 key={i}
+                                onClick={() => {
+                                    console.log("clicked");
+                                    setSelectedImage(src);
+                                }}
                                 className="flex items-center min-h-[500px] justify-center rounded-3xl hover:scale-105 transition-transform duration-300 cursor-pointer border border-slate-200 bg-white p-6 shadow-sm"
                             >
                                 <img
                                     src={src}
                                     alt="Certification"
-                                    className=" w-auto object-cover min-h-[500px] object-center"
+                                    className="w-auto object-cover min-h-[500px] object-center"
                                 />
                             </div>
                         ))}
                     </div>
+
+                    {/* POPUP */}
+                    {selectedImage && (
+                        <div
+                            className="fixed inset-0 z-50 flex items-center justify-center bg-black/80"
+                            onClick={() => setSelectedImage(null)}
+                        >
+                            <div className="relative max-w-4xl w-full p-4">
+                                <img
+                                    src={selectedImage}
+                                    alt="Certificate Preview"
+                                    className="w-full max-h-[90vh] object-contain rounded-lg shadow-lg"
+                                />
+
+                                <button
+                                    onClick={() => setSelectedImage(null)}
+                                    className="absolute top-2 right-2 bg-white text-black px-3 py-1 rounded-full shadow"
+                                >
+                                    ✕
+                                </button>
+                            </div>
+                        </div>
+                    )}
+
                 </div>
             </section>
 
-        
 
 
         </PageLayout>

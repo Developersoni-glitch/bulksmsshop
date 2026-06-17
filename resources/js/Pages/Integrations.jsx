@@ -66,7 +66,7 @@ export default function Integrations() {
     return (
         <PageLayout>
 
-            <section className="relative overflow-hidden bg-gradient-to-br from-[#e0fbfe] via-white to-[#dff7ff] py-24 lg:py-32">
+            <section className="relative overflow-hidden bg-gradient-to-br from-[#e0fbfe] via-white to-[#dff7ff] py-24 ">
 
                 {/* Background Blobs */}
                 <div className="absolute inset-0 overflow-hidden">
@@ -344,7 +344,7 @@ export default function Integrations() {
 
 
             {/* Popular Use Cases */}
-            <section className="py-24 bg-white">
+            <section className="pb-24 pt-15 bg-white">
 
                 <div className="max-w-7xl mx-auto px-4">
 
@@ -429,7 +429,7 @@ export default function Integrations() {
 
 
             {/* Why Choose Us */}
-            <section className="py-24 bg-gradient-to-br from-slate-50 to-white">
+            <section className="pt-10 pb-15 bg-gradient-to-br from-slate-50 to-white">
 
                 <div className="max-w-7xl mx-auto px-4 text-center">
 

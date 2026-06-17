@@ -2,6 +2,7 @@ import React from "react";
 import PageLayout from "@/Components/PageLayout";
 import { motion } from "framer-motion";
 import CountUp from "react-countup";
+import { IndianRupee } from "lucide-react";
 
 import {
     ArrowRight,
@@ -31,7 +32,7 @@ import {
     LogsIcon,
 } from "lucide-react";
 
-const Promotional=[
+const Promotional = [
     //   {
     //     icon: <PieChart size={30} />,
     //     title: "FREE SETUP",
@@ -42,14 +43,14 @@ const Promotional=[
     {
         icon: <ChartArea size={30} />,
         title: "Custom Sender IDs",
-        desc: "One can use numberic Sender-id's Like AX-40001 OR can use character sender id's like HP-BLKSMS",
+        desc: "One can use numberic Sender-id's Like AX-40001 OR can use character sender id's like HP-BLKSMS, depending on the messaging purpose & regional telecom regulations",
         color: "from-green-500 to-emerald-600",
     },
 
     {
         icon: <BarChart3 size={30} />,
         title: "Real-Time Analytics",
-        desc: "Track delivery reports, customer engagement, campaign analytics, and SMS performance instantly.",
+        desc: "Track detailed delivery reports, customer engagement metrics, campaign analytics & real-time SMS performance instantly to gain complete visibility messaging results.",
         color: "from-pink-500 to-purple-600",
     },
 
@@ -57,14 +58,14 @@ const Promotional=[
     {
         icon: <AirplayIcon size={30} />,
         title: "Multi-Gateway Routing",
-        desc: "Our tech team uses multiple gateways to delivery smses so as to maintain the que's and to reduce the delivery time frame.",
+        desc: "Our tech team uses multiple gateways to Deliver SMSs so as to maintain the Queues & to reduce the Delivery time frame This approach ensures better load balancing.",
         color: "from-pink-500 to-purple-600",
     },
 
     {
         icon: <MessageCircle size={30} />,
         title: "365-Day SMS Validity",
-        desc: "Happy to say that we offer 365 days validity to our customers, now you can consume these sms upto your wish, we will not credit back any sms from your account.",
+        desc: "Happy to say that we offer 365 days validity to our customers, now you can consume these SMS upto your wish, we will not credit Back any SMS from your account.",
         color: "from-green-500 to-emerald-600",
     },
 
@@ -72,7 +73,7 @@ const Promotional=[
 ];
 
 
-const stats=[
+const stats = [
     {
         number: 100,
         suffix: "M+",
@@ -98,7 +99,7 @@ const stats=[
     },
 ];
 
-const features=[
+const features = [
     {
         icon: <LogsIcon size={30} />,
         title: "Multiple Login Options",
@@ -117,14 +118,14 @@ const features=[
         desc: "Send SMS using recipient names from your Excel database."
     },
     {
-        icon: <DollarSign size={30} />,
+        icon: <IndianRupee size={30} />,
         title: "Cost Efficient",
         desc: "Automatic duplicate removal helps reduce messaging costs."
     },
     {
         icon: <Bolt size={30} />,
         title: "Developer API Access",
-        desc: "Integrate bulk SMS services into software and applications."
+        desc: "Integrate Bulk SMS services into software and applications."
     },
     {
         icon: <Clock size={30} />,
@@ -133,7 +134,7 @@ const features=[
     }
 ];
 
-const PromotionalSms=() => {
+const PromotionalSms = () => {
     return (
         <PageLayout>
 
@@ -236,19 +237,18 @@ const PromotionalSms=() => {
 
                                 </h1>
 
-                                <p className="text-gray-600 text-lg leading-relaxed mt-8 max-w-2xl">
+                                <p className="text-gray-600 text-lg leading-relaxed mt-4 max-w-2xl text-justify hyphens-auto">
 
                                     Promotional SMS are sent for the sole purpose of promoting your business services and products it can be sent on bulk basis to attract thousands of customers at 1 push for creating brand value and skyrocket your sales now.
 
                                 </p>
 
-                                <p className="text-gray-500 text-lg leading-relaxed mt-5">
+                                <p className="text-gray-600 text-lg leading-relaxed mt-3 text-justify hyphens-auto">
 
                                     We offer promotional SMS at competitive price and guaranteed delivery promotional SMS provides you with best conversion rate 100% reliability DND numbers are automatically filtered multiple languages option real time reporting automatically.
                                 </p>
 
 
-                             
 
                             </motion.div>
 
@@ -320,9 +320,11 @@ const PromotionalSms=() => {
                         <div className="text-center max-w-3xl mx-auto">
 
 
-                            <h2 className=" text-4xl lg:text-5xl font-black leading-tight  bg-gradient-to-r from-blue-600 via-sky-700 to-cyan-600 bg-clip-text text-transparent">
-                                Promotional Message Route <br />
-                                With Priority Delivery
+                            <h2 className="text-4xl lg:text-5xl font-black leading-tight bg-gradient-to-r from-blue-600 via-sky-700 to-cyan-600 bg-clip-text text-transparent">
+                                Promotional Message Route
+                                <span className="block leading-tight leading-[1.4]">
+                                    With Priority Delivery
+                                </span>
                             </h2>
 
                             <p className="text-gray-600 mt-3 max-w-8xl text-sm md:text-base mx-auto leading-relaxed">
@@ -351,7 +353,7 @@ const PromotionalSms=() => {
                                     }}
                                     transition={{
                                         duration: 0.6,
-                                        delay: index*0.1,
+                                        delay: index * 0.1,
                                     }}
                                     viewport={{ once: true }}
                                     whileHover={{
@@ -374,7 +376,7 @@ const PromotionalSms=() => {
                                             {item.title}
                                         </h3>
 
-                                        <p className="text-gray-600 leading-relaxed mt-2">
+                                        <p className="text-gray-600 leading-relaxed mt-2 text-justify hyphens-auto leading-7">
                                             {item.desc}
                                         </p>
 
@@ -402,7 +404,7 @@ const PromotionalSms=() => {
                             <h2 className="text-4xl lg:text-6xl font-black text-gray-900">
 
                                 Features Of <span className="text-blue-600">
-                                   Promotional Bulk SMS 
+                                    Promotional Bulk SMS
                                 </span>
 
                             </h2>
@@ -420,12 +422,12 @@ const PromotionalSms=() => {
                                     key={index}
                                     initial={{ opacity: 0, y: 30 }}
                                     whileInView={{ opacity: 1, y: 0 }}
-                                    transition={{ delay: index*0.1 }}
+                                    transition={{ delay: index * 0.1 }}
                                     viewport={{ once: true }}
                                     className="group relative bg-white rounded-3xl border border-gray-200 p-8 shadow-lg overflow-hidden
-                    hover:-translate-y-3 hover:border-blue-200
-                    hover:shadow-[0_20px_60px_rgba(59,130,246,0.20)]
-                    transition-all duration-500"
+                                    hover:-translate-y-3 hover:border-blue-200
+                                    hover:shadow-[0_20px_60px_rgba(59,130,246,0.20)]
+                                    transition-all duration-500"
                                 >
 
                                     {/* Hover Gradient */}
@@ -441,7 +443,7 @@ const PromotionalSms=() => {
                                         {item.title}
                                     </h3>
 
-                                    <p className="text-gray-600 mt-4 leading-relaxed">
+                                    <p className="text-gray-600 mt-2 leading-relaxed">
                                         {item.desc}
                                     </p>
 
@@ -454,68 +456,7 @@ const PromotionalSms=() => {
 
                 </section>
 
-                {/* CTA */}
-                {/* <section className="py-24 bg-slate-200 relative overflow-hidden">
 
-          <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-
-            <motion.div
-              initial={{
-                opacity: 0,
-                y: 50,
-              }}
-              whileInView={{
-                opacity: 1,
-                y: 0,
-              }}
-              transition={{
-                duration: 0.6,
-              }}
-              viewport={{ once: true }}
-              className="rounded-[40px] bg-gradient-to-r from-cyan-500 via-blue-600 to-indigo-700 p-12 lg:p-16 text-center shadow-[0_0_80px_rgba(34,211,238,0.25)]"
-            >
-
-              <div className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-white/10 border border-white/20 text-white text-sm font-medium backdrop-blur-xl">
-
-                <MessageSquare size={18} />
-
-                Trusted SMS Provider
-
-              </div>
-
-              <h2 className="text-4xl lg:text-6xl font-black text-white leading-tight mt-8">
-
-                Ready To Grow
-                <span className="block text-cyan-200">
-                  Your Business?
-                </span>
-
-              </h2>
-
-              <p className="text-cyan-100 text-lg mt-6 max-w-2xl mx-auto leading-relaxed">
-
-                Start sending high-converting promotional SMS campaigns with
-                Bulk SMS Shop and engage customers instantly.
-
-              </p>
-
-              <div className="flex flex-wrap justify-center gap-5 mt-10">
-
-                <button className="bg-white text-blue-600 px-8 py-4 rounded-2xl font-bold hover:scale-105 transition-all duration-300 shadow-xl">
-                  Start Free Trial
-                </button>
-
-                <button className="border border-white/30 text-white px-8 py-4 rounded-2xl font-bold hover:bg-white/10 transition-all duration-300">
-                  Contact Sales
-                </button>
-
-              </div>
-
-            </motion.div>
-
-          </div>
-
-        </section> */}
 
             </div>
 

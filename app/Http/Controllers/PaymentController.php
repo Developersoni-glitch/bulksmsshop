@@ -178,10 +178,9 @@ class PaymentController extends Controller
                 'trace' => $e->getTraceAsString(),
             ]);
 
-            return response()->json([
-                'success' => false,
-                'message' => 'Unable to create account.',
-            ], 500);
+           return back()->withErrors([
+                    'message' => 'Unable to create account.'
+                ]);
         }
     }
 }

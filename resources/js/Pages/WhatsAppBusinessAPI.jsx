@@ -251,7 +251,7 @@ export default function WhatsAppBusinessAPI() {
                                 API Solutions
                             </h1>
 
-                            <p className="mt-8 max-w-2xl text-lg leading-8 text-gray-600">
+                            <p className="mt-6 max-w-2xl text-lg leading-8 text-gray-600 text-justify hyphens-auto">
                                 Automate customer communication with powerful
                                 WhatsApp Business API solutions for marketing,
                                 support, notifications, OTPs, and customer engagement.
@@ -323,7 +323,7 @@ export default function WhatsAppBusinessAPI() {
 
 
 
-                <section className="py-24 px-4">
+                <section className="pt-20 px-4">
                     <div className="max-w-7xl mx-auto">
 
                         <div className="text-center mb-16">
@@ -332,7 +332,7 @@ export default function WhatsAppBusinessAPI() {
                             </h2>
                         </div>
                         {/*
-                Use Cases Section */}
+                         Use Cases Section */}
                         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
 
                             {useCases.map((item, index) => (
@@ -356,7 +356,7 @@ export default function WhatsAppBusinessAPI() {
                 </section>
 
                 {/* why choose section */}
-                <section className="py-24 px-4 bg-gray-50">
+                <section className="pt-32 px-4 bg-gray-50">
                     <div className="max-w-7xl mx-auto">
 
                         <div className="text-center mb-16">
@@ -388,7 +388,7 @@ export default function WhatsAppBusinessAPI() {
 
 
 
-                <section className="py-24 px-4 bg-gray-50">
+                <section className="pt-32 px-4 bg-gray-50">
                     <div className="max-w-7xl mx-auto">
 
                         <div className="mb-16">
@@ -607,7 +607,7 @@ export default function WhatsAppBusinessAPI() {
                 </section>
 
 
-                <section className="py-24 px-4 bg-gray-50">
+                <section className="pb-24 px-4 bg-gray-50">
                     <div className="max-w-4xl mx-auto">
 
                         {/* Heading */}

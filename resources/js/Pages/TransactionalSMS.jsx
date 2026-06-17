@@ -251,14 +251,14 @@ const TransactionalSMS = () => {
                   </span>
                 </h1>
 
-                <p className="text-gray-600 text-lg leading-relaxed mt-2 max-w-2xl">
+                <p className="text-gray-500 text-lg leading-relaxed mt-2 max-w-2xl text-justify hyphens-auto">
 
                   Best Transactional SMS service in India. We are India’s leading and fast growing bulk SMS provider and aggregator.
                   Transactional SMS are usually informational message sent to already registered or subscribed customers/users.to share their details regarding info on bills, delivery, refund, order status etc.
 
                 </p>
 
-                <p className="text-gray-500 text-lg leading-relaxed mt-5">
+                <p className="text-gray-500 text-lg leading-relaxed mt-4 text-justify hyphens-auto">
                   It can be useful to retailers to maintain good relations with already existing clients on their products and services.
                   For schools, institutions, Transactional SMS can be used for sending alerts on admissions, results educational reminders, fees and important circulars on school updates.
 
@@ -266,7 +266,7 @@ const TransactionalSMS = () => {
 
 
 
-                <p className="text-gray-500 text-lg leading-relaxed mt-5">
+                <p className="text-gray-500 text-lg leading-relaxed mt-4 text-justify hyphens-auto">
                   Transactional SMS can be used for e-commerce alerts like cancellation, order delivery return, booking confirmation, returns etc.
                   Transactional SMS can be used for ticket confirmation status in railways, gas bookings air tickets doctor appointments events etc.
                   Transactional SMS can be used for financial alerts like credits, transfers, EMI updates salary transfers etc.
@@ -350,7 +350,7 @@ const TransactionalSMS = () => {
                  International SMS
                 </span>
               </h2>
-              <p className="text-gray-600 mt-3 max-w-8xl text-sm md:text-base mx-auto leading-relaxed pt-3">
+              <p className="text-gray-600 mt-3 max-w-6xl text-sm md:text-base mx-auto leading-relaxed pt-3 text-center ">
                 Transactional SMS are the SMSes which are sent to your specific customer (which have opted to recieve information) to pass on information necessary for using your product or services. As per the TRAI transactional Bulk SMS can only be by passed verifying the Pre-approval of message templates. These can be acknowledgement to the actions performed by a user on any app / website. Any online transaction, school information, banking updates or any informative message. Such messages are delivered to all users weather registered under TRAI DND list or not. These messages are supposed to work 24×7, and are supposed to be delivered instantly to confirm or validate certain transactions or registrations so are supposed to be delivered within seconds.
               </p>
             </div>

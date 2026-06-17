@@ -107,7 +107,7 @@ export default function LatestBlog() {
 
                     {/* Description */}
                     {blog.description && (
-                        <p className="text-gray-600 text-sm leading-relaxed line-clamp-3 mb-5">
+                        <p className="text-gray-600 text-sm leading-relaxed line-clamp-3 mb-5 text-justify hyphens-auto">
                               {truncateText(blog.description, 80)}
                         </p>
                     )}

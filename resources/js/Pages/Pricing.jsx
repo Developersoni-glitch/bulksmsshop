@@ -456,7 +456,7 @@ const Pricing=() => {
             <div className="bg-white overflow-hidden">
 
                 {/* HERO */}
-                <section className="relative overflow-hidden bg-white py-24 lg:py-32">
+                <section className="relative overflow-hidden bg-white py-20 ">
 
                     {/* BACKGROUND */}
                     <div className="absolute inset-0 overflow-hidden">
@@ -726,7 +726,7 @@ const Pricing=() => {
 
 
                 {/* Email PRICING */}
-                <section className="py-24 bg-white">
+                <section className="pb-24 bg-white">
 
                     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
@@ -849,7 +849,7 @@ const Pricing=() => {
                 </section>
 
                 {/* RCS */}
-                <section className="py-24 bg-white">
+                <section className="pb-20 bg-white">
 
                     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
@@ -943,7 +943,7 @@ const Pricing=() => {
 
 
                 {/* Whatsapp Marketing*/}
-                <section className="py-24 bg-white">
+                <section className="pb-24 bg-white">
 
                     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
@@ -1038,7 +1038,7 @@ const Pricing=() => {
 
 
                 {/* MISSED CALL NUMBER*/}
-                <section className="py-24 bg-white">
+                <section className="pb-24 bg-white">
 
                     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
@@ -1143,10 +1143,7 @@ const Pricing=() => {
                 loading={processing}
                 emailSent={emailSent}
                 emailVerified={emailVerified}
-            // verificationPassword={verificationPassword}
-            // setVerificationPassword={setVerificationPassword}
-            // sendVerification={sendVerification}
-            // verifyPassword={verifyPassword}
+          
             />
 
 
@@ -1161,12 +1158,7 @@ const Pricing=() => {
             />
 
 
-            {/* <AuthModal
-                open={authModal}
-                setOpen={setAuthModal}
-                tab={tab}
-                setTab={setTab}
-            /> */}
+   
         </PageLayout>
     );
 };
