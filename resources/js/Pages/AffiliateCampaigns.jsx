@@ -24,7 +24,7 @@ const features=[
     },
     {
         icon: <BadgeDollarSign size={24} />,
-        title: "Performance Based Earnings",
+        title: "Performance Earnings",
         content:
             "Earn through CPA, CPL, revenue sharing, and conversion-based affiliate campaign models with optimized targeting.",
     },
@@ -42,7 +42,7 @@ const features=[
     },
     {
         icon: <Megaphone size={24} />,
-        title: "Multi Channel Promotion",
+        title: "Channel Marketing",
         content:
             "Promote campaigns across SMS, email, social media, WhatsApp, websites, and digital advertising platforms.",
     },
@@ -60,7 +60,7 @@ const features=[
     },
     {
         icon: <CheckCircle2 size={24} />,
-        title: "Trusted Campaign Solutions",
+        title: "Campaign Solutions",
         content:
             "Reliable affiliate campaign management solutions trusted by businesses, marketers, and agencies.",
     },
@@ -188,7 +188,7 @@ export default function AffiliateCampaigns() {
                                 </span>
                             </h1>
 
-                            <p className="mt-8 max-w-2xl text-lg leading-8 text-gray-600">
+                            <p className="mt-6 max-w-2xl text-lg leading-8 text-gray-600 text-justify hyphens-auto">
                                 Powerful affiliate campaign solutions designed
                                 to boost traffic, generate leads, increase
                                 conversions, and maximize business growth
@@ -196,7 +196,7 @@ export default function AffiliateCampaigns() {
                             </p>
 
                             {/* BUTTONS */}
-                            <div className="mt-10 flex flex-wrap gap-4">
+                            <div className="mt-6 flex flex-wrap gap-4">
 
                                 <Link
                                     href="/contact-us"
@@ -205,51 +205,11 @@ export default function AffiliateCampaigns() {
                                     Get Started
                                 </Link>
 
-                                {/* <a
-                                    href="/schedule-a-demo"
-                                    className="rounded-2xl border border-black/10 bg-white px-8 py-4 font-semibold text-gray-800 transition-all duration-300 hover:border-cyan-500 hover:text-cyan-600"
-                                >
-                                    Schedule Demo
-                                </a> */}
+                      
 
                             </div>
 
-                            {/* STATS */}
-                            {/* <div className="mt-14 grid grid-cols-2 gap-6 md:grid-cols-4">
-
-                                <div>
-                                    <Counter end={500} suffix="+" />
-
-                                    <p className="mt-2 text-sm text-gray-600">
-                                        Campaigns
-                                    </p>
-                                </div>
-
-                                <div>
-                                    <Counter end={50} suffix="K+" />
-
-                                    <p className="mt-2 text-sm text-gray-600">
-                                        Leads Generated
-                                    </p>
-                                </div>
-
-                                <div>
-                                    <Counter end={99} suffix="%" />
-
-                                    <p className="mt-2 text-sm text-gray-600">
-                                        Success Rate
-                                    </p>
-                                </div>
-
-                                <div>
-                                    <Counter end={24} suffix="/7" />
-
-                                    <p className="mt-2 text-sm text-gray-600">
-                                        Support
-                                    </p>
-                                </div>
-
-                            </div> */}
+                           
 
                         </motion.div>
 
@@ -327,9 +287,9 @@ export default function AffiliateCampaigns() {
                                 </span>
                             </h2>
 
-                            <p className="mx-auto mt-6 max-w-3xl text-lg leading-8 text-gray-600">
+                            <p className="mx-auto mt-3 max-w-xl text-lg leading-8 text-gray-600">
                                 Advanced affiliate marketing solutions designed
-                                for brands, agencies, startups, and enterprises.
+                                for brands, agencies, startups & enterprises.
                             </p>
 
                         </div>
@@ -361,12 +321,12 @@ export default function AffiliateCampaigns() {
                                     </div>
 
                                     {/* TITLE */}
-                                    <h3 className="relative z-10 mt-6 text-2xl font-bold">
+                                    <h3 className="relative z-10 mt-6 text-xl font-bold">
                                         {item.title}
                                     </h3>
 
                                     {/* TEXT */}
-                                    <p className="relative z-10 mt-4 text-[15px] leading-7 text-gray-600">
+                                    <p className="relative z-10 mt-2 text-[15px] leading-7 text-gray-600">
                                         {item.content}
                                     </p>
 
@@ -395,7 +355,7 @@ export default function AffiliateCampaigns() {
                                         </span>
                                     </h2>
 
-                                    <p className="mt-6 text-lg leading-8 text-gray-600">
+                                    <p className="mt-2 text-lg leading-8 text-gray-600 text-justify hyphens-auto">
                                         Reach new audiences, increase customer
                                         engagement, and scale your business
                                         through high-performance affiliate
@@ -417,7 +377,7 @@ export default function AffiliateCampaigns() {
                                             Smart Targeting
                                         </h3>
 
-                                        <p className="mt-2 text-gray-600">
+                                        <p className="mt-2 text-gray-600 text-justify hyphens-auto">
                                             Reach the right audience with
                                             precision campaign targeting.
                                         </p>
@@ -435,7 +395,7 @@ export default function AffiliateCampaigns() {
                                             Higher ROI
                                         </h3>
 
-                                        <p className="mt-2 text-gray-600">
+                                        <p className="mt-2 text-gray-600 text-justify hyphens-auto">
                                             Increase conversions and maximize
                                             campaign profitability.
                                         </p>

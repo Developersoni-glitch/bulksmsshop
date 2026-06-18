@@ -173,45 +173,20 @@ export default function TollFreeNumber() {
                                 </span>
                             </h1>
 
-                            <p className="text-gray-600 text-lg leading-relaxed mt-4 max-w-2xl">
+                            <p className="text-gray-600 text-lg leading-relaxed mt-2 max-w-2xl text-justify hyphens-auto">
                                 We at bulk SMS shop provides best Toll free number services. Toll free number service is provided to enhance business. This service allows customers to contact your business for free.
 
 
                             </p>
 
-                            <p className="text-gray-600 text-lg leading-relaxed mt-3 max-w-2xl">
+                            <p className="text-gray-600 text-lg leading-relaxed mt-3 max-w-2xl text-justify hyphens-auto">
                                 A toll free number is a telephone number that does not cost the person making the call. The recipient of the call usually a business or customer care pays for the call received.it is beneficial for long distance call as customers can reach to a business that are not in their local area or nearby.
 
 
                             </p>
 
 
-                            {/* <div className="mt-5">
-        <h3 className="font-bold text-xl text-gray-900 mb-3">
-            We Provide:
-        </h3>
-
-        <ul className="grid sm:grid-cols-2 gap-3 font-medium leading-relaxed text-gray-500">
-            <li>✓ Premium 1800 Numbers</li>
-            <li>✓ Flexible Plans</li>
-            <li>✓ Quick Setup</li>
-            <li>✓ HD Call Quality</li>
-            <li>✓ Dedicated Support</li>
-            <li>✓ Call Tracking</li>
-            <li>✓ Multi-Level IVR Systems</li>
-            <li>✓ Real-Time Call Routing</li>
-        </ul>
-    </div>
-
-    <p className="text-gray-500 text-lg leading-relaxed mt-5">
-       At bulk SMS shop we provide you intelligent network with easy to remember series to the enterprises.
-       You can use our Toll free number service to enhance your customers free number service to enhance your customer service by always staying in touch with them. It helps businesses to maximize the call volume, drive better sales and improve retention rate.
-    </p>
-
-    <p className="text-gray-500 text-lg leading-relaxed mt-3">
-      Toll Free Number are numbers start from 1800-0000-000 , this number is being used as same for all India and no prefix is required, this number is a complete office automation tool , as this number is cost free for those who are dialing this, this number is having an option of call forwarding to multiple operators in real times, as this number is integrated with pri-lines which are high bandwidth lines, toll free number as is free of cost so the queries are high so as the response comes on sales, this toll free solution is best for all type of businesses, as we see these numbers are majorly used for real estate companies / marketing agencies / shopping portals / placement agencies etc who are looking for high number of responses per day. We provide best solutions with best price for your requirements, for more info call us now.
-    </p> */}
-
+                      
 
                         </motion.div>
 
@@ -299,7 +274,7 @@ export default function TollFreeNumber() {
                                 </span>
                             </h2>
 
-                            <p className="text-gray-600 text-lg leading-relaxed mt-8">
+                            <p className="text-gray-600 text-lg leading-relaxed mt-4 text-justify hyphens-auto">
                                 Our cloud-based Toll Free Number services help businesses
                                 provide better customer support, improve trust and manage
                                 communication professionally.
@@ -385,9 +360,9 @@ export default function TollFreeNumber() {
                             <span className="text-blue-600">  Toll Free Numbers</span>
                         </h2>
 
-                        <p className="mt-6 text-lg text-gray-600 max-w-3xl mx-auto">
+                        <p className="mt-3 text-lg text-gray-600 max-w-2xl mx-auto ">
                             Enhance customer communication with intelligent toll free
-                            solutions designed for businesses of all sizes.
+                            solutions <br/> Designed for Businesses of all sizes.
                         </p>
                     </div>
 
@@ -441,17 +416,17 @@ export default function TollFreeNumber() {
 
 
                         <p className="text-gray-600 leading-8 mb-6">
-                            At bulk SMS shop we provide you intelligent network with easy to remember series to the enterprises.
+                            At Bulk SMS shop we provide you intelligent network with easy to remember series to the enterprises.
 
 
                         </p>
 
-                        <p className="text-gray-600 leading-8 mb-6">
+                        <p className="text-gray-600 leading-8 mb-6 text-justify hyphens-auto">
                             Our Toll-Free Number service helps businesses strengthen customer support by ensuring seamless and cost-free communication for their customers. It enables organizations to handle higher call volumes efficiently, increase sales opportunities, enhance customer satisfaction, and improve customer retention.
 
                         </p>
 
-                        <p className="text-gray-600 leading-8">
+                        <p className="text-gray-600 leading-8 text-justify hyphens-auto">
                             Toll Free Number are numbers start from 1800, this number is being used as same for all India and no prefix is required, this number is a complete office automation tool , as this number is cost free for those who are dialing this, this number is having an option of call forwarding to multiple operators in real times, as this number is integrated with pri-lines which are high bandwidth lines, toll free number as is free of cost so the queries are high so as the response comes on sales, this toll free solution is best for all type of businesses, as we see these numbers are majorly used for real estate companies / marketing agencies / shopping portals / placement agencies etc who are looking for high number of responses per day. We provide best solutions with best price for your requirements, for more info call us now.
                         </p>
 

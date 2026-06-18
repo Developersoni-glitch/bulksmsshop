@@ -53,7 +53,7 @@ const DltGuideline=() => {
                                 </span>
                             </h1>
 
-                            <p className="mt-6 text-lg text-gray-600 leading-8 max-w-2xl">
+                            <p className="mt-2 text-lg text-gray-600 leading-8 max-w-2xl text-justify hyphens-auto">
                                 Telecom Regulatory Authority of India (TRAI) introduced DLT
                                 regulations to reduce spam, fraudulent communication and
                                 improve customer privacy using Distributed Ledger Technology.
@@ -106,20 +106,20 @@ const DltGuideline=() => {
                     <div className="grid lg:grid-cols-2 gap-8">
 
                         <div className="bg-white border border-gray-100 rounded-3xl p-8 shadow-sm">
-                            <h3 className="text-2xl font-bold text-gray-900 mb-4">
+                            <h3 className="text-3xl font-bold text-gray-900 mb-4">
                                 Why DLT Was Introduced
                             </h3>
 
-                            <p className="text-gray-600 leading-8">
+                            <p className="text-gray-600 leading-8 text-justify hyphens-auto text-lg">
                                 TRAI introduced the Telecom Commercial Communications
                                 Customer Preference Regulations (TCCCPR 2018) to eliminate
                                 spam messages, reduce fraud and create a transparent
                                 communication ecosystem for businesses and consumers.
                             </p>
 
-                            <ul className="mt-6 space-y-3">
+                            <ul className="mt-6 space-y-3 text-lg">
                                 <li className="flex items-center gap-3 text-gray-700">
-                                    <FaCheckCircle className="text-green-500" />
+                                    <FaCheckCircle className="text-green-500 " />
                                     Prevent spam communications
                                 </li>
 
@@ -136,14 +136,14 @@ const DltGuideline=() => {
                         </div>
 
                         <div className="bg-gradient-to-br from-blue-600 to-cyan-500 rounded-3xl p-8 text-white">
-                            <h3 className="text-2xl font-bold mb-4">
+                            <h3 className="text-3xl font-bold mb-4">
                                 DLT Registration Includes
                             </h3>
 
                             <div className="space-y-5">
 
-                                <div className="bg-white/10 rounded-2xl p-4">
-                                    <h4 className="font-semibold">
+                                <div className="bg-white/10 rounded-2xl p-4 text-lg">
+                                    <h4 className="font-semibold text-lg">
                                         Entity Registration
                                     </h4>
                                     <p className="text-blue-100 mt-2">
@@ -152,7 +152,7 @@ const DltGuideline=() => {
                                 </div>
 
                                 <div className="bg-white/10 rounded-2xl p-4">
-                                    <h4 className="font-semibold">
+                                    <h4 className="font-semibold text-lg">
                                         Header Registration
                                     </h4>
                                     <p className="text-blue-100 mt-2">
@@ -161,7 +161,7 @@ const DltGuideline=() => {
                                 </div>
 
                                 <div className="bg-white/10 rounded-2xl p-4">
-                                    <h4 className="font-semibold">
+                                    <h4 className="font-semibold text-lg">
                                         Template Registration
                                     </h4>
                                     <p className="text-blue-100 mt-2">
@@ -193,14 +193,14 @@ const DltGuideline=() => {
                         </span>
                     </h3>
 
-                    <p className="mt-4 text-gray-600 max-w-3xl mx-auto leading-7">
+                    <p className="mt-4 text-gray-600 max-w-3xl mx-auto leading-7 text-lg">
                         TRAI permits major telecom operators in India to provide DLT (Distributed Ledger Technology) platforms.
                         You can register on any of the below platforms. <b>STPL, Airtel, and Jio are recommended</b> for faster approval.
                     </p>
                 </div>
 
                 {/* Cards */}
-                <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 text-md">
 
                     {[
                         { name: "Jio", link: "https://trueconnect.jio.com/#/", recommended: true },
@@ -232,7 +232,7 @@ const DltGuideline=() => {
                             </h4>
 
                             {/* Description */}
-                            <p className="mt-3 text-gray-600 leading-7">
+                            <p className="mt-3 text-gray-600 leading-7 text-justify hyphens-auto">
                                 Register your DLT account on <b>{op.name}</b> platform and complete TRAI compliance.
                             </p>
 
@@ -291,7 +291,7 @@ const DltGuideline=() => {
                                     {item.title}
                                 </h3>
 
-                                <p className="mt-4 text-gray-600 leading-7">
+                                <p className="mt-2 text-gray-600 leading-7 text-justify hyphens-auto">
                                     {item.desc}
                                 </p>
                             </div>

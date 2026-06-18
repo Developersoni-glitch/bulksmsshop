@@ -517,12 +517,12 @@ export default function WhatsAppBusinessAPI() {
                                     </div>
 
                                     {/* TITLE */}
-                                    <h3 className="relative z-10 mt-6 text-2xl font-bold">
+                                    <h3 className="relative z-10 mt-6 text-xl font-bold">
                                         {item.title}
                                     </h3>
 
                                     {/* CONTENT */}
-                                    <p className="relative z-10 mt-4 text-[15px] leading-7 text-gray-600">
+                                    <p className="relative z-10 mt-1 text-[15px] leading-7 text-gray-600 text-justify hyphens-auto">
                                         {item.content}
                                     </p>
 

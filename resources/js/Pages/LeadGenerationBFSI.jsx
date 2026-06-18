@@ -189,7 +189,7 @@ export default function LeadGenerationBFSI() {
 
                             </h1>
 
-                            <p className="mt-8 max-w-2xl text-lg leading-8 text-gray-600">
+                            <p className="mt-4 max-w-2xl text-lg leading-8 text-gray-600 text-justify hyphens-auto">
                                 Gage your business to new heights through end to end lead generation.Get high quality leads and increase your business eligibility.
                                 At bulk sms shop we keep in mind your need, interests for BFSI (banking financial services and insurance solutions) digitally for best results.
                             </p>
@@ -309,12 +309,12 @@ export default function LeadGenerationBFSI() {
                                     </div>
 
                                     {/* TITLE */}
-                                    <h3 className="relative z-10 mt-6 text-2xl font-bold">
+                                    <h3 className="relative z-10 mt-6 text-xl font-bold">
                                         {item.title}
                                     </h3>
 
                                     {/* TEXT */}
-                                    <p className="relative z-10 mt-4 text-[15px] leading-7 text-gray-600">
+                                    <p className="relative z-10 mt-2 text-[15px] leading-7 text-gray-600 ">
                                         {item.content}
                                     </p>
 
@@ -337,23 +337,20 @@ export default function LeadGenerationBFSI() {
                                         </span>
                                     </h2>
 
-                                    <p className="mt-8 text-lg leading-8 text-gray-600 ">
-                                        We ensure lead quality feedback through affiliated campaigns. Our team with your team together set metrics and standard based on agreed level of leads through right approach. At bulk sms shop we are skilled in working on organizations that sells b2b products & services.
+                                    <p className="mt-4 text-lg leading-8 text-gray-600 ">
+                                        We ensure lead quality feedback through affiliated campaigns. Our team with your team together set metrics and standard based on agreed level of leads through right approach. At bulk sms shop we are skilled in working on organizations that sells B2B products & services.
 
-                                        We generate leads through CPA/ CPL and drive web traffic
-
-                                        Cost per acquisition: in affiliate marketing the lead action can be making a purchase, getting a quote, watching a video or filling out a form.
-
-
-                                    </p>
-
-                                    <p className="mt-3 text-lg leading-8 text-gray-600">
-                                        CPA is a financial metric used to measure the revenue impact of a marketing campaign.
+                                        We generate leads through CPA/ CPL and drive web traffic Cost per acquisition: in affiliate marketing the lead action can be making a purchase, getting a quote, watching a video or filling out a form.
+                                         CPA is a financial metric used to measure the revenue impact of a marketing campaign.
 
                                         Ad network will give customer the option of choosing between cpa/cpc(cost per click),
 
                                         Most of the time CPA is preferred by marketers as in this you are paying for a direct result.
+
+
                                     </p>
+
+        
 
                                 </div>
 
@@ -381,7 +378,7 @@ export default function LeadGenerationBFSI() {
                                         </span>
                                     </h2>
 
-                                    <p className="mt-6 text-lg leading-8 text-gray-600">
+                                    <p className="mt-3 text-lg leading-8 text-gray-600">
                                         Scale your financial campaigns with
                                         high-quality customer acquisition,
                                         verified lead generation, and
@@ -399,7 +396,7 @@ export default function LeadGenerationBFSI() {
                                             Banking Leads
                                         </h3>
 
-                                        <p className="mt-2 text-gray-600">
+                                        <p className="mt-1 text-gray-600">
                                             Loan, credit card, and savings account campaigns.
                                         </p>
                                     </div>

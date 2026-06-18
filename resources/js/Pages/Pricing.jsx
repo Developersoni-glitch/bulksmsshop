@@ -280,7 +280,7 @@ const missedCall=[
 ];
 
 
-const Pricing=() => {
+const Pricing=({ razorpayKey }) => {
     const [activeTab, setActiveTab]=useState("email");
     const [showModal, setShowModal]=useState(false);
 
@@ -379,7 +379,8 @@ const Pricing=() => {
             const amount=Number(selectedPlan?.total??0);
 
             const options={
-                key: import.meta.env.VITE_RAZORPAY_KEY,
+                key: razorpayKey,
+                // key: import.meta.env.VITE_RAZORPAY_KEY,
                 amount: amount*100,
                 currency: "INR",
 
@@ -552,7 +553,7 @@ const Pricing=() => {
 
                                 </h1>
 
-                                <p className="text-gray-600 text-lg leading-relaxed mt-8 max-w-2xl">
+                                <p className="text-gray-500 text-lg leading-relaxed mt-1 max-w-2xl">
 
                                     Choose affordable Promotional SMS, Transactional SMS,
                                     Voice Calls and enterprise communication solutions
@@ -560,7 +561,7 @@ const Pricing=() => {
 
                                 </p>
 
-                                <p className="text-gray-500 text-lg leading-relaxed mt-5">
+                                <p className="text-gray-500 text-lg leading-relaxed mt-3">
 
                                     High delivery success, instant activation,
                                     DLT compliance and enterprise-grade infrastructure.

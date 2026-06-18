@@ -7,6 +7,7 @@ use App\Http\Controllers\Admin\CustomerController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\OrderController;
 use App\Http\Controllers\Admin\SettingController;
+use App\Http\Controllers\Admin\BlogCategoryController;
 use App\Http\Controllers\Auth\OtpVerificationController;
 use App\Http\Controllers\Customer\BillingController;
 use App\Http\Controllers\Customer\DashboardController as CustomerDashboard;
@@ -46,7 +47,11 @@ Route::get('/affiliate-campaigns', fn () => Inertia::render('AffiliateCampaigns'
 Route::get('/smtp-mail', fn () => Inertia::render('SmtpMailSolution'));
 Route::get('/whatsapp-business-api', fn () => Inertia::render('WhatsAppBusinessAPI'));
 Route::get('/qrcodes', fn () => Inertia::render('QrCodes'));
-Route::get('/pricing', fn () => Inertia::render('Pricing'));
+Route::get('/pricing', function () {
+    return Inertia::render('Pricing', [
+        'razorpayKey' => config('razorpay.key')
+    ]);
+});
 Route::get('/payment', fn () => Inertia::render('Payment'));
 Route::get('/integrations', fn () => Inertia::render('Integrations'));
 
@@ -129,12 +134,26 @@ Route::prefix('admin')->group(function () {
         Route::get('/customers', [CustomerController::class, 'customers'])
             ->name('admin.customers');
 
-        Route::get('/contact-form', [ContactFormController::class, 'ContactForm'])
-            ->name('admin.contact-form');
+                Route::get('/contact-form', [ContactFormController::class, 'ContactForm'])
+                    ->name('admin.contact-form');
 
+            // Blog Category Routes
+            Route::get('/blog/categories', [BlogCategoryController::class, 'index'])->name('admin.blog.categories');
+            Route::post('/blog/categories', [BlogCategoryController::class, 'store'])->name('admin.blog.categories');
+
+
+            // Route::get('/blog/categories/create', [BlogCategoryController::class, 'create'])->name('admin.blog.categories.create');
+
+            Route::put('/blog/categories/{id}', [BlogCategoryController::class, 'update'])->name('admin.blog.categories.update');
+            Route::get('/blog/categories/{id}/edit', [BlogCategoryController::class, 'edit'])->name('admin.blog.categories.edit');
+
+            Route::delete('/blog/categories/{id}', [BlogCategoryController::class, 'destroy'])->name('admin.blog.categories.destroy');
+          
+            //Profile route
         Route::post('/profile/update', [AdminAuthController::class, 'updateProfile'])
             ->name('admin.profile.update');
 
+            // Website Setting routes
         Route::get('/settings/website', [SettingController::class, 'websiteSetting'])
             ->name('settings.website');
 
@@ -154,8 +173,16 @@ Route::prefix('admin')->group(function () {
             Route::get('/settings/seo', [SettingController::class, 'seo'])
         ->name('settings.seo');
 
-    Route::post('/settings/seo', [SettingController::class, 'updateSeo'])
-        ->name('settings.seo.update');
+            Route::post('/settings/seo', [SettingController::class, 'updateSeo'])
+                ->name('settings.seo.update');
+
+
+      // Payment Settings Page 
+          Route::get('/settings/payment', [SettingController::class, 'paymentSetting'])
+        ->name('payment.settings');
+
+         Route::post('/settings/payment', [SettingController::class, 'paymentUpdate'])
+          ->name('payment.update');
     });
 
 });

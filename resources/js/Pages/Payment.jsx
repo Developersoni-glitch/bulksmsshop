@@ -281,14 +281,14 @@ const Payment=() => {
                                     Why Choose Our Payment System
                                 </div>
 
-                                <h2 className="text-4xl lg:text-5xl font-black text-gray-900 leading-tight mt-6">
+                                <h2 className="text-4xl lg:text-5xl font-black text-gray-900 leading-tight mt-2">
                                     Smart & Secure
                                     <span className="block text-blue-600">
                                         Payment Platform
                                     </span>
                                 </h2>
 
-                                <p className="text-gray-600 text-lg leading-relaxed mt-8">
+                                <p className="text-gray-600 text-lg leading-relaxed mt-4 text-justify hyphens-auto">
                                     Our secure payment platform allows businesses to
                                     activate Bulk SMS, Voice Call and WhatsApp API
                                     services instantly with safe online transactions.

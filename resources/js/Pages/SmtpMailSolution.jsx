@@ -186,7 +186,7 @@ export default function SmtpMailSolution() {
                                 SMTP Mail
                             </h1>
 
-                            <p className="mt-6 max-w-2xl text-lg leading-8 text-gray-600">
+                            <p className="mt-4 max-w-2xl text-lg leading-8 text-gray-600 text-justify hyphens-auto">
                                 The simple mail transfer protocol
 
                                 Is used for mail transmission. Mail servers and other message transfer agents use SMTP service to send and receive mail messages.
@@ -194,7 +194,7 @@ export default function SmtpMailSolution() {
 
                             </p>
 
-                            <p className="mt-4 max-w-2xl text-lg leading-8 text-gray-600">
+                            <p className="mt-2 max-w-2xl text-lg leading-8 text-gray-600 text-justify hyphens-auto">
                                 E-mail delivery reach more customers instantly with our high deliverability.
 
                                 You can get your username & password in minutes. No complicated configurations.
@@ -315,12 +315,12 @@ export default function SmtpMailSolution() {
                                     </div>
 
                                     {/* TITLE */}
-                                    <h3 className="relative z-10 mt-6 text-2xl font-bold">
+                                    <h3 className="relative z-10 mt-6 text-xl font-bold">
                                         {item.title}
                                     </h3>
 
                                     {/* CONTENT */}
-                                    <p className="relative z-10 mt-4 text-[15px] leading-7 text-gray-600">
+                                    <p className="relative z-10 mt-2 text-[15px] leading-7 text-gray-600 text-justify hyphens-auto">
                                         {item.content}
                                     </p>
 
@@ -342,21 +342,18 @@ export default function SmtpMailSolution() {
 
                             <div className="max-w-7xl">
 
-
-
-
-                                <p className="mt-8 text-lg leading-8 text-gray-600">
+                                <p className="mt-8 text-lg leading-8 text-gray-600 text-justify hyphens-auto">
                                     Get sure your email always gets delivered. We make sure prevent delivery of spam messages, understands bounce messages. Use your dedicated ip address to increase your sender reputation.
                                 </p>
 
 
-                                <p className="mt-5 text-lg leading-8 text-gray-600">
+                                <p className="mt-5 text-lg leading-8 text-gray-600 text-justify hyphens-auto">
                                     Our smtp services send your emails using secured connections. You can check all the reports on your own computer. Integrate your existing subscriber data seamlessly into our services. Save your valuable time and effort and start sending out campaigns in no time with smtp services at Bulk SMS shop.
 
                                     Integrate & start sending instantly. No complicated configuration / setting. Our smart hosting offers outbound filtering. Get real time statistics, analytics and logs.
                                 </p>
 
-                                <p className="mt-5 text-lg leading-8 text-gray-600">
+                                <p className="mt-5 text-lg leading-8 text-gray-600 text-justify hyphens-auto">
                                     Trust us and grow your e-mail programmer with safe data. We have expertise to optimize your programmer, troubleshoot and resolve issues. Drive useful outcomes. Leveraging automation to get maximum outcome
 
                                     From an e-mail market campaigns.

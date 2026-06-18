@@ -217,7 +217,7 @@ export default function InternationalSMS() {
                                 </span>
                             </h1>
 
-                            <p className="text-gray-600 text-lg leading-relaxed mt-8 max-w-2xl">
+                            <p className="text-gray-600 text-lg leading-relaxed mt-3 max-w-2xl">
                                 International SMS is the best way to send and receive instant , reliable communication from your overseas clients.
                                 We send International SMS to countries world wide. SMS knows no bound and neither should you. International SMS and global reach using dedicated number and alpha tags on time and secured.
                             </p>
@@ -329,7 +329,7 @@ export default function InternationalSMS() {
                                     {item.title}
                                 </h3>
 
-                                <p className="text-gray-600 mt-4 leading-relaxed">
+                                <p className="text-gray-600 mt-4 leading-relaxed ">
                                     {item.desc}
                                 </p>
 

@@ -205,14 +205,14 @@ export default function VoiceCall() {
                                 Services
                             </h1>
 
-                            <p className="text-gray-600 text-lg leading-relaxed mt-8 max-w-2xl">
+                            <p className="text-gray-500 text-lg leading-relaxed mt-8 max-w-2xl text-justify hyphens-auto">
                                 Our Voice Call solutions help businesses deliver automated
                                 voice communication, promotional campaigns, customer alerts,
                                 OTP calls and IVR based interaction using advanced cloud
                                 telephony infrastructure.
                             </p>
 
-                            <p className="text-gray-500 text-lg leading-relaxed mt-5">
+                            <p className="text-gray-500 text-lg leading-relaxed mt-3 text-justify hyphens-auto">
                                 Improve customer engagement with scalable and secure voice
                                 broadcasting technology designed for enterprises, startups
                                 and growing businesses.
@@ -257,7 +257,7 @@ export default function VoiceCall() {
                                                     {item.title}
                                                 </h4>
 
-                                                <p className="text-gray-500 text-sm">
+                                                <p className="text-gray-500 text-sm ">
                                                     {item.desc}
                                                 </p>
                                             </div>
@@ -280,7 +280,7 @@ export default function VoiceCall() {
 
 
             {/* ABOUT */}
-            <section className="py-24 bg-white">
+            <section className="py-16 bg-white">
 
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <div className="inline-flex items-center gap-2 bg-blue-50 border border-blue-100 px-5 py-2 rounded-full text-blue-700 text-sm font-semibold mb-6">
@@ -294,7 +294,7 @@ export default function VoiceCall() {
                         </span>
                     </h2>
 
-                    <p className="text-gray-600 text-lg leading-relaxed mt-3">
+                    <p className="text-gray-600 text-lg leading-relaxed mt-3 text-justify hyphens-auto">
                         Voice Calls are also known as Outbound Dialing (OBD), these are the system made dialing process. This system automatically dials call to a list of mobile users provided by the user. OBD transmited the pre-recorded audio messages in automated manner using telephony based voice calls. One can even transmit the voice in different languages using prerecorded audio message. OBD Campaign can be managed with a redialer facity for the one who is not picking up the call, one can even shedule the voice as per date and time.
 
                     </p>
@@ -308,9 +308,6 @@ export default function VoiceCall() {
                             transition={{ duration: 0.6 }}
                             viewport={{ once: true }}
                         >
-
-
-
 
 
                             <div className="space-y-5 mt-10">
@@ -368,7 +365,7 @@ export default function VoiceCall() {
                                         {item.title}
                                     </h3>
 
-                                    <p className="text-gray-600 leading-relaxed flex-1">
+                                    <p className="text-gray-600 leading-relaxed flex-1 ">
                                         {item.desc}
                                     </p>
 

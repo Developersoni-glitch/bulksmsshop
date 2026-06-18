@@ -100,10 +100,37 @@ export default function Breadcrumb() {
 
     const paths=url.split("?")[0].split("/").filter(Boolean);
 
-    const format=(t) =>
-        t.replace(/-/g, " ")
-            .replace(/_/g, " ")
-            .replace(/\b\w/g, (l) => l.toUpperCase());
+    const format = (t) => {
+    const specialWords = [ "rcs",
+        "sms",
+        "otp",
+        "api",
+        "ai",
+        "bfsi",
+        "cpa",
+        "cpl",
+        'qr','smtp'];
+
+    return t
+        .replace(/-/g, " ")
+        .replace(/_/g, " ")
+        .split(" ")
+        .map((word) => {
+            if (specialWords.includes(word.toLowerCase())) {
+                return word.toUpperCase();
+            }
+
+            return word.charAt(0).toUpperCase() + word.slice(1);
+        })
+        .join(" ");
+};
+      
+
+
+    // const format=(t) =>
+    //     t.replace(/-/g, " ")
+    //         .replace(/_/g, " ")
+    //         .replace(/\b\w/g, (l) => l.toUpperCase());
 
     return (
         <nav className="w-full  py-3 sticky top-0 z-5">

@@ -34,6 +34,8 @@ class AppServiceProvider extends ServiceProvider
         if (\Schema::hasTable('settings')) {
 
         config([
+               // ================= MAIL CONFIG =================
+               
             'mail.default' => SettingService::get('mail_mailer', 'smtp'),
 
             'mail.mailers.smtp.host' =>
@@ -56,7 +58,11 @@ class AppServiceProvider extends ServiceProvider
 
             'mail.from.name' =>
                 SettingService::get('mail_from_name'),
-        ]);
+
+            // ================= RAZORPAY CONFIG =================
+            'razorpay.key' => SettingService::get('razorpay_key'),
+            'razorpay.secret' => SettingService::get('razorpay_secret'),
+            ]);
     }
 
  

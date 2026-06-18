@@ -235,7 +235,7 @@ export default function About() {
                                 </span>
                             </h1>
 
-                            <p className="text-gray-600 text-lg leading-relaxed mt-8 max-w-2xl">
+                            <p className="text-gray-500 text-lg leading-relaxed mt-8 max-w-2xl text-justify">
                                 Connection and Relation is the key to customer
                                 acquisition. Want to build a network but worried
                                 about budget constraints? Bulk SMS Shop offers
@@ -244,7 +244,7 @@ export default function About() {
                                 customers.
                             </p>
 
-                            <p className="text-gray-500 text-lg leading-relaxed mt-5">
+                            <p className="text-gray-500 text-lg leading-relaxed mt-5 text-justify">
                                 Digital times call for digital solutions. Hence,
                                 we step in to provide your business with the
                                 necessary digital solutions that will help your
@@ -256,7 +256,7 @@ export default function About() {
                                 might miss.
                             </p>
 
-                            <p className="text-gray-500 text-lg leading-relaxed mt-5">
+                            <p className="text-gray-500 text-lg leading-relaxed mt-5 text-justify">
                                 Our marketing solutions have enabled our clients
                                 to acquire new customers. Transparency and
                                 adherence to government policy makes us stand
@@ -402,12 +402,12 @@ export default function About() {
                                 <Target size={38} strokeWidth={2.5} />
                             </div>
 
-                            <h3 className="text-3xl font-black text-gray-900 mb-5">
+                            <h3 className="text-3xl font-black text-gray-900 mb-3">
                                 Our Mission
                             </h3>
 
-                            <p className="text-gray-600 leading-8 text-[17px]">
-                                Our mission is to deliver our bulk sms and other services to as many corporate and individuals in our country with the strong service backend. Our eye is not in becoming No.1 in the industry but to manage and serve with our best to all of our users which are currently taking services from us. Our practice is to follow all of our accounts by taking regular feedback about the satisfaction of our service. Even after having the strong backend we have the clause of money refund in case of any user is facing any problem due to any downtime from our end. Our team is really working hard to achieve our mission with all of your support.
+                            <p className="text-gray-600 leading-8 text-[17px] text-justify hyphens-auto">
+                                Our Mission is to Deliver our Bulk SMS and other services to as many corporate and individuals in our country with the strong service backend. Our eye is not in becoming No.1 in the industry but to manage and serve with our best to all of our users which are currently taking services from us. Our practice is to follow all of our accounts by taking regular feedback about the satisfaction of our service. Even after having the strong backend we have the clause of money refund in case of any user is facing any problem due to any downtime from our end. Our team is really working hard to achieve our mission with all of your support.
                             </p>
                         </div>
 
@@ -417,30 +417,14 @@ export default function About() {
                                 <Rocket size={38} strokeWidth={2.5} />
                             </div>
 
-                            <h3 className="text-3xl font-black text-gray-900 mb-5">
+                            <h3 className="text-3xl font-black text-gray-900 mb-3">
                                 Our Vision
                             </h3>
 
-                            <p className="mb-3 text-gray-600 leading-8 text-[17px]">
-                                Our Group of Companies are having a single vision in the industry to "Deliver the Best Of Our Services" which always helps in a regular growth in business.
-                            </p>
+                            <p className="text-gray-600 leading-8 text-[17px] text-justify hyphens-auto">
+                                To Become a Trusted Global communication technology partner by empowering businesses with innovative, reliable and result-driven messaging solutions.
+                                 We envision a future where organizations of every size can connect with their customers instantly, seamlessly and effectively through advanced communication channels. By continuously embracing innovation, maintaining transparency and delivering exceptional customer experiences, we strive to help businesses grow, build stronger relationships and achieve sustainable success in the digital world.                            </p>
 
-                            <ul className="space-y-4 text-gray-600 text-[17px]">
-                                <li className="flex gap-3">
-                                    <span className="mt-2 h-3 w-3 rounded-full bg-gradient-to-r from-cyan-500 to-blue-600 shrink-0"></span>
-                                    <span>We've been supporting WordPress since the beginning.</span>
-                                </li>
-
-                                <li className="flex gap-3">
-                                    <span className="mt-2 h-3 w-3 rounded-full bg-gradient-to-r from-cyan-500 to-blue-600 shrink-0"></span>
-                                    <span>Perfect for large sites or agencies managing multiple clients.</span>
-                                </li>
-
-                                <li className="flex gap-3">
-                                    <span className="mt-2 h-3 w-3 rounded-full bg-gradient-to-r from-cyan-500 to-blue-600 shrink-0"></span>
-                                    <span>Our easy-to-use control panel and API let you spend.</span>
-                                </li>
-                            </ul>
                         </div>
                     </div>
                 </div>
@@ -469,7 +453,7 @@ export default function About() {
                                 </span>
                             </h2>
 
-                            <p className="text-gray-600 text-lg leading-relaxed mt-8">
+                            <p className="text-gray-600 text-lg leading-relaxed mt-8 text-justify hyphens-auto">
                                 Send international SMS campaigns, transactional
                                 alerts, OTPs and customer notifications with
                                 enterprise-grade performance and worldwide
@@ -549,7 +533,7 @@ export default function About() {
                                         {item.title}
                                     </h3>
 
-                                    <p className="text-gray-600 leading-relaxed">
+                                    <p className="text-gray-600 leading-relaxed text-justify hyphens-auto">
                                         {item.desc}
                                     </p>
                                 </motion.div>
@@ -584,7 +568,7 @@ export default function About() {
                             <div
                                 key={i}
                                 onClick={() => {
-                                    console.log("clicked");
+
                                     setSelectedImage(src);
                                 }}
                                 className="flex items-center min-h-[500px] justify-center rounded-3xl hover:scale-105 transition-transform duration-300 cursor-pointer border border-slate-200 bg-white p-6 shadow-sm"

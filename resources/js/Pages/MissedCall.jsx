@@ -215,13 +215,13 @@ export default function MissedCall() {
                                 </span>
                             </h1>
 
-                            <p className="text-gray-600 text-lg leading-relaxed mt-8 max-w-2xl">
+                            <p className="text-gray-500 text-lg leading-relaxed mt-5 max-w-2xl text-justify hyphens-auto">
                                 A Missed Call Service enables businesses to easily engage with customers
                                 while enhancing lead generation and campaign effectiveness. It helps
                                 organizations capture customer interest instantly without any cost to the caller.
                             </p>
 
-                            <p className="text-gray-500 text-lg leading-relaxed mt-5">
+                            <p className="text-gray-500 text-lg leading-relaxed mt-3 text-justify hyphens-auto">
                                 The service can be integrated with leading CRM platforms and automated
                                 workflows. Customers simply give a missed call, and the system can trigger
                                 auto-reply SMS, IVR messages, callbacks, and lead management processes in
@@ -340,7 +340,7 @@ export default function MissedCall() {
                         </span>
                     </h2>
 
-                    <p className="text-gray-600 text-lg leading-relaxed my-4">
+                    <p className="text-gray-600 text-lg leading-relaxed my-3">
                         Missed Call Service is one of the fastest and most effective lead generation
                         tools used by businesses across India. Customers can express interest simply
                         by giving a missed call, while businesses receive real-time data, automated
@@ -350,7 +350,6 @@ export default function MissedCall() {
                     <div className="grid lg:grid-cols-2 gap-16 items-center">
 
 
-
                         {/* LEFT */}
                         <motion.div
                             initial={{ opacity: 0, x: -40 }}
@@ -358,9 +357,6 @@ export default function MissedCall() {
                             transition={{ duration: 0.6 }}
                             viewport={{ once: true }}
                         >
-
-
-
 
                             <div className="space-y-5 mt-10">
 

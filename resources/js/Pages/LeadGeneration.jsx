@@ -251,7 +251,7 @@ export default function LeadGeneration() {
                                 </span>
                             </h1>
 
-                            <p className="text-gray-600 text-lg leading-relaxed mt-8 max-w-2xl">
+                            <p className="text-gray-600 text-lg leading-relaxed mt-4 max-w-2xl text-justify hyphens-auto">
                                 We help businesses attract, nurture and convert high-quality
                                 prospects into paying customers through advanced lead generation
                                 campaigns.
@@ -402,7 +402,7 @@ export default function LeadGeneration() {
                                     {item.title}
                                 </h3>
 
-                                <p className="text-gray-600 mt-4 leading-relaxed">
+                                <p className="text-gray-600 mt-1 leading-relaxed text-justify hyphens-auto">
                                     {item.desc}
                                 </p>
 

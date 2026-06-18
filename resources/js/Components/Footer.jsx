@@ -229,7 +229,7 @@ const stampsData = [
                             />
                         </a>
 
-                        <p className="leading-relaxed text-gray-600 font-semibold">
+                        <p className="leading-relaxed text-gray-600 font-semibold text-justify hyphens-auto">
                             {settings?.footer_about ||
                                 "Everyday is a new day for us and we work really hard to satisfy our customers everywhere."}
 

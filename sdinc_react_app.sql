@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1:3307
--- Generation Time: Jun 17, 2026 at 10:10 AM
+-- Generation Time: Jun 18, 2026 at 02:45 PM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -52,6 +52,25 @@ INSERT INTO `blogs` (`id`, `title`, `body`, `slug`, `image`, `meta_title`, `meta
 -- --------------------------------------------------------
 
 --
+-- Table structure for table `blog_categories`
+--
+
+CREATE TABLE `blog_categories` (
+  `id` bigint(20) UNSIGNED NOT NULL,
+  `name` varchar(255) DEFAULT NULL,
+  `slug` varchar(255) NOT NULL,
+  `description` text DEFAULT NULL,
+  `meta_title` varchar(255) DEFAULT NULL,
+  `meta_description` text DEFAULT NULL,
+  `status` tinyint(1) NOT NULL DEFAULT 1,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  `deleted_at` timestamp NULL DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- --------------------------------------------------------
+
+--
 -- Table structure for table `blog_tag`
 --
 
@@ -85,7 +104,7 @@ CREATE TABLE `cache` (
 --
 
 INSERT INTO `cache` (`key`, `value`, `expiration`) VALUES
-('bulk-sms-shop-cache-settings', 'a:30:{s:11:\"mail_mailer\";s:4:\"smtp\";s:9:\"mail_host\";s:14:\"smtp.gmail.com\";s:9:\"mail_port\";s:3:\"587\";s:13:\"mail_username\";s:20:\"ravi982134@gmail.com\";s:13:\"mail_password\";s:16:\"qhvazcyulqaiknpv\";s:15:\"mail_encryption\";s:3:\"tls\";s:17:\"mail_from_address\";s:20:\"ravi982134@gmail.com\";s:14:\"mail_from_name\";s:13:\"BULK SMS SHOP\";s:10:\"meta_title\";N;s:16:\"meta_description\";N;s:13:\"meta_keywords\";N;s:9:\"site_name\";s:13:\"BULK SMS SHOP\";s:13:\"contact_email\";s:19:\"info@bulksmsshop.in\";s:13:\"contact_phone\";s:14:\"+91-9810699052\";s:7:\"address\";s:72:\"A-19A , 3rd Flr, Mayapuri Industrial Area,\r\nPh - II, Delhi 110064, INDIA\";s:12:\"footer_about\";s:89:\"Everyday is a new day for us and we work really hard to satisfy our customers everywhere.\";s:14:\"copyright_text\";s:50:\"© 2026 G Tech Web Marketing. All Rights Reserved.\";s:12:\"facebook_url\";s:43:\"https://www.facebook.com/gtechwebmarketing/\";s:13:\"instagram_url\";s:43:\"https://www.instagram.com/gtechwebmarketing\";s:12:\"linkedin_url\";s:51:\"https://www.linkedin.com/company/gtechwebmarketing/\";s:11:\"twitter_url\";s:25:\"https://x.com/gtechweb123\";s:11:\"youtube_url\";s:42:\"https://www.youtube.com/@gtechwebmarketing\";s:4:\"logo\";s:53:\"settings/6Wy6XtIbVXO65TUDTxDawhv1YwQnVyVEnux99dMA.png\";s:7:\"favicon\";s:53:\"settings/u3IQUbcDQGem38y4RkJPf3GhrpRMEozQ9vgusx0L.png\";s:6:\"stamp1\";s:60:\"settings/stamps/YXjhW9R2RECzSzVXJyVQZLE7QoULclBeopW9pGxP.png\";s:6:\"stamp6\";s:60:\"settings/stamps/qSCEqhPSzo9indpIs4OzobUgzvxNoFpYXdDHY5WG.png\";s:6:\"stamp2\";s:60:\"settings/stamps/ahoavFSmrMw041Cb3yr4cvwJRhLaHsDQwQPSWffK.png\";s:6:\"stamp3\";s:60:\"settings/stamps/OjJ8U0qn1XosgSUwVdsdf2RYdwXdVK58Ag0wmTKw.png\";s:6:\"stamp4\";s:60:\"settings/stamps/arfAWnhz6j5qxxJf4n9xmmnowQJFiKCkIDTWlktw.png\";s:6:\"stamp5\";s:60:\"settings/stamps/wzZcZJfN4P1C4asgBD7A8InTfhqhTUM9PfrYlwWp.png\";}', 2097043771);
+('bulk-sms-shop-cache-settings', 'a:33:{s:11:\"mail_mailer\";s:4:\"smtp\";s:9:\"mail_host\";s:14:\"smtp.gmail.com\";s:9:\"mail_port\";s:3:\"587\";s:13:\"mail_username\";s:20:\"ravi982134@gmail.com\";s:13:\"mail_password\";s:16:\"qhvazcyulqaiknpv\";s:15:\"mail_encryption\";s:3:\"tls\";s:17:\"mail_from_address\";s:20:\"ravi982134@gmail.com\";s:14:\"mail_from_name\";s:13:\"BULK SMS SHOP\";s:10:\"meta_title\";N;s:16:\"meta_description\";N;s:13:\"meta_keywords\";N;s:9:\"site_name\";s:13:\"BULK SMS SHOP\";s:13:\"contact_email\";s:19:\"info@bulksmsshop.in\";s:13:\"contact_phone\";s:14:\"+91-9810699052\";s:7:\"address\";s:72:\"A-19A , 3rd Flr, Mayapuri Industrial Area,\r\nPh - II, Delhi 110064, INDIA\";s:12:\"footer_about\";s:89:\"Everyday is a new day for us and we work really hard to satisfy our customers everywhere.\";s:14:\"copyright_text\";s:50:\"© 2026 G Tech Web Marketing. All Rights Reserved.\";s:12:\"facebook_url\";s:43:\"https://www.facebook.com/gtechwebmarketing/\";s:13:\"instagram_url\";s:43:\"https://www.instagram.com/gtechwebmarketing\";s:12:\"linkedin_url\";s:51:\"https://www.linkedin.com/company/gtechwebmarketing/\";s:11:\"twitter_url\";s:25:\"https://x.com/gtechweb123\";s:11:\"youtube_url\";s:42:\"https://www.youtube.com/@gtechwebmarketing\";s:4:\"logo\";s:53:\"settings/6Wy6XtIbVXO65TUDTxDawhv1YwQnVyVEnux99dMA.png\";s:7:\"favicon\";s:53:\"settings/u3IQUbcDQGem38y4RkJPf3GhrpRMEozQ9vgusx0L.png\";s:6:\"stamp1\";s:60:\"settings/stamps/YXjhW9R2RECzSzVXJyVQZLE7QoULclBeopW9pGxP.png\";s:6:\"stamp6\";s:60:\"settings/stamps/qSCEqhPSzo9indpIs4OzobUgzvxNoFpYXdDHY5WG.png\";s:6:\"stamp2\";s:60:\"settings/stamps/ahoavFSmrMw041Cb3yr4cvwJRhLaHsDQwQPSWffK.png\";s:6:\"stamp3\";s:60:\"settings/stamps/OjJ8U0qn1XosgSUwVdsdf2RYdwXdVK58Ag0wmTKw.png\";s:6:\"stamp4\";s:60:\"settings/stamps/arfAWnhz6j5qxxJf4n9xmmnowQJFiKCkIDTWlktw.png\";s:6:\"stamp5\";s:60:\"settings/stamps/wzZcZJfN4P1C4asgBD7A8InTfhqhTUM9PfrYlwWp.png\";s:12:\"razorpay_key\";s:23:\"rzp_test_SuOPCHwupVAzCH\";s:15:\"razorpay_secret\";s:24:\"Jnf1K3IbJQqpKN5ZbgUY1asa\";s:8:\"currency\";s:3:\"INR\";}', 2097139867);
 
 -- --------------------------------------------------------
 
@@ -221,7 +240,8 @@ INSERT INTO `migrations` (`id`, `migration`, `batch`) VALUES
 (21, '2026_06_08_104104_create_otps_table', 3),
 (22, '2026_06_11_112752_add_extra_fields_to_contact_forms_table', 4),
 (23, '2026_06_14_191056_create_settings_table', 5),
-(24, '2026_06_15_112226_create_page_seos_table', 6);
+(24, '2026_06_15_112226_create_page_seos_table', 6),
+(26, '2026_06_18_163253_create_blog_categories_table', 7);
 
 -- --------------------------------------------------------
 
@@ -525,7 +545,10 @@ INSERT INTO `settings` (`id`, `key`, `value`, `group`, `created_at`, `updated_at
 (27, 'stamp2', 'settings/stamps/ahoavFSmrMw041Cb3yr4cvwJRhLaHsDQwQPSWffK.png', NULL, '2026-06-17 04:41:30', '2026-06-17 04:41:30'),
 (28, 'stamp3', 'settings/stamps/OjJ8U0qn1XosgSUwVdsdf2RYdwXdVK58Ag0wmTKw.png', NULL, '2026-06-17 04:41:30', '2026-06-17 04:41:30'),
 (29, 'stamp4', 'settings/stamps/arfAWnhz6j5qxxJf4n9xmmnowQJFiKCkIDTWlktw.png', NULL, '2026-06-17 04:41:30', '2026-06-17 04:41:30'),
-(30, 'stamp5', 'settings/stamps/wzZcZJfN4P1C4asgBD7A8InTfhqhTUM9PfrYlwWp.png', NULL, '2026-06-17 04:41:30', '2026-06-17 04:41:30');
+(30, 'stamp5', 'settings/stamps/wzZcZJfN4P1C4asgBD7A8InTfhqhTUM9PfrYlwWp.png', NULL, '2026-06-17 04:41:30', '2026-06-17 04:41:30'),
+(31, 'razorpay_key', 'rzp_test_SuOPCHwupVAzCH', NULL, '2026-06-18 10:35:31', '2026-06-18 10:35:31'),
+(32, 'razorpay_secret', 'Jnf1K3IbJQqpKN5ZbgUY1asa', NULL, '2026-06-18 10:35:31', '2026-06-18 10:35:31'),
+(33, 'currency', 'INR', NULL, '2026-06-18 10:35:31', '2026-06-18 10:35:31');
 
 -- --------------------------------------------------------
 
@@ -572,7 +595,9 @@ CREATE TABLE `users` (
 INSERT INTO `users` (`id`, `name`, `email`, `email_verified_at`, `phone_number`, `company_name`, `address`, `gst_no`, `password`, `role`, `status`, `profile_pic`, `remember_token`, `created_at`, `updated_at`) VALUES
 (1, 'Ravi kumar', 'admin@gmail.com', NULL, '9821345742', NULL, NULL, NULL, '$2y$12$ZotpC1spsK/eN1YsVI5VWOg7GHzdfsTuoNtpqwvbNC2Vj4koOM5z6', 'admin', 'active', 'profiles/yZTkCPbGb2Mvuqq8wh5Q0hRWpg18gwr6kwhP0hOT.jpg', NULL, '2026-06-06 03:46:35', '2026-06-14 12:16:41'),
 (4, 'Ravi kumar', 'ravi@gmail.com', '2026-06-08 01:42:32', '9821345742', 'abc', 'dsfsf', NULL, '$2y$12$WjIP.05XEh.tn8dBN6cJe.MymnAPUkPzgNL8pXcwc/y9dN3F9RP8a', 'customer', 'active', NULL, NULL, '2026-06-08 01:42:27', '2026-06-08 01:42:32'),
-(33, 'Abhishek kumar', 'abhijhr003@gmail.com', '2026-06-10 04:50:39', '8981150731', NULL, NULL, NULL, '$2y$12$U2/ThoXkcZ55BSCz9cBgJ.5rpQZoTBkn.ecD2dTMyqagtNag5YPLq', 'customer', 'active', NULL, NULL, '2026-06-10 04:50:39', '2026-06-10 04:50:39');
+(33, 'Abhishek kumar', 'abhijhr003@gmail.com', '2026-06-10 04:50:39', '8981150731', NULL, NULL, NULL, '$2y$12$U2/ThoXkcZ55BSCz9cBgJ.5rpQZoTBkn.ecD2dTMyqagtNag5YPLq', 'customer', 'active', NULL, NULL, '2026-06-10 04:50:39', '2026-06-10 04:50:39'),
+(51, 'Ravi kumar', 'ravi395950@gmail.com', NULL, '9821345742', 'sfs', 'sfsf', NULL, '$2y$12$OUP0lGqsJeeFhFaaaftjM.Q1PfGdSEzcN3sVilxQMh.iCTK6bV8iu', 'customer', 'active', NULL, NULL, '2026-06-17 09:23:03', '2026-06-17 09:23:03'),
+(52, 'Ravi kumar', 'ravi982134@gmail.com', NULL, '9821345742', 'fsf', 'sfs', 'SFS', '$2y$12$ctRYpVsrtRaLJH2pr8QpWuWKiPBOKRcldNdtMqAZado2lEMa/grgy', 'customer', 'active', NULL, 'EpFvYuF6QwuNUomDTvF3iM2vLp4D5khIoSsjhQ4SseARAxUw8IwrInpap14u', '2026-06-17 09:24:36', '2026-06-18 04:43:07');
 
 --
 -- Indexes for dumped tables
@@ -583,6 +608,13 @@ INSERT INTO `users` (`id`, `name`, `email`, `email_verified_at`, `phone_number`,
 --
 ALTER TABLE `blogs`
   ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `blog_categories`
+--
+ALTER TABLE `blog_categories`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `blog_categories_slug_unique` (`slug`);
 
 --
 -- Indexes for table `blog_tag`
@@ -697,6 +729,12 @@ ALTER TABLE `users`
 --
 
 --
+-- AUTO_INCREMENT for table `blog_categories`
+--
+ALTER TABLE `blog_categories`
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT;
+
+--
 -- AUTO_INCREMENT for table `contact_forms`
 --
 ALTER TABLE `contact_forms`
@@ -718,7 +756,7 @@ ALTER TABLE `jobs`
 -- AUTO_INCREMENT for table `migrations`
 --
 ALTER TABLE `migrations`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=25;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=27;
 
 --
 -- AUTO_INCREMENT for table `orders`
@@ -742,7 +780,7 @@ ALTER TABLE `page_seos`
 -- AUTO_INCREMENT for table `settings`
 --
 ALTER TABLE `settings`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=31;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=34;
 
 --
 -- AUTO_INCREMENT for table `solo`
@@ -754,7 +792,7 @@ ALTER TABLE `solo`
 -- AUTO_INCREMENT for table `users`
 --
 ALTER TABLE `users`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=51;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=53;
 
 --
 -- Constraints for dumped tables

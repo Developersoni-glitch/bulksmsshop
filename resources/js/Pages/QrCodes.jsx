@@ -267,12 +267,12 @@ export default function QrCodes() {
 
                             <h1 className="text-5xl lg:text-7xl font-black text-gray-900 leading-tight">
                                 QR Codes For <br />
-                                <span className="block bg-gradient-to-r from-cyan-500 via-blue-500 to-indigo-600 bg-clip-text text-transparent">
+                                <span className="leading-tight leading-[1.4] block bg-gradient-to-r from-cyan-500 via-blue-500 to-indigo-600 bg-clip-text text-transparent">
                                     Every Business
                                 </span>
                             </h1>
 
-                            <p className="text-gray-600 text-lg leading-relaxed mt-8 max-w-2xl">
+                            <p className="text-gray-600 text-lg leading-relaxed mt-1 max-w-2xl text-justify hyphens-auto">
                                 QR Code service bridges the real world with the digital world. It is potentially paperless which simplifies the process and reduces costs. QR codes for promotions & marketing
                                 QR Code your business card with basic information and let the customers know you.
                                 We generate QR Codes with your business logo. No limit to the number of QR Codes you can generate.

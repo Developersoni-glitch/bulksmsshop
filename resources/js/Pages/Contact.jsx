@@ -200,7 +200,7 @@ const { data, setData, post, processing, errors, reset } = useForm({
                 </span>
               </h1>
 
-              <p className="text-gray-600 text-lg leading-relaxed mt-8 max-w-2xl">
+              <p className="text-gray-600 text-lg leading-relaxed mt-4 max-w-2xl text-justify hyphens-auto">
                 Everyday is a new day for us and we work really hard to satisfy our customers everywhere.
                 Please send us your queries and feel happy with our quick response customer care service
               </p>

@@ -248,4 +248,56 @@ public function updateWebsiteSetting(Request $request)
 
         return back()->with('success', 'SEO updated successfully');
     }
+
+
+      // ================= PAYMENT SETTINGS PAGE =================
+public function paymentSetting()
+{
+    try {
+
+        return inertia('Admin/Settings/PaymentSetting', [
+            'settings' => [
+                'razorpay_key' => SettingService::get('razorpay_key'),
+                'razorpay_secret' => SettingService::get('razorpay_secret'),
+                'currency' => SettingService::get('currency', 'INR'),
+            ]
+        ]);
+
+    } catch (\Exception $e) {
+
+        \Log::error('Payment settings page error: ' . $e->getMessage());
+
+        return back()->with('error', 'Failed to load payment settings');
+    }
+} 
+    
+
+      // ================= UPDATE PAYMENT SETTINGS =================
+public function paymentUpdate(Request $request)
+{
+    try {
+
+        $request->validate([
+            'razorpay_key' => 'required|string',
+            'razorpay_secret' => 'required|string',
+            'currency' => 'required|string|max:10',
+        ]);
+
+        SettingService::set('razorpay_key', $request->razorpay_key);
+        SettingService::set('razorpay_secret', $request->razorpay_secret);
+        SettingService::set('currency', $request->currency);
+
+        return back()->with('success', 'Payment settings updated successfully.');
+
+    } catch (\Exception $e) {
+
+        \Log::error('Payment settings update error: ' . $e->getMessage());
+
+        return back()->with('error', 'Failed to update payment settings');
+    }
+}
+
+
+
+
 }

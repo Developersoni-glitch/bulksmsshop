@@ -350,7 +350,7 @@ const TransactionalSMS = () => {
                  International SMS
                 </span>
               </h2>
-              <p className="text-gray-600 mt-3 max-w-6xl text-sm md:text-base mx-auto leading-relaxed pt-3 text-center ">
+              <p className="text-gray-600 mt-3 max-w-6xl text-sm md:text-base mx-auto leading-relaxed pt-3 ">
                 Transactional SMS are the SMSes which are sent to your specific customer (which have opted to recieve information) to pass on information necessary for using your product or services. As per the TRAI transactional Bulk SMS can only be by passed verifying the Pre-approval of message templates. These can be acknowledgement to the actions performed by a user on any app / website. Any online transaction, school information, banking updates or any informative message. Such messages are delivered to all users weather registered under TRAI DND list or not. These messages are supposed to work 24×7, and are supposed to be delivered instantly to confirm or validate certain transactions or registrations so are supposed to be delivered within seconds.
               </p>
             </div>
@@ -384,7 +384,7 @@ const TransactionalSMS = () => {
                     {item.title}
                   </h3>
 
-                  <p className="text-gray-600 mt-4 leading-relaxed">
+                  <p className="text-gray-600 mt-2 leading-relaxed text-justify hyphens-auto">
                     {item.desc}
                   </p>
 
