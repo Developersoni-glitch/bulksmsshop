@@ -42,7 +42,7 @@ export default function Testimonials() {
             },
             ];
     return (
-        <section className="relative pb-20 pt-10 overflow-hidden bg-white">
+        <section className="relative pb-16 pt-10 overflow-hidden bg-white">
 
         
             {/* BOTTOM SMOOTH WAVE BLEND */}

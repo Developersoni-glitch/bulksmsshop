@@ -3,19 +3,16 @@ import { Link } from '@inertiajs/react';
 
 export default function AboutSection() {
     return (
-        <section className="relative py-24 bg-white overflow-hidden">
+        <section className="relative py-20 bg-white overflow-hidden">
 
-            {/* BACKGROUND GLOWS */}
-            {/* <div className="absolute -top-24 -left-24 w-[450px] h-[450px] bg-blue-400/20 blur-3xl rounded-full" />
-            <div className="absolute -bottom-24 -right-24 w-[450px] h-[450px] bg-indigo-400/20 blur-3xl rounded-full" /> */}
 
             {/* SOFT BACKGROUND GRADIENT */}
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,#eef2ff,transparent_60%)]" />
 
-            <div className="max-w-7xl mx-auto px-4 relative z-10">
+            <div className="max-w-7xl mx-auto  relative z-10">
 
 
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-14 items-center">
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-14 items-center ">
 
                     {/* IMAGE */}
                     <div className="flex justify-center order-1 lg:order-1">

@@ -21,14 +21,14 @@ export default function LatestBlog() {
 };
 
     return (
-        <section className="py-24 bg-gray-50 overflow-hidden">
+        <section className="py-16 bg-gray-50 overflow-hidden">
 
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
                 {/* Header */}
             <div className="text-center mb-16">
 
-    <span className="inline-flex items-center px-4 py-2 rounded-full bg-cyan-100 text-cyan-700 font-semibold text-sm mb-4">
+    <span className="inline-flex items-center px-4  rounded-full bg-cyan-100 text-cyan-700 font-semibold text-sm mb-4">
         Latest Articles
     </span>
 
@@ -58,7 +58,7 @@ export default function LatestBlog() {
         },
     }}
     className="blog-swiper"
-      style={{ paddingBottom: "60px" }}
+      style={{ paddingBottom: "55px" }}
 >
 
     {latestBlogs.map((blog, index) => (

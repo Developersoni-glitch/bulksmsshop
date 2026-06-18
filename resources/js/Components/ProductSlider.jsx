@@ -84,7 +84,7 @@ export default function ProductSlider() {
     ];
 
     return (
-        <section className="relative py-24 bg-white overflow-hidden">
+        <section className="relative pb-20 pt-20 bg-white overflow-hidden">
 
             {/* soft gradient background */}
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,#f3f6ff,transparent_60%)]" />

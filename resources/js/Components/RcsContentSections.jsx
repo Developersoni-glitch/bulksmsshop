@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import UseCase from "./UseCase";
 
 const containerVariants = {
     hidden: { opacity: 0 },
@@ -40,7 +41,7 @@ export default function RcsContentSections() {
     ];
 
     return (
-        <section className="bg-[#f8fbff] py-24 relative overflow-hidden">
+        <section className="bg-[#f8fbff] py-16 relative ">
             {/* Background ambient blobs */}
             <motion.div
                 className="absolute top-40 right-0 w-96 h-96 bg-[#3b82f6]/10 rounded-full blur-3xl"
@@ -54,9 +55,6 @@ export default function RcsContentSections() {
             />
 
             <div className="max-w-7xl mx-auto px-4 space-y-24 relative z-10">
-
-
-
 
                 {/* INTRO TEXT */}
                 <motion.div
@@ -95,30 +93,23 @@ export default function RcsContentSections() {
                         <h3 className="text-3xl md:text-4xl font-bold mb-4 text-gray-900">
                             How RCS Works?
                         </h3>
-                        <p className="text-gray-600 leading-relaxed text-lg mb-4">
+                        <p className="text-gray-600 leading-relaxed text-lg mb-4 text-justify hyphens-auto">
                             RCS Business Messaging enables brands to deliver rich, interactive conversations directly through their customers' native messaging apps. The process begins with creating engaging messages that can include high-quality images, videos, carousels, product catalogs, and actionable buttons. This allows businesses to move beyond traditional text messaging and offer a more immersive communication experience.
 
                         </p>
 
-                        <p className="text-gray-600 leading-relaxed text-lg mb-4">
+                        <p className="text-gray-600 leading-relaxed text-lg mb-4 text-justify hyphens-auto">
                             Once the campaign is ready, messages are sent through a verified business profile, displaying your brand name and logo to establish credibility and build customer trust. Unlike standard SMS, RCS provides a branded environment that reassures customers they are interacting with an authentic business.
 
                         </p>
 
-                          <p className="text-gray-600 leading-relaxed text-lg">
+                          <p className="text-gray-600 leading-relaxed text-lg text-justify hyphens-auto">
                             Customers can then engage with your messages in real time using features such as quick replies, click-to-call buttons, website links, and map directions. These interactive capabilities simplify the customer journey, making it easier for users to explore products, seek support, book services, or complete purchases directly from the conversation.
 
                         </p>
 
 
 
-                        {/* <motion.button
-                            whileHover={{ scale: 1.05 }}
-                            whileTap={{ scale: 0.95 }}
-                            className="mt-6 px-6 py-3 bg-blue-400 text-white rounded-xl font-semibold shadow-lg shadow-purple-500/30"
-                        >
-                            Learn More →
-                        </motion.button> */}
                     </motion.div>
 
                     <motion.div
@@ -145,7 +136,7 @@ export default function RcsContentSections() {
                         viewport={{ once: true }}
                         className="text-center mb-12"
                     >
-                        <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#daecfe] text-[#2563eb] text-sm font-semibold mb-4">
+                        <div className="inline-flex items-center gap-2 px-4  rounded-full bg-[#daecfe] text-[#2563eb] text-sm font-semibold mb-4">
                             <i className="fas fa-star" />
                             Powerful Features
                         </div>
@@ -242,7 +233,7 @@ export default function RcsContentSections() {
 
                 {/* USE CASES */}
                 <div>
-                    <motion.div
+                    {/* <motion.div
                         initial={{ opacity: 0, y: 20 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
@@ -255,9 +246,11 @@ export default function RcsContentSections() {
                         <h2 className="text-3xl md:text-4xl font-bold text-gray-900">
                             Use Cases
                         </h2>
-                    </motion.div>
+                    </motion.div> */}
 
-                    <motion.div
+                     <UseCase/>
+
+                    {/* <motion.div
                         variants={containerVariants}
                         initial="hidden"
                         whileInView="visible"
@@ -271,7 +264,7 @@ export default function RcsContentSections() {
                                 whileHover={{ y: -8, scale: 1.03 }}
                                 className="group relative p-8 rounded-2xl bg-white border border-gray-100 shadow-md hover:shadow-2xl transition-all overflow-hidden"
                             >
-                                {/* Gradient bg on hover */}
+                         
                                 <div className="absolute inset-0 bg-blue-400 cursor-pointer opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
 
                                 <div className="relative z-10 flex flex-col items-center text-center group-hover:text-white transition-colors">
@@ -286,8 +279,11 @@ export default function RcsContentSections() {
                                 </div>
                             </motion.div>
                         ))}
-                    </motion.div>
+                    </motion.div> */}
                 </div>
+
+               
+                
 
 
 
