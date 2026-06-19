@@ -4,13 +4,19 @@ import { Head, router, Link } from "@inertiajs/react";
 import { Eye } from "lucide-react";
 
 export default function ContactForm({ contacts, filters }) {
-    const [search, setSearch]=useState(filters?.search||"");
+    const [search, setSearch] = useState(filters?.search || "");
+    const [fromDate, setFromDate] = useState(filters?.from_date || "");
+    const [toDate, setToDate] = useState(filters?.to_date || "");
 
     useEffect(() => {
-        const timeout=setTimeout(() => {
+        const timeout = setTimeout(() => {
             router.get(
                 route("admin.contact-form"),
-                { search },
+                {
+                    search,
+                    from_date: fromDate,
+                    to_date: toDate,
+                },
                 {
                     preserveState: true,
                     replace: true,
@@ -20,7 +26,7 @@ export default function ContactForm({ contacts, filters }) {
         }, 500);
 
         return () => clearTimeout(timeout);
-    }, [search]);
+    }, [search, fromDate, toDate]);
 
     return (
         <AdminLayout>
@@ -41,20 +47,49 @@ export default function ContactForm({ contacts, filters }) {
                         </p>
                     </div>
 
-                    <input
-                        type="text"
-                        placeholder="Search name, email, message..."
-                        value={search}
-                        onChange={(e) => setSearch(e.target.value)}
-                        className="w-full md:w-80 px-4 py-2 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500"
-                    />
+                    <div className="flex flex-col md:flex-row gap-3">
+
+                        <input
+                            type="text"
+                            placeholder="Search..."
+                            value={search}
+                            onChange={(e) => setSearch(e.target.value)}
+                            className="w-full md:w-72 px-4 py-2 border border-gray-300 rounded-xl"
+                        />
+
+                        <input
+                            type="date"
+                            value={fromDate}
+                            onChange={(e) => setFromDate(e.target.value)}
+                            className="px-4 py-2 border border-gray-300 rounded-xl"
+                        />
+
+                        <input
+                            type="date"
+                            value={toDate}
+                            onChange={(e) => setToDate(e.target.value)}
+                            className="px-4 py-2 border border-gray-300 rounded-xl"
+                        />
+
+                        <button
+                            onClick={() => {
+                                setSearch("");
+                                setFromDate("");
+                                setToDate("");
+                            }}
+                            className="px-4 py-2 bg-gray-200 rounded-xl hover:bg-gray-300"
+                        >
+                            Reset
+                        </button>
+
+                    </div>
 
                 </div>
 
 
                 {/* Mobile View */}
                 <div className="block md:hidden space-y-4">
-                    {contacts?.data?.length>0? (
+                    {contacts?.data?.length > 0 ? (
                         contacts.data.map((item, index) => (
                             <div
                                 key={item.id}
@@ -66,7 +101,7 @@ export default function ContactForm({ contacts, filters }) {
                                     </h3>
 
                                     <span className="text-xs bg-blue-50 text-blue-600 px-2 py-1 rounded-lg">
-                                        #{index+1}
+                                        #{index + 1}
                                     </span>
                                 </div>
 
@@ -84,22 +119,22 @@ export default function ContactForm({ contacts, filters }) {
 
                                     <p>
                                         <span className="font-medium">Designation:</span>{" "}
-                                        {item.designation||"N/A"}
+                                        {item.designation || "N/A"}
                                     </p>
 
                                     <p>
                                         <span className="font-medium">Company:</span>{" "}
-                                        {item.company||"N/A"}
+                                        {item.company || "N/A"}
                                     </p>
 
                                     <p>
                                         <span className="font-medium">Product:</span>{" "}
-                                        {item.product_interest||"N/A"}
+                                        {item.product_interest || "N/A"}
                                     </p>
 
                                     <p>
                                         <span className="font-medium">Message:</span>{" "}
-                                        {item.message||"N/A"}
+                                        {item.message || "N/A"}
                                     </p>
 
                                     <p>
@@ -117,7 +152,7 @@ export default function ContactForm({ contacts, filters }) {
                                 </div>
                             </div>
                         ))
-                    ):(
+                    ) : (
                         <div className="bg-white rounded-2xl p-8 text-center">
                             <p className="font-semibold text-gray-600">
                                 No Contact Messages Found
@@ -148,14 +183,14 @@ export default function ContactForm({ contacts, filters }) {
                             </thead>
 
                             <tbody>
-                                {contacts?.data?.length>0? (
+                                {contacts?.data?.length > 0 ? (
                                     contacts.data.map((item, index) => (
                                         <tr
                                             key={item.id}
                                             className="border-b hover:bg-gray-50 transition"
                                         >
                                             <td className="p-4 text-sm text-gray-700">
-                                                {index+1}
+                                                {index + 1}
                                             </td>
 
                                             <td className="p-4 font-medium text-gray-700">
@@ -171,15 +206,15 @@ export default function ContactForm({ contacts, filters }) {
                                             </td>
 
                                             <td className="p-4 text-sm text-gray-600">
-                                                {item.designation||"N/A"}
+                                                {item.designation || "N/A"}
                                             </td>
 
                                             <td className="p-4 text-sm text-gray-600">
-                                                {item.company||"N/A"}
+                                                {item.company || "N/A"}
                                             </td>
 
                                             <td className="p-4 text-sm text-gray-600">
-                                                {item.product_interest||"N/A"}
+                                                {item.product_interest || "N/A"}
                                             </td>
 
                                             <td className="p-4 text-sm text-gray-600 max-w-xs">
@@ -203,7 +238,7 @@ export default function ContactForm({ contacts, filters }) {
                                             </td>
                                         </tr>
                                     ))
-                                ):(
+                                ) : (
                                     <tr>
                                         <td
                                             colSpan="9"
@@ -219,7 +254,7 @@ export default function ContactForm({ contacts, filters }) {
                     </div>
 
                     {/* Pagination */}
-                    {contacts.last_page>1&&(
+                    {contacts.last_page > 1 && (
                         <div className="flex flex-col lg:flex-row lg:justify-between lg:items-center gap-4 p-4 border-t">
 
                             <p className="text-sm text-gray-500">
@@ -230,14 +265,14 @@ export default function ContactForm({ contacts, filters }) {
                                 {contacts.links.map((link, index) => (
                                     <Link
                                         key={index}
-                                        href={link.url||"#"}
+                                        href={link.url || "#"}
                                         dangerouslySetInnerHTML={{ __html: link.label }}
                                         className={`px-3 py-2 rounded-lg border text-sm ${link.active
-                                                ? "bg-blue-600 text-white border-blue-600"
-                                                :"bg-white text-gray-700"
+                                            ? "bg-blue-600 text-white border-blue-600"
+                                            : "bg-white text-gray-700"
                                             } ${!link.url
                                                 ? "opacity-50 pointer-events-none"
-                                                :"hover:bg-gray-100"
+                                                : "hover:bg-gray-100"
                                             }`}
                                     />
                                 ))}

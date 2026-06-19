@@ -127,11 +127,6 @@ export default function Breadcrumb() {
       
 
 
-    // const format=(t) =>
-    //     t.replace(/-/g, " ")
-    //         .replace(/_/g, " ")
-    //         .replace(/\b\w/g, (l) => l.toUpperCase());
-
     return (
         <nav className="w-full  py-3 sticky top-0 z-5">
             <motion.div

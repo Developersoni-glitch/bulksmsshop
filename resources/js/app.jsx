@@ -54,7 +54,9 @@ createInertiaApp({
             const hideWhatsApp=
                 path.startsWith('/admin')||
                 path.startsWith('/forgot-password')||
-                path.startsWith('/reset-password')
+                path.startsWith('/reset-password') ||
+                 path.startsWith('/bulk-sms')
+                
 
 
 

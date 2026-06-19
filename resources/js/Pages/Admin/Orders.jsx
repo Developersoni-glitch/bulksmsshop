@@ -4,19 +4,22 @@ import { Head, router, Link } from "@inertiajs/react";
 import { Eye } from "lucide-react";
 
 export default function Orders({ orders, filters }) {
-    const [isOpen, setIsOpen]=useState(false);
-    const [selectedOrder, setSelectedOrder]=useState(null);
+    const [isOpen, setIsOpen] = useState(false);
+    const [selectedOrder, setSelectedOrder] = useState(null);
 
-    const [search, setSearch]=useState(filters?.search||"");
+    const [search, setSearch] = useState(filters?.search || "");
+
+    const [fromDate, setFromDate] = useState(filters?.from_date || "");
+    const [toDate, setToDate] = useState(filters?.to_date || "");
 
 
-    const openModal=(order) => {
+    const openModal = (order) => {
         setSelectedOrder(order);
         setIsOpen(true);
     };
 
 
-    const statusBadge=(status) => {
+    const statusBadge = (status) => {
         switch (status) {
             case "paid":
                 return "bg-green-100 text-green-700";
@@ -29,20 +32,24 @@ export default function Orders({ orders, filters }) {
 
 
     useEffect(() => {
-        const timeout=setTimeout(() => {
+        const timeout = setTimeout(() => {
             router.get(
                 route("admin.orders"),
-                { search },
+                {
+                    search,
+                    from_date: fromDate,
+                    to_date: toDate,
+                },
                 {
                     preserveState: true,
                     replace: true,
                     preserveScroll: true,
                 }
             );
-        }, 500); // 500ms delay
+        }, 500);
 
         return () => clearTimeout(timeout);
-    }, [search]);
+    }, [search, fromDate, toDate]);
 
     return (
         <AdminLayout>
@@ -63,20 +70,53 @@ export default function Orders({ orders, filters }) {
                     </div>
 
 
-                    <input
-                        type="text"
-                        placeholder="Search order, customer, email..."
-                        value={search}
-                        onChange={(e) => setSearch(e.target.value)}
-                        className="w-full md:w-80 px-4 py-2 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500"
-                    />
+                    <div className="flex flex-wrap items-center gap-3">
+
+                        {/* Search */}
+                        <input
+                            type="text"
+                            placeholder="Search order, customer, email..."
+                            value={search}
+                            onChange={(e) => setSearch(e.target.value)}
+                            className="w-full md:w-80 px-4 py-2 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        />
+
+                        {/* From Date */}
+                        <input
+                            type="date"
+                            value={fromDate}
+                            onChange={(e) => setFromDate(e.target.value)}
+                            className="px-4 py-2 border border-gray-300 rounded-xl"
+                        />
+
+                        {/* To Date */}
+                        <input
+                            type="date"
+                            value={toDate}
+                            onChange={(e) => setToDate(e.target.value)}
+                            className="px-4 py-2 border border-gray-300 rounded-xl"
+                        />
+
+                        {/* Reset */}
+                        <button
+                            onClick={() => {
+                                setSearch("");
+                                setFromDate("");
+                                setToDate("");
+                            }}
+                             className="px-4 py-2 bg-gray-200 rounded-xl hover:bg-gray-300"
+                        >
+                            Reset
+                        </button>
+
+                    </div>
 
                 </div>
 
 
                 {/* Mobile Orders */}
                 <div className="block md:hidden space-y-4">
-                    {orders?.data?.length>0? (
+                    {orders?.data?.length > 0 ? (
                         orders.data.map((order) => (
                             <div
                                 key={order.id}
@@ -143,7 +183,7 @@ export default function Orders({ orders, filters }) {
                                 </button>
                             </div>
                         ))
-                    ):(
+                    ) : (
                         <div className="bg-white rounded-2xl p-8 text-center">
                             No Orders Found
                         </div>
@@ -174,7 +214,7 @@ export default function Orders({ orders, filters }) {
                             </thead>
 
                             <tbody>
-                                {orders?.data?.length>0? (
+                                {orders?.data?.length > 0 ? (
                                     orders.data.map((order) => (
                                         <tr
                                             key={order.id}
@@ -197,7 +237,7 @@ export default function Orders({ orders, filters }) {
                                             </td>
 
                                             <td className="p-4 text-sm text-gray-500 max-w-[200px] truncate">
-                                                {order.user?.address||"-"}
+                                                {order.user?.address || "-"}
                                             </td>
 
                                             <td className="p-4 text-sm text-gray-700">
@@ -241,7 +281,7 @@ export default function Orders({ orders, filters }) {
                                             </td>
                                         </tr>
                                     ))
-                                ):(
+                                ) : (
                                     <tr>
                                         <td
                                             colSpan="10"
@@ -252,7 +292,7 @@ export default function Orders({ orders, filters }) {
                                                     No Orders Found
                                                 </p>
 
-                                                {search&&(
+                                                {search && (
                                                     <p className="text-sm text-gray-400 mt-1">
                                                         No results found for "{search}"
                                                     </p>
@@ -268,7 +308,7 @@ export default function Orders({ orders, filters }) {
                     </div>
 
                     {/* Pagination */}
-                    {orders.last_page>1&&(
+                    {orders.last_page > 1 && (
                         <div className="flex justify-between items-center p-4 border-t">
 
                             <p className="text-sm text-gray-500">
@@ -279,14 +319,14 @@ export default function Orders({ orders, filters }) {
                                 {orders.links.map((link, index) => (
                                     <Link
                                         key={index}
-                                        href={link.url||"#"}
+                                        href={link.url || "#"}
                                         dangerouslySetInnerHTML={{ __html: link.label }}
                                         className={`px-3 py-2 rounded-lg border text-sm ${link.active
-                                                ? "bg-blue-600 text-white border-blue-600"
-                                                :"bg-white text-gray-700"
+                                            ? "bg-blue-600 text-white border-blue-600"
+                                            : "bg-white text-gray-700"
                                             } ${!link.url
                                                 ? "opacity-50 pointer-events-none"
-                                                :"hover:bg-gray-100"
+                                                : "hover:bg-gray-100"
                                             }`}
                                     />
                                 ))}
@@ -303,16 +343,16 @@ export default function Orders({ orders, filters }) {
             </div>
 
             {/* modal orders  */}
-            {selectedOrder&&(
+            {selectedOrder && (
                 <div
                     className={`fixed inset-0 z-50 flex items-center justify-center bg-black/40 transition-opacity duration-300
-        ${isOpen? "opacity-100":"opacity-0"}`}
+        ${isOpen ? "opacity-100" : "opacity-0"}`}
                 >
 
                     {/* Modal Box */}
                     <div
                         className={`bg-white w-full max-w-xl rounded-2xl shadow-xl p-6 transform transition-all duration-300
-            ${isOpen? "scale-100 opacity-100":"scale-90 opacity-0"}`}
+            ${isOpen ? "scale-100 opacity-100" : "scale-90 opacity-0"}`}
                     >
 
                         {/* Header */}
@@ -347,11 +387,11 @@ export default function Orders({ orders, filters }) {
 
                                     <p className="text-gray-500 mb-3">Payment ID</p>
 
-                                    {selectedOrder.razorpay_payment_id? (
+                                    {selectedOrder.razorpay_payment_id ? (
                                         <span className="font-medium text-blue-600 bg-blue-50 px-2 py-1 rounded-md">
                                             {selectedOrder.razorpay_payment_id}
                                         </span>
-                                    ):(
+                                    ) : (
                                         <span className="font-medium text-red-600 bg-red-50 px-2 py-1 rounded-md">
                                             Not Available
                                         </span>
@@ -366,12 +406,12 @@ export default function Orders({ orders, filters }) {
                             <div className="grid md:grid-cols-2 gap-4">
                                 <div>
                                     <p className="text-gray-500">Customer</p>
-                                    <p className="font-medium">{selectedOrder.user?.name||"-"}</p>
+                                    <p className="font-medium">{selectedOrder.user?.name || "-"}</p>
                                 </div>
 
                                 <div>
                                     <p className="text-gray-500">Email</p>
-                                    <p className="font-medium">    {selectedOrder.user?.email||"-"}</p>
+                                    <p className="font-medium">    {selectedOrder.user?.email || "-"}</p>
                                 </div>
 
 
@@ -385,12 +425,12 @@ export default function Orders({ orders, filters }) {
                                 <div>
                                     <p className="text-gray-500 mb-1">Mobile Number</p>
                                     <p className="font-medium">
-                                        +91-{selectedOrder.user?.phone_number||" "}
+                                        +91-{selectedOrder.user?.phone_number || " "}
                                     </p>
                                 </div>
 
                                 {/* Company Name */}
-                                {selectedOrder.user?.company_name&&(
+                                {selectedOrder.user?.company_name && (
                                     <div>
                                         <p className="text-gray-500 mb-1">Company Name</p>
                                         <p className="font-medium">
@@ -405,7 +445,7 @@ export default function Orders({ orders, filters }) {
                             <div className="grid md:grid-cols-2 gap-4">
 
                                 {/* GST No */}
-                                {selectedOrder.user?.gst_no&&(
+                                {selectedOrder.user?.gst_no && (
                                     <div>
                                         <p className="text-gray-500 mb-1">GST No</p>
                                         <p className="font-medium">
@@ -414,11 +454,11 @@ export default function Orders({ orders, filters }) {
                                     </div>
                                 )}
                                 {/* Address */}
-                                {selectedOrder.address&&(
+                                {selectedOrder.address && (
                                     <div>
                                         <p className="text-gray-500 mb-1">Address</p>
                                         <p className="font-medium break-words">
-                                            {selectedOrder.user?.address||"-"}
+                                            {selectedOrder.user?.address || "-"}
                                         </p>
                                     </div>
                                 )}
@@ -441,7 +481,7 @@ export default function Orders({ orders, filters }) {
                                     <p className="font-medium">₹{new Intl.NumberFormat("en-IN").format(selectedOrder.amount)}</p>
                                 </div>
 
-                                {selectedOrder.failure_code&&(
+                                {selectedOrder.failure_code && (
                                     <div>
                                         <p className="text-gray-500 mb-1">Failure Code</p>
 
@@ -455,9 +495,9 @@ export default function Orders({ orders, filters }) {
                                     <p className="text-gray-500 mb-1">Status</p>
 
                                     <span
-                                        className={`inline-flex px-3 py-1 rounded-full text-xs font-semibold capitalize ${selectedOrder.status==="paid"
+                                        className={`inline-flex px-3 py-1 rounded-full text-xs font-semibold capitalize ${selectedOrder.status === "paid"
                                             ? "bg-green-100 text-green-700"
-                                            :"bg-red-100 text-red-700"
+                                            : "bg-red-100 text-red-700"
                                             }`}
                                     >
                                         {selectedOrder.status}

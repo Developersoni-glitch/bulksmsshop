@@ -314,7 +314,7 @@ const Pricing=({ razorpayKey }) => {
 
 
     const openModal=(plan) => {
-        console.log(plan)
+      
         const count=
             plan.smsCount??
             plan.emailCount??

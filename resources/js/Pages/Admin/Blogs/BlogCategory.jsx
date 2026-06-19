@@ -5,6 +5,7 @@ import { Pencil, Trash2, Plus } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
 
+
 // ================= SLUG FUNCTION =================
 const generateSlug = (text) => {
     return text
@@ -21,6 +22,7 @@ export default function BlogCategory({ categories, filters }) {
     const [showTrash, setShowTrash] = useState(filters?.show_trash || false);
     const [loading, setLoading] = useState(false);
     const [errors, setErrors] = useState({});
+    const [slugTouched, setSlugTouched] = useState(false);
 
     // ================= MODAL =================
     const [modal, setModal] = useState(false);
@@ -29,19 +31,21 @@ export default function BlogCategory({ categories, filters }) {
         id: null,
         name: "",
         slug: "",
+        meta_title: "",
+        meta_description: "",
     });
 
     const isEdit = form.id !== null;
 
     // ================= AUTO SLUG =================
     useEffect(() => {
-        if (!isEdit) {
+        if (!slugTouched) {
             setForm((prev) => ({
                 ...prev,
                 slug: generateSlug(prev.name),
             }));
         }
-    }, [form.name]);
+    }, [form.name, slugTouched]);
 
     // ================= SEARCH =================
     useEffect(() => {
@@ -64,39 +68,46 @@ export default function BlogCategory({ categories, filters }) {
     }, [search, showTrash]);
 
     // ================= SUBMIT =================
- const submit = () => {
-    setLoading(true);
-    setErrors({});
+    const submit = () => {
+        setLoading(true);
+        setErrors({});
 
-    const action = isEdit
-        ? router.put(route("admin.blog.categories.update", form.id), form, {
-            preserveScroll: true,
-            onSuccess: () => {
-                closeModal();
-                setLoading(false);
-            },
-            onError: (err) => {
-                setErrors(err);
-                setLoading(false);
-            },
-        })
-        : router.post(route("admin.blog.categories"), form, {
-            preserveScroll: true,
-            onSuccess: () => {
-                closeModal();
-                setLoading(false);
-            },
-            onError: (err) => {
-                setErrors(err);
-                setLoading(false);
-            },
-        });
-};
+        const action = isEdit
+            ? router.put(route("admin.blog.categories.update", form.id), form, {
+                preserveScroll: true,
+                onSuccess: () => {
+                    closeModal();
+                    setLoading(false);
+                },
+                onError: (err) => {
+                    setErrors(err);
+                    setLoading(false);
+                },
+            })
+            : router.post(route("admin.blog.categories"), form, {
+                preserveScroll: true,
+                onSuccess: () => {
+                    closeModal();
+                    setLoading(false);
+                },
+                onError: (err) => {
+                    setErrors(err);
+                    setLoading(false);
+                },
+            });
+    };
     const closeModal = () => {
         setModal(false);
-        setForm({ id: null, name: "", slug: "" });
-    };
+        setErrors({});
 
+        setForm({
+            id: null,
+            name: "",
+            slug: "",
+            meta_title: "",
+            meta_description: "",
+        });
+    };
     return (
         <AdminLayout>
             <Head title="Blog Categories - Admin" />
@@ -128,15 +139,25 @@ export default function BlogCategory({ categories, filters }) {
                             className="border px-3 py-2 rounded-xl"
                         />
 
-                        {/* ADD */}
                         <button
                             onClick={() => {
-                                setForm({ id: null, name: "", slug: "" });
+                                setSlugTouched(false);
+
+                                setErrors({});
+                                setForm({
+                                    id: null,
+                                    name: "",
+                                    slug: "",
+                                    meta_title: "",
+                                    meta_description: "",
+                                });
+
                                 setModal(true);
                             }}
-                            className="bg-blue-600 text-white px-4 py-2 rounded-xl flex items-center gap-2"
+                            className="bg-blue-600 text-white px-4 py-2 rounded-xl flex items-center gap-2 hover:bg-blue-700"
                         >
-                            <Plus size={16} /> Add
+                            <Plus size={16} />
+                            Add Category
                         </button>
 
                     </div>
@@ -184,21 +205,53 @@ export default function BlogCategory({ categories, filters }) {
                                                 <Pencil size={18} />
                                             </button>
 
-                                            {/* DELETE / RESTORE */}
                                             {showTrash ? (
-                                                <button
-                                                    onClick={() =>
-                                                        router.post(route("admin.blog.categories.restore", cat.id))
-                                                    }
-                                                    className="text-green-600"
-                                                >
-                                                    Restore
-                                                </button>
+                                                <>
+                                                    {/* RESTORE */}
+                                                    <button
+                                                        onClick={() =>
+                                                            router.post(
+                                                                route("admin.blog.categories.restore", cat.id)
+                                                            )
+                                                        }
+                                                        className="text-green-600 font-medium"
+                                                    >
+                                                        Restore
+                                                    </button>
+
+                                                    {/* FORCE DELETE */}
+                                                    <button
+                                                        onClick={() => {
+                                                            if (
+                                                                confirm(
+                                                                    "Permanently delete this category?"
+                                                                )
+                                                            ) {
+                                                                router.delete(
+                                                                    route(
+                                                                        "admin.blog.categories.forceDelete",
+                                                                        cat.id
+                                                                    )
+                                                                );
+                                                            }
+                                                        }}
+                                                        className="text-red-600 font-medium inline-flex gap-2 items-center"
+                                                    >
+                                                       <Trash2 size={18} /> Delete Forever
+                                                    </button>
+                                                </>
                                             ) : (
                                                 <button
-                                                    onClick={() =>
-                                                        router.delete(route("admin.blog.categories.destroy", cat.id))
-                                                    }
+                                                    onClick={() => {
+                                                        if (confirm("Move to trash?")) {
+                                                            router.delete(
+                                                                route(
+                                                                    "admin.blog.categories.destroy",
+                                                                    cat.id
+                                                                )
+                                                            );
+                                                        }
+                                                    }}
                                                     className="text-red-600"
                                                 >
                                                     <Trash2 size={18} />
@@ -246,32 +299,122 @@ export default function BlogCategory({ categories, filters }) {
                                 {isEdit ? "Edit Category" : "Add Category"}
                             </h2>
 
+                            {/* ERROR BOX */}
+                            {Object.keys(errors).length > 0 && (
+                                <div className="mb-4 p-3 rounded-xl bg-red-50 border border-red-200">
+                                    <p className="text-red-600 text-sm font-medium">
+                                        Please fix the errors below.
+                                    </p>
+                                </div>
+                            )}
+
                             {/* NAME */}
-                            <input
-                                value={form.name}
-                                onChange={(e) =>
-                                    setForm({ ...form, name: e.target.value })
-                                }
-                                placeholder="Category Name"
-                                className="w-full border p-3 rounded-xl mb-3"
-                            />
+                            <div className="mb-3">
+                                <input
+                                    value={form.name}
+                                    onChange={(e) =>
+                                        setForm({
+                                            ...form,
+                                            name: e.target.value,
+                                        })
+                                    }
+                                    placeholder="Category Name"
+                                    className={`w-full border p-3 rounded-xl transition ${errors.name
+                                        ? "border-red-500 focus:ring-2 focus:ring-red-500"
+                                        : "border-gray-300 focus:ring-2 focus:ring-blue-500"
+                                        }`}
+                                />
+
+                                {errors.name && (
+                                    <p className="text-red-500 text-sm mt-1">
+                                        {errors.name}
+                                    </p>
+                                )}
+                            </div>
 
                             {/* SLUG */}
-                            <input
-                                value={form.slug}
-                                onChange={(e) =>
-                                    setForm({ ...form, slug: e.target.value })
-                                }
-                                placeholder="Slug"
-                                className="w-full border p-3 rounded-xl"
-                            />
+                            <div className="mb-3">
+                                <input
+                                    value={form.slug}
+                                    onChange={(e) => {
+                                        setSlugTouched(true);
+
+                                        setForm({
+                                            ...form,
+                                            slug: e.target.value,
+                                        });
+                                    }}
+                                    placeholder="Slug"
+                                    className={`w-full border p-3 rounded-xl transition ${errors.slug
+                                        ? "border-red-500 focus:ring-2 focus:ring-red-500"
+                                        : "border-gray-300 focus:ring-2 focus:ring-blue-500"
+                                        }`}
+                                />
+
+                                {errors.slug && (
+                                    <p className="text-red-500 text-sm mt-1">
+                                        {errors.slug}
+                                    </p>
+                                )}
+                            </div>
+
+
+                            {/* META TITLE */}
+                            <div className="mb-3">
+                                <input
+                                    value={form.meta_title}
+                                    onChange={(e) =>
+                                        setForm({
+                                            ...form,
+                                            meta_title: e.target.value,
+                                        })
+                                    }
+                                    placeholder="Meta Title"
+                                    className={`w-full border p-3 rounded-xl transition ${errors.meta_title
+                                        ? "border-red-500 focus:ring-2 focus:ring-red-500"
+                                        : "border-gray-300 focus:ring-2 focus:ring-blue-500"
+                                        }`}
+                                />
+
+                                {errors.meta_title && (
+                                    <p className="text-red-500 text-sm mt-1">
+                                        {errors.meta_title}
+                                    </p>
+                                )}
+                            </div>
+
+                            {/* META DESCRIPTION */}
+                            <div className="mb-3">
+                                <textarea
+                                    rows="4"
+                                    value={form.meta_description}
+                                    onChange={(e) =>
+                                        setForm({
+                                            ...form,
+                                            meta_description: e.target.value,
+                                        })
+                                    }
+                                    placeholder="Meta Description"
+                                    className={`w-full border p-3 rounded-xl resize-none transition ${errors.meta_description
+                                        ? "border-red-500 focus:ring-2 focus:ring-red-500"
+                                        : "border-gray-300 focus:ring-2 focus:ring-blue-500"
+                                        }`}
+                                />
+
+                                {errors.meta_description && (
+                                    <p className="text-red-500 text-sm mt-1">
+                                        {errors.meta_description}
+                                    </p>
+                                )}
+                            </div>
 
                             {/* BUTTONS */}
-                            <div className="flex justify-end gap-3 mt-4">
+                            <div className="flex justify-end gap-3 mt-5">
 
                                 <button
                                     onClick={closeModal}
-                                    className="px-4 py-2 bg-gray-200 rounded-xl"
+                                    disabled={loading}
+                                    className="px-4 py-2 bg-gray-200 hover:bg-gray-300 rounded-xl transition"
                                 >
                                     Cancel
                                 </button>
@@ -279,8 +422,13 @@ export default function BlogCategory({ categories, filters }) {
                                 <button
                                     onClick={submit}
                                     disabled={loading}
-                                    className={`px-4 py-2 rounded-xl text-white flex items-center justify-center gap-2 ${isEdit ? "bg-green-600" : "bg-blue-600"
-                                        } ${loading ? "opacity-70 cursor-not-allowed" : ""}`}
+                                    className={`px-4 py-2 rounded-xl text-white flex items-center justify-center gap-2 transition ${isEdit
+                                        ? "bg-green-600 hover:bg-green-700"
+                                        : "bg-blue-600 hover:bg-blue-700"
+                                        } ${loading
+                                            ? "opacity-70 cursor-not-allowed"
+                                            : ""
+                                        }`}
                                 >
                                     {loading ? (
                                         <>
@@ -297,18 +445,18 @@ export default function BlogCategory({ categories, filters }) {
                                                     stroke="currentColor"
                                                     strokeWidth="4"
                                                 />
+
                                                 <path
                                                     className="opacity-75"
                                                     fill="currentColor"
                                                     d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"
                                                 />
                                             </svg>
+
                                             Saving...
                                         </>
                                     ) : (
-                                        <>
-                                            {isEdit ? "Update" : "Save"}
-                                        </>
+                                        isEdit ? "Update" : "Save"
                                     )}
                                 </button>
 

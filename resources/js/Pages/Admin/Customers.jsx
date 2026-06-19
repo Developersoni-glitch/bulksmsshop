@@ -6,24 +6,30 @@ import { Eye } from "lucide-react";
 export default function Customers({ customers, filters }) {
 
 
-    const [search, setSearch]=useState(filters?.search||"");
+    const [search, setSearch] = useState(filters?.search || "");
+    const [fromDate, setFromDate] = useState(filters?.from_date || "");
+    const [toDate, setToDate] = useState(filters?.to_date || "");
 
 
     useEffect(() => {
-        const timeout=setTimeout(() => {
+        const timeout = setTimeout(() => {
             router.get(
                 route("admin.customers"),
-                { search },
+                {
+                    search,
+                    from_date: fromDate,
+                    to_date: toDate,
+                },
                 {
                     preserveState: true,
                     replace: true,
                     preserveScroll: true,
                 }
             );
-        }, 500); // 500ms delay
+        }, 500);
 
         return () => clearTimeout(timeout);
-    }, [search]);
+    }, [search, fromDate, toDate]);
 
     return (
         <AdminLayout>
@@ -43,13 +49,46 @@ export default function Customers({ customers, filters }) {
                         </p>
                     </div>
 
-                    <input
-                        type="text"
-                        placeholder="Search customers..."
-                        value={search}
-                        onChange={(e) => setSearch(e.target.value)}
-                        className="w-full md:w-80 px-4 py-2 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500"
-                    />
+                    <div className="flex flex-wrap items-center gap-3">
+
+                        {/* Search */}
+                        <input
+                            type="text"
+                            placeholder="Search customers..."
+                            value={search}
+                            onChange={(e) => setSearch(e.target.value)}
+                            className="w-full md:w-72 px-4 py-2 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        />
+
+                        {/* From Date */}
+                        <input
+                            type="date"
+                            value={fromDate}
+                            onChange={(e) => setFromDate(e.target.value)}
+                            className="px-4 py-2 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        />
+
+                        {/* To Date */}
+                        <input
+                            type="date"
+                            value={toDate}
+                            onChange={(e) => setToDate(e.target.value)}
+                            className="px-4 py-2 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        />
+
+                        {/* Reset */}
+                        <button
+                            onClick={() => {
+                                setSearch("");
+                                setFromDate("");
+                                setToDate("");
+                            }}
+                            className="px-4 py-2 bg-gray-200 hover:bg-gray-300 rounded-xl"
+                        >
+                            Reset
+                        </button>
+
+                    </div>
 
                 </div>
 
@@ -58,7 +97,7 @@ export default function Customers({ customers, filters }) {
                 {/* mobile view */}
 
                 <div className="block md:hidden space-y-4">
-                    {customers?.data?.length>0? (
+                    {customers?.data?.length > 0 ? (
                         customers.data.map((customer, index) => (
                             <div
                                 key={customer.id}
@@ -70,7 +109,7 @@ export default function Customers({ customers, filters }) {
                                     </h3>
 
                                     <span className="text-xs bg-blue-50 text-blue-600 px-2 py-1 rounded-lg">
-                                        #{index+1}
+                                        #{index + 1}
                                     </span>
                                 </div>
 
@@ -87,7 +126,7 @@ export default function Customers({ customers, filters }) {
 
                                     <p className="text-gray-600">
                                         <span className="font-medium">Address:</span>{" "}
-                                        {customer.address||"-"}
+                                        {customer.address || "-"}
                                     </p>
 
                                     <p className="text-gray-600">
@@ -104,7 +143,7 @@ export default function Customers({ customers, filters }) {
                                 </div>
                             </div>
                         ))
-                    ):(
+                    ) : (
                         <div className="bg-white rounded-2xl p-8 text-center">
                             <p className="font-semibold text-gray-600">
                                 No Customers Found
@@ -134,14 +173,14 @@ export default function Customers({ customers, filters }) {
                             </thead>
 
                             <tbody>
-                                {customers?.data?.length>0? (
+                                {customers?.data?.length > 0 ? (
                                     customers.data.map((customer, index) => (
                                         <tr
                                             key={customer.id}
                                             className="border-b hover:bg-gray-50 transition"
                                         >
                                             <td className="p-4 text-sm">
-                                                {index+1}
+                                                {index + 1}
                                             </td>
 
                                             <td className="p-4 font-medium text-gray-700">
@@ -157,7 +196,7 @@ export default function Customers({ customers, filters }) {
                                             </td>
 
                                             <td className="p-4 text-sm text-gray-500">
-                                                {customer.address||"-"}
+                                                {customer.address || "-"}
                                             </td>
 
                                             <td className="p-4 text-sm text-gray-500">
@@ -171,7 +210,7 @@ export default function Customers({ customers, filters }) {
                                             </td>
                                         </tr>
                                     ))
-                                ):(
+                                ) : (
                                     <tr>
                                         <td
                                             colSpan="6"
@@ -189,7 +228,7 @@ export default function Customers({ customers, filters }) {
 
                     {/* PAGINATION YAHA LAGANI HAI */}
 
-                    {customers.last_page>1&&(
+                    {customers.last_page > 1 && (
                         <div className="flex flex-col lg:flex-row lg:justify-between lg:items-center gap-4 p-4 border-t">
 
                             <p className="text-sm text-gray-500">
@@ -200,14 +239,14 @@ export default function Customers({ customers, filters }) {
                                 {customers.links.map((link, index) => (
                                     <Link
                                         key={index}
-                                        href={link.url||"#"}
+                                        href={link.url || "#"}
                                         dangerouslySetInnerHTML={{ __html: link.label }}
                                         className={`px-3 py-2 rounded-lg border text-sm ${link.active
                                             ? "bg-blue-600 text-white border-blue-600"
-                                            :"bg-white text-gray-700"
+                                            : "bg-white text-gray-700"
                                             } ${!link.url
                                                 ? "opacity-50 pointer-events-none"
-                                                :"hover:bg-gray-100"
+                                                : "hover:bg-gray-100"
                                             }`}
                                     />
                                 ))}

@@ -52,6 +52,7 @@ export default function PageLayout({
         "/orders",
         "/billing",
         "/profile",
+        "/bulk-sms"
     ];
 
     const shouldHideBreadcrumb =

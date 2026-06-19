@@ -8,6 +8,7 @@ use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\OrderController;
 use App\Http\Controllers\Admin\SettingController;
 use App\Http\Controllers\Admin\BlogCategoryController;
+use App\Http\Controllers\Admin\BlogController;
 use App\Http\Controllers\Auth\OtpVerificationController;
 use App\Http\Controllers\Customer\BillingController;
 use App\Http\Controllers\Customer\DashboardController as CustomerDashboard;
@@ -66,6 +67,15 @@ Route::get('/terms-conditions', fn () => Inertia::render(component: 'TermsCondit
 Route::get('/privacy-policy', fn () => Inertia::render(component: 'PrivacyPolicy'));
 // Route::get('/sitemap', fn () => Inertia::render(component: 'SiteMap'));
 Route::get('/dlt-guideline', fn () => Inertia::render(component: 'DltGuideline'));
+
+// landing page bulksms
+Route::get('/bulk-sms', function () {
+    return Inertia::render('BulkSMSLanding', [
+        'razorpayKey' => config('razorpay.key')
+    ]);
+});
+
+
 
 Route::get('/blog', function (Request $request) {
     return Inertia::render('Blog', [
@@ -141,49 +151,78 @@ Route::prefix('admin')->group(function () {
             Route::get('/blog/categories', [BlogCategoryController::class, 'index'])->name('admin.blog.categories');
             Route::post('/blog/categories', [BlogCategoryController::class, 'store'])->name('admin.blog.categories');
 
-
-            // Route::get('/blog/categories/create', [BlogCategoryController::class, 'create'])->name('admin.blog.categories.create');
+             Route::post('/blog-categories/{id}/restore',[BlogCategoryController::class, 'restore'])->name('admin.blog.categories.restore');
 
             Route::put('/blog/categories/{id}', [BlogCategoryController::class, 'update'])->name('admin.blog.categories.update');
             Route::get('/blog/categories/{id}/edit', [BlogCategoryController::class, 'edit'])->name('admin.blog.categories.edit');
 
             Route::delete('/blog/categories/{id}', [BlogCategoryController::class, 'destroy'])->name('admin.blog.categories.destroy');
-          
-            //Profile route
-        Route::post('/profile/update', [AdminAuthController::class, 'updateProfile'])
-            ->name('admin.profile.update');
 
-            // Website Setting routes
-        Route::get('/settings/website', [SettingController::class, 'websiteSetting'])
-            ->name('settings.website');
+            Route::delete('/blog-categories/{id}/force-delete',[BlogCategoryController::class, 'forceDelete'])->name('admin.blog.categories.forceDelete');
 
-        Route::post('/settings/website', [SettingController::class, 'updateWebsiteSetting'])
-            ->name('settings.website.update');
+                // Blog Listing
+                Route::get('/blogs', [BlogController::class, 'index'])
+                    ->name('admin.blogs');
 
-        // SMTP Settings Page (GET)
-        Route::get('/settings/smtp', [SettingController::class, 'smtp'])
-            ->name('smtp');
-
-        // SMTP Settings Update (POST)
-        Route::post('/settings/smtp', [SettingController::class, 'updateSmtp'])
-            ->name('smtp.update');
+                // Store Blog
+                Route::post('/blogs', [BlogController::class, 'store'])
+                    ->name('admin.blogs.store');
 
 
-              // Seo Settings Page 
-            Route::get('/settings/seo', [SettingController::class, 'seo'])
-        ->name('settings.seo');
+                    Route::post('/blogs/editor-upload', [BlogController::class, 'upload'])
+                   ->name('admin.blogs.editor.upload');
 
-            Route::post('/settings/seo', [SettingController::class, 'updateSeo'])
-                ->name('settings.seo.update');
+                // Update Blog
+                Route::put('/blogs/{blog}', [BlogController::class, 'update'])
+                    ->name('admin.blogs.update');
+
+                // Soft Delete
+                Route::delete('/blogs/{blog}', [BlogController::class, 'destroy'])
+                    ->name('admin.blogs.destroy');
+
+                // Restore
+                Route::post('/blogs/{id}/restore', [BlogController::class, 'restore'])
+                    ->name('admin.blogs.restore');
+
+                // Force Delete
+                Route::delete('/blogs/{id}/force-delete', [BlogController::class, 'forceDelete'])
+                    ->name('admin.blogs.forceDelete');
+                
+                    //Profile route
+                    Route::post('/profile/update', [AdminAuthController::class, 'updateProfile'])
+                    ->name('admin.profile.update');
+
+                    // Website Setting routes
+                    Route::get('/settings/website', [SettingController::class, 'websiteSetting'])
+                    ->name('settings.website');
+
+                Route::post('/settings/website', [SettingController::class, 'updateWebsiteSetting'])
+                    ->name('settings.website.update');
+
+                // SMTP Settings Page (GET)
+                Route::get('/settings/smtp', [SettingController::class, 'smtp'])
+                    ->name('smtp');
+
+                // SMTP Settings Update (POST)
+                Route::post('/settings/smtp', [SettingController::class, 'updateSmtp'])
+                    ->name('smtp.update');
 
 
-      // Payment Settings Page 
-          Route::get('/settings/payment', [SettingController::class, 'paymentSetting'])
-        ->name('payment.settings');
+                    // Seo Settings Page 
+                    Route::get('/settings/seo', [SettingController::class, 'seo'])
+                ->name('settings.seo');
 
-         Route::post('/settings/payment', [SettingController::class, 'paymentUpdate'])
-          ->name('payment.update');
-    });
+                    Route::post('/settings/seo', [SettingController::class, 'updateSeo'])
+                        ->name('settings.seo.update');
+
+
+            // Payment Settings Page 
+                Route::get('/settings/payment', [SettingController::class, 'paymentSetting'])
+                ->name('payment.settings');
+
+                Route::post('/settings/payment', [SettingController::class, 'paymentUpdate'])
+                ->name('payment.update');
+            });
 
 });
 
