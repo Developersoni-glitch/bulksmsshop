@@ -9,6 +9,7 @@ import FullPageLoader from "@/Components/FullPageLoader";
 import FrontendLayout from "@/Layouts/FrontendLayout";
 
 
+
 createInertiaApp({
     title: (title) => `${title}`,
 

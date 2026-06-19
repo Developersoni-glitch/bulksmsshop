@@ -675,3 +675,12 @@ body {
 .animate-float-fast {
   animation: float-fast 4s ease-in-out infinite;
 }
+
+.ql-editor {
+  min-height: 250px;   /* height increase */
+  font-size: 16px;
+}
+
+.ql-container {
+  min-height: 250px;
+}

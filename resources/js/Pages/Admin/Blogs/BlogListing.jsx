@@ -3,9 +3,12 @@ import AdminLayout from "@/Layouts/AdminLayout";
 import { Head, router } from "@inertiajs/react";
 import { Pencil, Trash2, Plus } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Editor } from "@tinymce/tinymce-react";
 
 import { useForm } from "@inertiajs/react";
+
+
+import ReactQuill from "react-quill";
+import "react-quill/dist/quill.snow.css";
 
 
 
@@ -29,7 +32,10 @@ export default function BlogListing({ blogs, categories, filters }) {
     const { post } = useForm();
 
 
-    const quillRef = useRef(null);
+
+
+
+
 
     // ================= MODAL =================
     const [modal, setModal] = useState(false);
@@ -133,33 +139,6 @@ export default function BlogListing({ blogs, categories, filters }) {
     };
 
 
-    const imageHandler = () => {
-        const input = document.createElement("input");
-        input.setAttribute("type", "file");
-        input.setAttribute("accept", "image/*");
-        input.click();
-
-        input.onchange = () => {
-            const file = input.files[0];
-            if (!file) return;
-
-            const formData = new FormData();
-            formData.append("image", file);
-
-            router.post(route("admin.blogs.editor.upload"), formData, {
-                forceFormData: true,
-                onSuccess: (page) => {
-                    const imageUrl = page.props.url; // backend se return hona chahiye
-
-                    const quill = quillRef.current.getEditor();
-                    const range = quill.getSelection(true);
-
-                    quill.insertEmbed(range.index, "image", imageUrl);
-                },
-            });
-        };
-    };
-
 
     const imagePreview =
         form.image
@@ -169,22 +148,48 @@ export default function BlogListing({ blogs, categories, filters }) {
             : null;
 
 
-    const modules = {
-        toolbar: {
-            container: [
-                [{ header: [1, 2, 3, false] }],
-                ["bold", "italic", "underline", "strike"],
-                [{ color: [] }, { background: [] }],
-                [{ list: "ordered" }, { list: "bullet" }],
-                ["blockquote", "code-block"],
-                ["link", "image"],
-                ["clean"],
-            ],
-            handlers: {
-                image: imageHandler,
-            },
-        },
-    };
+            const imageHandler = function () {
+  const input = document.createElement("input");
+  input.setAttribute("type", "file");
+  input.setAttribute("accept", "image/*");
+  input.click();
+
+  input.onchange = async () => {
+    const file = input.files[0];
+
+    const formData = new FormData();
+    formData.append("image", file);
+
+    // yaha apni API call karo
+    const res = await fetch("/api/upload-image", {
+      method: "POST",
+      body: formData,
+    });
+
+    const data = await res.json();
+
+    const url = data.url; 
+
+    const editor = this.quill;
+    const range = editor.getSelection();
+
+    editor.insertEmbed(range.index, "image", url);
+  };
+};
+
+const modules = {
+  toolbar: {
+    container: [
+      ["bold", "italic", "underline"],
+      [{ list: "ordered" }, { list: "bullet" }],
+      ["link", "image"],
+      ["clean"],
+    ],
+    handlers: {
+      image: imageHandler,
+    },
+  },
+};
 
 
 
@@ -638,16 +643,20 @@ export default function BlogListing({ blogs, categories, filters }) {
                                     <label className="block mb-2 font-medium">
                                         Blog Description
                                     </label>
+                              
+
+
                                     <ReactQuill
-                                        theme="snow"
                                         value={form.description}
-                                        onChange={(value) =>
+                                        onChange={(val) =>
                                             setForm((prev) => ({
                                                 ...prev,
-                                                description: value,
+                                                description: val,
                                             }))
                                         }
-                                        modules={modules}
+                                         modules={modules}
+
+                                          placeholder="Write your blog content here..."
                                     />
 
                                 </div>

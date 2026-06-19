@@ -129,7 +129,7 @@ const Sidebar=({ open, setOpen }) => {
                             <Link
                                 href="/admin/blogs"
                                 className={`flex items-center gap-2 px-3 py-2 rounded-lg text-sm
-                                    ${isActive("/admin//blogs")
+                                    ${isActive("/admin/blogs")
                                         ? "bg-blue-50 text-blue-600"
                                         :"text-gray-600 hover:bg-gray-100"
                                     }`}
