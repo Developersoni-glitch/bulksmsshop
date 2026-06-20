@@ -18,6 +18,7 @@ return new class extends Migration
                 $table->foreignId('category_id');
                 $table->string('image')->nullable();
                 $table->longText('description');
+                $table->boolean('status')->default(1);
                 $table->string('meta_title')->nullable();
                 $table->text('meta_description')->nullable();
                 $table->softDeletes();

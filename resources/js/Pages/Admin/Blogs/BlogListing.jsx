@@ -1,12 +1,9 @@
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect, useRef, useMemo } from "react";
 import AdminLayout from "@/Layouts/AdminLayout";
 import { Head, router } from "@inertiajs/react";
 import { Pencil, Trash2, Plus } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
-
 import { useForm } from "@inertiajs/react";
-
-
 import ReactQuill from "react-quill";
 import "react-quill/dist/quill.snow.css";
 
@@ -32,11 +29,6 @@ export default function BlogListing({ blogs, categories, filters }) {
     const { post } = useForm();
 
 
-
-
-
-
-
     // ================= MODAL =================
     const [modal, setModal] = useState(false);
 
@@ -54,14 +46,14 @@ export default function BlogListing({ blogs, categories, filters }) {
     const isEdit = form.id !== null;
 
     // ================= AUTO SLUG =================
-    useEffect(() => {
-        if (!slugTouched) {
-            setForm((prev) => ({
-                ...prev,
-                slug: generateSlug(prev.title),
-            }));
-        }
-    }, [form.title, slugTouched]);
+  useEffect(() => {
+    if (!slugTouched) {
+        setForm((prev) => ({
+            ...prev,
+            slug: generateSlug(prev.title),
+        }));
+    }
+}, [form.title, slugTouched]);
 
     // ================= SEARCH =================
     useEffect(() => {
@@ -100,6 +92,10 @@ export default function BlogListing({ blogs, categories, filters }) {
 
         if (form.image instanceof File) {
             payload.image = form.image;
+        }
+
+        if (isEdit) {
+            payload._method = "PUT";
         }
 
         const url = isEdit
@@ -143,54 +139,51 @@ export default function BlogListing({ blogs, categories, filters }) {
     const imagePreview =
         form.image
             ? typeof form.image === "string"
-                ? form.image
+                ? `/storage/${form.image}`
                 : URL.createObjectURL(form.image)
             : null;
 
+    const imageHandler = function () {
+        const input = document.createElement("input");
+        input.setAttribute("type", "file");
+        input.setAttribute("accept", "image/*");
+        input.click();
 
-            const imageHandler = function () {
-  const input = document.createElement("input");
-  input.setAttribute("type", "file");
-  input.setAttribute("accept", "image/*");
-  input.click();
+        input.onchange = async () => {
+            const file = input.files[0];
 
-  input.onchange = async () => {
-    const file = input.files[0];
+            const formData = new FormData();
+            formData.append("image", file);
 
-    const formData = new FormData();
-    formData.append("image", file);
+            const res = await fetch("/editor/upload-image", {
+                method: "POST",
+                body: formData,
+            });
 
-    // yaha apni API call karo
-    const res = await fetch("/api/upload-image", {
-      method: "POST",
-      body: formData,
-    });
+            const data = await res.json();
 
-    const data = await res.json();
+            const url = data.url;
 
-    const url = data.url; 
+            const editor = this.quill;
+            const range = editor.getSelection();
 
-    const editor = this.quill;
-    const range = editor.getSelection();
+            editor.insertEmbed(range.index, "image", url);
+        };
+    };
 
-    editor.insertEmbed(range.index, "image", url);
-  };
-};
-
-const modules = {
-  toolbar: {
-    container: [
-      ["bold", "italic", "underline"],
-      [{ list: "ordered" }, { list: "bullet" }],
-      ["link", "image"],
-      ["clean"],
-    ],
-    handlers: {
-      image: imageHandler,
-    },
-  },
-};
-
+    const modules = useMemo(() => ({
+        toolbar: {
+            container: [
+                ["bold", "italic", "underline"],
+                [{ list: "ordered" }, { list: "bullet" }],
+                ["link", "image"],
+                ["clean"],
+            ],
+            handlers: {
+                image: imageHandler,
+            },
+        },
+    }), []);
 
 
     return (
@@ -259,15 +252,12 @@ const modules = {
 
                         <thead className="bg-slate-700 text-white">
                             <tr>
-                                <th className="p-4">Image</th>
-                                <th className="p-4">Title</th>
-                                <th className="p-4">Category</th>
-                                <th className="p-4">Meta Title</th>
-                                <th className="p-4">Meta Description</th>
-                                <th className="p-4">Description</th>
-                                <th className="p-4">Status</th>
-                                <th className="p-4">Date</th>
-                                <th className="p-4">Actions</th>
+                                <th className="p-4 text-left">Image</th>
+                                <th className="p-4 text-left">Title</th>
+                                <th className="p-4 text-left">Category</th>
+                                <th className="p-4 text-left">Status</th>
+                                <th className="p-4 text-left">Date</th>
+                                <th className="p-4 text-left">Actions</th>
                             </tr>
                         </thead>
 
@@ -278,28 +268,18 @@ const modules = {
 
                                         <td className="p-4">
                                             <img
-                                                src={blog.image}
+                                                src={`/storage/${blog.image}`}
                                                 alt={blog.title}
                                                 className="w-16 h-12 object-cover rounded"
                                             />
                                         </td>
 
-                                        <td className="p-4 font-medium">
+                                        <td className="p-4 font-medium truncate">
                                             {blog.title}
                                         </td>
 
                                         <td className="p-4">
                                             {blog.category?.name}
-                                        </td>
-
-                                        <td className="p-4 max-w-xs truncate">
-                                            {blog.meta_title || "-"}
-                                        </td>
-
-                                        <td className="p-4 max-w-sm">
-                                            <div className="truncate" title={blog.meta_description}>
-                                                {blog.meta_description || "-"}
-                                            </div>
                                         </td>
 
                                         <td className="p-4">
@@ -318,22 +298,26 @@ const modules = {
                                             {new Date(blog.created_at).toLocaleDateString("en-IN")}
                                         </td>
 
-                                        <td className="p-4 flex gap-3">
+
+
+                                        <td className="p-4 flex gap-3 mt-2">
                                             {/* EDIT */}
                                             <button
                                                 onClick={() => {
-                                                    setSlugTouched(true);
+                                                    setSlugTouched(false);
+
                                                     setForm({
                                                         id: blog.id,
                                                         title: blog.title || "",
                                                         slug: blog.slug || "",
                                                         category_id: blog.category_id || "",
-                                                        image: null,
+                                                        image: blog.image || null,
                                                         meta_title: blog.meta_title || "",
                                                         meta_description: blog.meta_description || "",
                                                         description: blog.description || "",
                                                         status: blog.status ?? 1,
                                                     });
+
                                                     setModal(true);
                                                 }}
                                                 className="text-blue-600"
@@ -485,12 +469,13 @@ const modules = {
                                         type="text"
                                         value={form.slug}
                                         placeholder="Enter blog slug"
-                                        onChange={(e) =>
-                                            setForm((prev) => ({
-                                                ...prev,
+                                        onChange={(e) => {
+                                            setSlugTouched(true);
+                                            setForm({
+                                                ...form,
                                                 slug: e.target.value,
-                                            }))
-                                        }
+                                            });
+                                        }}
                                         className="w-full border rounded-xl p-3"
                                     />
 
@@ -643,10 +628,10 @@ const modules = {
                                     <label className="block mb-2 font-medium">
                                         Blog Description
                                     </label>
-                              
 
 
                                     <ReactQuill
+                                        theme="snow"
                                         value={form.description}
                                         onChange={(val) =>
                                             setForm((prev) => ({
@@ -654,9 +639,9 @@ const modules = {
                                                 description: val,
                                             }))
                                         }
-                                         modules={modules}
-
-                                          placeholder="Write your blog content here..."
+                                        modules={modules}
+                                        placeholder="Write your blog content here..."
+                                        className="bg-white"
                                     />
 
                                 </div>

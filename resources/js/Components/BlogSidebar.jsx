@@ -20,7 +20,7 @@ import {
     //     "API Integration"
     // ];
 
-export default function BlogSidebar({ search, setSearch }) {
+export default function BlogSidebar({ search, setSearch,blogs = [] }) {
 
 
     const [detailSearch, setDetailSearch] = useState("");

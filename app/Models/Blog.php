@@ -12,5 +12,17 @@ class Blog extends Model
 
      protected $guarded = [];
 
+
+public function category()
+{
+    return $this->belongsTo(BlogCategory::class, 'category_id');
+}
+
+
+    public function blogs()
+{
+    return $this->hasMany(Blog::class, 'category_id');
+}
+
     
 }

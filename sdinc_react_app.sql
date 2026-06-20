@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1:3307
--- Generation Time: Jun 19, 2026 at 01:18 PM
+-- Generation Time: Jun 20, 2026 at 11:36 AM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -34,12 +34,23 @@ CREATE TABLE `blogs` (
   `category_id` bigint(20) UNSIGNED NOT NULL,
   `image` varchar(255) DEFAULT NULL,
   `description` longtext NOT NULL,
+  `status` tinyint(1) NOT NULL DEFAULT 1,
   `meta_title` varchar(255) DEFAULT NULL,
   `meta_description` text DEFAULT NULL,
   `deleted_at` timestamp NULL DEFAULT NULL,
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `blogs`
+--
+
+INSERT INTO `blogs` (`id`, `title`, `slug`, `category_id`, `image`, `description`, `status`, `meta_title`, `meta_description`, `deleted_at`, `created_at`, `updated_at`) VALUES
+(1, 'Use And Process Of Bulk SMS API', 'fsfsfs', 3, 'blogs/Is04Ly774linXfdn3K5AR2hFfl6AlJZVAgBhcNyt.png', '<p>Integrate Bulk SMS APIs into your applications quickly and efficiently.</p><p><br></p><p>Copy our API coding and paste it into your application to start sending SMS.</p><p>API integration allows developers to automate SMS notifications, OTPs, alerts and transactional communications.</p><p><br></p><h2><strong>Why Use SMS API?</strong></h2><ul><li>Easy Integration</li><li>Real-time Delivery</li><li>Secure Communication</li><li>Developer Friendly</li></ul><p><br></p><p><br></p>', 1, 'Use And Process Of Bulk SMS API', 'Use And Process Of Bulk SMS API', '2026-06-20 07:25:35', '2026-06-20 05:26:41', '2026-06-20 07:25:35'),
+(2, 'Which Bulk SMS Software is Easy to Use', 'which-bulk-sms-software-is-easy-to-use', 3, 'blogs/FHk3TGHM9bxjxvO81RT7CvEimUyLoubypG2VmWsc.png', '<p><span style=\"background-color: rgb(249, 250, 251); color: rgb(55, 65, 81);\">Bulk SMS software enables users to send SMS directly from Excel sheets with ease.</span></p><p><br></p><p>Bulk SMS software enables you to send SMS directly from your Excel sheet without uploading files anywhere.</p><p>Our Bulk SMS software is lightweight, easy to use and saves system resources. It works as a Microsoft Excel Plug-in and allows personalized messaging.</p><p><br></p><h2><strong>Key Features</strong></h2><ul><li>Excel Integration</li><li>Bulk SMS Sending</li><li>Personalized Messages</li><li>No Duplicate Numbers</li><li>Fast Delivery</li></ul><p><br></p>', 1, 'Which Bulk SMS Software is Easy to Use', 'Which Bulk SMS Software is Easy to Use', NULL, '2026-06-20 06:16:36', '2026-06-20 06:16:36'),
+(3, 'Use And Process Of Bulk SMS API', 'use-and-process-of-bulk-sms-api', 3, 'blogs/ZOZhr3s0ENo2VRqMQsYXPem3vh4F1ezO6Vd71S0b.png', '<p><span style=\"background-color: rgb(249, 250, 251); color: rgb(55, 65, 81);\">Integrate Bulk SMS APIs into your applications quickly and efficiently.</span></p><p><br></p><p>Copy our API coding and paste it into your application to start sending SMS.</p><p>API integration allows developers to automate SMS notifications, OTPs, alerts and transactional communications.</p><p><br></p><h2><strong>Why Use SMS API?</strong></h2><ul><li>Easy Integration</li><li>Real-time Delivery</li><li>Secure Communication</li><li>Developer Friendly</li></ul><p><br></p>', 1, 'Use And Process Of Bulk SMS API', 'Use And Process Of Bulk SMS API', NULL, '2026-06-20 06:17:46', '2026-06-20 06:17:46'),
+(4, 'Bulk SMS Reseller', 'bulk-sms-reseller', 3, 'blogs/rc2OPcONOfXtv6UmJMkje1suA0yZJw279WT32Bxj.png', '<p><span style=\"color: rgb(55, 65, 81); background-color: rgb(249, 250, 251);\">Become a Bulk SMS partner and grow your business with zero investment.</span></p><p><br></p><p>Bulk SMS Shop invites individuals to join us as business partners.</p><p>We provide high-quality SMS services, dedicated account managers and excellent profit opportunities for resellers.</p><p><br></p><h2><strong>Reseller Benefits</strong></h2><ul><li>Zero Investment</li><li>Dedicated Support</li><li>Recurring Revenue</li><li>Business Growth Opportunities</li></ul>', 1, 'Bulk SMS Reseller', 'Bulk SMS Reseller', NULL, '2026-06-20 06:19:07', '2026-06-20 06:25:44');
 
 -- --------------------------------------------------------
 
@@ -65,8 +76,7 @@ CREATE TABLE `blog_categories` (
 --
 
 INSERT INTO `blog_categories` (`id`, `name`, `slug`, `description`, `meta_title`, `meta_description`, `status`, `created_at`, `updated_at`, `deleted_at`) VALUES
-(3, 'Bulk SMS', 'bulk-sms', NULL, 'Bulk SMS', 'Bulk SMS', 1, '2026-06-19 04:56:10', '2026-06-19 04:56:10', NULL),
-(4, 'API integration', 'api-integration', NULL, 'API integration', 'API integration', 1, '2026-06-19 04:56:45', '2026-06-19 04:56:45', NULL);
+(3, 'Bulk SMS', 'bulk-sms', NULL, 'Bulk SMS', 'Bulk SMS', 1, '2026-06-19 04:56:10', '2026-06-19 04:56:10', NULL);
 
 -- --------------------------------------------------------
 
@@ -223,7 +233,7 @@ INSERT INTO `migrations` (`id`, `migration`, `batch`) VALUES
 (23, '2026_06_14_191056_create_settings_table', 5),
 (24, '2026_06_15_112226_create_page_seos_table', 6),
 (26, '2026_06_18_163253_create_blog_categories_table', 7),
-(27, '2026_06_19_104613_create_blogs_table', 8);
+(28, '2026_06_19_104613_create_blogs_table', 8);
 
 -- --------------------------------------------------------
 
@@ -708,7 +718,7 @@ ALTER TABLE `users`
 -- AUTO_INCREMENT for table `blogs`
 --
 ALTER TABLE `blogs`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
 -- AUTO_INCREMENT for table `blog_categories`
@@ -738,7 +748,7 @@ ALTER TABLE `jobs`
 -- AUTO_INCREMENT for table `migrations`
 --
 ALTER TABLE `migrations`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=28;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=29;
 
 --
 -- AUTO_INCREMENT for table `orders`

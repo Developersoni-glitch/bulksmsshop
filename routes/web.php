@@ -9,6 +9,7 @@ use App\Http\Controllers\Admin\OrderController;
 use App\Http\Controllers\Admin\SettingController;
 use App\Http\Controllers\Admin\BlogCategoryController;
 use App\Http\Controllers\Admin\BlogController;
+use App\Http\Controllers\BlogController as FrontBlogController;
 use App\Http\Controllers\Auth\OtpVerificationController;
 use App\Http\Controllers\Customer\BillingController;
 use App\Http\Controllers\Customer\DashboardController as CustomerDashboard;
@@ -20,18 +21,22 @@ use Illuminate\Foundation\Application;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
+use App\Http\Controllers\HomeController;
 
 /* ----------------------Frontend Routes------------------------- */
 require __DIR__.'/auth.php';
 
-Route::get('/', function () {
-    return Inertia::render('Welcome', [
-        'canLogin' => Route::has('login'),
-        'canRegister' => Route::has('register'),
-        'laravelVersion' => Application::VERSION,
-        'phpVersion' => PHP_VERSION,
-    ]);
-});
+// Route::get('/', function () {
+//     return Inertia::render('Welcome', [
+//         'canLogin' => Route::has('login'),
+//         'canRegister' => Route::has('register'),
+//         'laravelVersion' => Application::VERSION,
+//         'phpVersion' => PHP_VERSION,
+//     ]);
+// });
+
+Route::get('/', [HomeController::class, 'index'])
+    ->name('home');
 
 Route::get('/rcs-business-messaging', fn () => Inertia::render('RcsBusinessMessaging'));
 Route::get('/promotional-sms', fn () => Inertia::render('PromotionalSms'));
@@ -76,12 +81,15 @@ Route::get('/bulk-sms', function () {
 });
 
 
+Route::get('/blog', [FrontBlogController::class, 'Blog'])
+    ->name('blogs');
 
-Route::get('/blog', function (Request $request) {
-    return Inertia::render('Blog', [
-        'initialSearch' => $request->search ?? '',
-    ]);
-});
+
+// Route::get('/blog', function (Request $request) {
+//     return Inertia::render('Blog', [
+//         'initialSearch' => $request->search ?? '',
+//     ]);
+// });
 
 Route::get('/blog/{slug}', fn ($slug) => Inertia::render('BlogDetail', [
     'slug' => $slug,
@@ -169,7 +177,7 @@ Route::prefix('admin')->group(function () {
                     ->name('admin.blogs.store');
 
 
-                    Route::post('/blogs/editor-upload', [BlogController::class, 'upload'])
+                    Route::post('/editor/upload-image', [BlogController::class, 'upload'])
                    ->name('admin.blogs.editor.upload');
 
                 // Update Blog
@@ -178,15 +186,15 @@ Route::prefix('admin')->group(function () {
 
                 // Soft Delete
                 Route::delete('/blogs/{blog}', [BlogController::class, 'destroy'])
-                    ->name('admin.blogs.destroy');
+                    ->name('admin.blog.destroy');
 
                 // Restore
                 Route::post('/blogs/{id}/restore', [BlogController::class, 'restore'])
-                    ->name('admin.blogs.restore');
+                    ->name('admin.blog.restore');
 
                 // Force Delete
                 Route::delete('/blogs/{id}/force-delete', [BlogController::class, 'forceDelete'])
-                    ->name('admin.blogs.forceDelete');
+                    ->name('admin.blog.forceDelete');
                 
                     //Profile route
                     Route::post('/profile/update', [AdminAuthController::class, 'updateProfile'])

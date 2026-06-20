@@ -21,7 +21,7 @@ export default defineConfig({
         port: 5173,
         cors: true,
         hmr: {
-            host: '192.168.1.7',
+            host: '192.168.1.32',
         },
     },
 });

@@ -69,6 +69,7 @@ class BlogController extends Controller
     /* ================= STORE ================= */
     public function store(Request $request)
     {
+        
         try {
             $request->validate([
                 'title' => 'required|string|max:255',
@@ -87,7 +88,7 @@ class BlogController extends Controller
                 $imagePath = $request->file('image')->store('blogs', 'public');
             }
 
-            Blog::create([
+           $blog = Blog::create([
                 'title' => $request->title,
                 'slug' => Str::slug($request->slug),
                 'category_id' => $request->category_id,
@@ -95,8 +96,9 @@ class BlogController extends Controller
                 'meta_title' => $request->meta_title,
                 'meta_description' => $request->meta_description,
                 'status' => $request->status,
-                'image' => $imagePath, // ONLY PATH STORE (BEST PRACTICE)
+                'image' => $imagePath,
             ]);
+
 
             return redirect()->route('admin.blogs')
                 ->with('success', 'Blog created successfully');

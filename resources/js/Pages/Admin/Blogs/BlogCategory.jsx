@@ -172,6 +172,8 @@ export default function BlogCategory({ categories, filters }) {
                             <tr>
                                 <th className="p-4 text-left">Name</th>
                                 <th className="p-4 text-left">Slug</th>
+                                <th className="p-4 text-left">Status</th>
+                                <th className="p-4 text-left">Created Date</th>
                                 <th className="p-4 text-left">Actions</th>
                             </tr>
                         </thead>
@@ -181,7 +183,7 @@ export default function BlogCategory({ categories, filters }) {
                             {/* ================= NOT FOUND ================= */}
                             {categories?.data?.length === 0 ? (
                                 <tr>
-                                    <td colSpan="3" className="text-center p-8 text-gray-500">
+                                    <td colSpan="5" className="text-center p-8 text-gray-500">
                                         🚫 No Blog Categories Found
                                     </td>
                                 </tr>
@@ -191,6 +193,24 @@ export default function BlogCategory({ categories, filters }) {
 
                                         <td className="p-4">{cat.name}</td>
                                         <td className="p-4 text-gray-500">{cat.slug}</td>
+                                        <td className="p-4">
+                                            {cat.status == 1 ? (
+                                                <span className="px-2 py-1 rounded bg-green-100 text-green-600 text-xs">
+                                                    Active
+                                                </span>
+                                            ) : (
+                                                <span className="px-2 py-1 rounded bg-red-100 text-red-600 text-xs">
+                                                    Inactive
+                                                </span>
+                                            )}
+                                        </td>
+                                        <td className="p-4 text-gray-500">
+                                            {new Date(cat.created_at).toLocaleDateString("en-IN", {
+                                                day: "2-digit",
+                                                month: "short",
+                                                year: "numeric",
+                                            })}
+                                        </td>
 
                                         <td className="p-4 flex gap-3">
 
@@ -237,7 +257,7 @@ export default function BlogCategory({ categories, filters }) {
                                                         }}
                                                         className="text-red-600 font-medium inline-flex gap-2 items-center"
                                                     >
-                                                       <Trash2 size={18} /> Delete Forever
+                                                        <Trash2 size={18} /> Delete Forever
                                                     </button>
                                                 </>
                                             ) : (

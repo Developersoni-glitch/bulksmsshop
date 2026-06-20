@@ -32,7 +32,7 @@ import PageLayout from '@/Components/PageLayout';
 
 
 /*  MAIN PAGE */
-export default function Welcome() {
+export default function Welcome({ latestBlogs }) {
 
     //  BIG (7 icons)
     const bigIcons=[
@@ -261,7 +261,7 @@ export default function Welcome() {
                     </div>
 
                     <div className="">
-                        <LatestBlog />
+                        <LatestBlog blogs={latestBlogs} />
                     </div>
 
                     <div className="">
