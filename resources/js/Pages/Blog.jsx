@@ -1,5 +1,5 @@
 import React, { useState, useMemo } from "react";
-import { Link, usePage,router } from "@inertiajs/react";
+import { Link, usePage, router } from "@inertiajs/react";
 import PageLayout from "@/Components/PageLayout";
 import BlogSidebar from '@/Components/BlogSidebar';
 // import blogs from "@/Data/blogs";
@@ -19,15 +19,15 @@ export default function Blog({ initialSearch = "", blogs = [] }) {
             : text;
     };
 
-const filteredBlogs = useMemo(() => {
-    const blogList = blogs?.data || [];
+    const filteredBlogs = useMemo(() => {
+        const blogList = blogs?.data || [];
 
-    return blogList.filter((blog) =>
-        (blog.title || "").toLowerCase().includes(search.toLowerCase()) ||
-        (blog.category?.name || "").toLowerCase().includes(search.toLowerCase()) ||
-        (blog.description || "").toLowerCase().includes(search.toLowerCase())
-    );
-}, [blogs, search]);
+        return blogList.filter((blog) =>
+            (blog.title || "").toLowerCase().includes(search.toLowerCase()) ||
+            (blog.category?.name || "").toLowerCase().includes(search.toLowerCase()) ||
+            (blog.description || "").toLowerCase().includes(search.toLowerCase())
+        );
+    }, [blogs, search]);
 
 
     return (
@@ -166,29 +166,35 @@ const filteredBlogs = useMemo(() => {
 
                             </div>
 
+
+                            {/*  PAGINATION HERE */}
+                            <div className="flex gap-2 mt-20 justify-center">
+                                {blogs?.meta?.last_page > 1 && (
+                                    <div className="flex gap-2 mt-10 justify-center">
+                                        {blogs.links.map((link, index) => (
+                                            <button
+                                                key={index}
+                                                disabled={!link.url}
+                                                onClick={() => link.url && router.visit(link.url)}
+                                                dangerouslySetInnerHTML={{ __html: link.label }}
+                                                className={`px-3 py-1 border rounded ${link.active ? "bg-blue-500 text-white" : "bg-white"
+                                                    }`}
+                                            />
+                                        ))}
+                                    </div>
+                                )}
+                            </div>
+
                         </div>
 
 
-                        {/*  PAGINATION HERE */}
-                    <div className="flex gap-2 mt-10 justify-center">
-                        {blogs.links.map((link, index) => (
-                            <button
-                                key={index}
-                                disabled={!link.url}
-                                onClick={() => link.url && router.visit(link.url)}
-                                className={`px-3 py-1 border rounded ${
-                                    link.active ? "bg-blue-500 text-white" : "bg-white"
-                                }`}
-                                dangerouslySetInnerHTML={{ __html: link.label }}
-                            />
-                        ))}
-                    </div>
+
 
                         {/* Sidebar */}
                         <BlogSidebar
                             search={search}
                             setSearch={setSearch}
-                             blogs={blogs}
+                            blogs={blogs}
                         />
 
                     </div>

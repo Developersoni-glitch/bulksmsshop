@@ -27,4 +27,26 @@ public function Blog(Request $request)
         'search' => $request->search ?? '',
     ]);
 }
+
+
+public function blogDetail($slug)
+{
+    $blog = Blog::with('category')
+        ->where('slug', $slug)
+        ->where('status', 1)
+        ->firstOrFail();
+
+    $recentBlogs = Blog::where('status', 1)
+        ->where('id', '!=', $blog->id)
+        ->latest()
+        ->take(4)
+        ->get();
+
+    return Inertia::render('BlogDetail', [
+        'blog' => $blog,
+        'recentBlogs' => $recentBlogs,
+    ]);
+}
+
+
 }

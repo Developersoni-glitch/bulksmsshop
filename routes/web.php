@@ -85,15 +85,19 @@ Route::get('/blog', [FrontBlogController::class, 'Blog'])
     ->name('blogs');
 
 
+    Route::get('/blog/{slug}', [FrontBlogController::class, 'BlogDetail'])
+    ->name('blogsDetail');
+
+
 // Route::get('/blog', function (Request $request) {
 //     return Inertia::render('Blog', [
 //         'initialSearch' => $request->search ?? '',
 //     ]);
 // });
 
-Route::get('/blog/{slug}', fn ($slug) => Inertia::render('BlogDetail', [
-    'slug' => $slug,
-]));
+// Route::get('/blog/{slug}', fn ($slug) => Inertia::render('BlogDetail', [
+//     'slug' => $slug,
+// ]));
 
 // Payment Routes
 Route::post('/payment/store', [PaymentController::class, 'store']);
