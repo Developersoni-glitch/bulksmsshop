@@ -30,15 +30,55 @@ import AuthModal from "@/Components/Auth/AuthModal";
 import PurchaseModal from "@/Components/PurchaseModal";
 import Swal from "sweetalert2";
 import InvoiceModal from "@/Components/InvoiceModal";
-import { usePage } from "@inertiajs/react";
+import { usePage, useForm } from "@inertiajs/react";
 
-
-
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 import { motion } from "framer-motion";
 
 export default function BulkSMSLanding({ razorpayKey }) {
+    const { flash, settings } = usePage().props;
+
+    const { data, setData, post, errors, reset } = useForm({
+        name: "",
+        email: "",
+        mobile: "",
+        product: "",
+        message: "",
+    });
+
+
+    const submit = (e) => {
+        e.preventDefault();
+
+        post(route("enquiry.store"), {
+            preserveScroll: true,
+            onSuccess: () => {
+                reset();
+            },
+        });
+    };
+
+    useEffect(() => {
+        if (flash.success) {
+            Swal.fire({
+                icon: "success",
+                title: "Success",
+                text: flash.success,
+                confirmButtonText: "OK",
+            });
+        }
+
+        if (flash.error) {
+            Swal.fire({
+                icon: "error",
+                title: "Error",
+                text: flash.error,
+                confirmButtonText: "OK",
+            });
+        }
+    }, [flash]);
+
     const [openIndex, setOpenIndex] = useState(null);
 
     //  auth model
@@ -175,7 +215,32 @@ export default function BulkSMSLanding({ razorpayKey }) {
     };
 
 
-       // Reset function
+
+    const containerVariants = {
+        hidden: {},
+        show: {
+            transition: {
+                staggerChildren: 0.12,
+            },
+        },
+    };
+
+    const itemVariants = {
+        hidden: {
+            opacity: 0,
+            y: 25,
+        },
+        show: {
+            opacity: 1,
+            y: 0,
+            transition: {
+                duration: 0.5,
+            },
+        },
+    };
+
+
+    // Reset function
     const resetForm = () => {
         setCustomer({
             name: "",
@@ -199,33 +264,33 @@ export default function BulkSMSLanding({ razorpayKey }) {
 
 
 
-    
-const plans = [
-    {
-        name: "Starter",
-        sms: 1000,
-        price: 365,
-        popular: false,
-        planId: "starter_1000",
-    },
-    {
-        name: "Business",
-        sms: 10000,
-        price: 2000,
-        popular: true,
-        planId: "business_10000",
-    },
-    {
-        name: "Growth",
-        sms: 20000,
-        price: 3500,
-        popular: false,
-        planId: "growth_20000",
-    },
-];
+
+    const plans = [
+        {
+            name: "Starter",
+            sms: 1000,
+            price: 365,
+            popular: false,
+            planId: "starter_1000",
+        },
+        {
+            name: "Business",
+            sms: 10000,
+            price: 2000,
+            popular: true,
+            planId: "business_10000",
+        },
+        {
+            name: "Growth",
+            sms: 20000,
+            price: 3500,
+            popular: false,
+            planId: "growth_20000",
+        },
+    ];
 
 
-    const [customer, setCustomer]=useState({
+    const [customer, setCustomer] = useState({
         name: "",
         email: "",
         mobile: "",
@@ -235,35 +300,35 @@ const plans = [
     });
 
 
-const openModal = (plan) => {
-    console.log(plan)
-     const count=
-            plan.sms??
+    const openModal = (plan) => {
+        console.log(plan)
+        const count =
+            plan.sms ??
             0;
 
-       const title = `${plan.sms} SMS`;
-        const smsCount=Number(count);
-        const total=Math.round(plan.price);
+        const title = `${plan.sms} SMS`;
+        const smsCount = Number(count);
+        const total = Math.round(plan.price);
 
-          setSelectedPlan({
+        setSelectedPlan({
             ...plan,
             smsCount,
             title,
             total,
         });
 
-    setCustomer({
-        name: auth?.user?.name || "",
-        email: auth?.user?.email || "",
-        mobile: auth?.user?.phone_number || "",
-        company_name: auth?.user?.company_name || "",
-        gst_number: auth?.user?.gst_no || "",
-        address: auth?.user?.address || "",
-    });
+        setCustomer({
+            name: auth?.user?.name || "",
+            email: auth?.user?.email || "",
+            mobile: auth?.user?.phone_number || "",
+            company_name: auth?.user?.company_name || "",
+            gst_number: auth?.user?.gst_no || "",
+            address: auth?.user?.address || "",
+        });
 
-      setShowModal(true);
+        setShowModal(true);
 
-};
+    };
 
     return (
         <PageLayout title="Bulk SMS Shop">
@@ -274,7 +339,7 @@ const openModal = (plan) => {
                     initial="hidden"
                     animate="show"
                     variants={fadeUp}
-                    className="relative overflow-hidden py-28 px-6 bg-gradient-to-br from-blue-50 via-white to-indigo-50"
+                    className="relative overflow-hidden py-8 px-6 bg-gradient-to-br from-blue-50 via-white to-indigo-50"
                 >
 
                     {/* 🌈 MODERN ANIMATED BACKGROUND */}
@@ -295,7 +360,7 @@ const openModal = (plan) => {
 
                     </div>
 
-                    <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-10 items-center relative z-10">
+                    <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-10 items-center relative z-10">
 
                         {/* LEFT CONTENT */}
                         <div>
@@ -306,8 +371,8 @@ const openModal = (plan) => {
                                 transition={{ delay: 0.2 }}
                                 className="text-4xl md:text-6xl font-bold text-gray-900 leading-tight"
                             >
-                                Send Bulk SMS at Just{" "}
-                                <span className="text-blue-600">₹0.17 per SMS</span>
+                                Buy Bulk SMS As Low As{" "}
+                                <span className="text-blue-600">₹0.13/SMS</span>
                             </motion.h1>
 
                             <motion.p
@@ -380,20 +445,162 @@ const openModal = (plan) => {
 
                         </div>
 
-                        {/* RIGHT IMAGE SECTION */}
+
+                        {/* RIGHT FORM SECTION */}
                         <motion.div
+                            initial={{ opacity: 0, x: 80 }}
+                            animate={{ opacity: 1, x: 0 }}
+                            transition={{ duration: 0.8 }}
+                            whileHover={{ y: -5 }}
+                            className="relative"
+                        >
+                            <motion.div
+                                animate={{
+                                    y: [0, -8, 0],
+                                }}
+                                transition={{
+                                    duration: 5,
+                                    repeat: Infinity,
+                                    ease: "easeInOut",
+                                }}
+                                className="bg-white rounded-3xl shadow-xl p-8 border border-slate-100"
+                            >
+                                <motion.h3
+                                    variants={itemVariants}
+                                    initial="hidden"
+                                    animate="show"
+                                    className="text-2xl font-bold mb-2"
+                                >
+                                    Get Started Today
+                                </motion.h3>
+
+                                <motion.p
+                                    variants={itemVariants}
+                                    initial="hidden"
+                                    animate="show"
+                                    className="text-gray-500 mb-6"
+                                >
+                                    Request a free SMS pricing quote.
+                                </motion.p>
+
+                                <motion.form
+                                    onSubmit={submit}
+                                    variants={containerVariants}
+                                    initial="hidden"
+                                    animate="show"
+                                    className="space-y-4"
+                                >
+                                    <motion.input
+                                        variants={itemVariants}
+                                        whileFocus={{ scale: 1.02 }}
+                                        type="text"
+                                        value={data.name}
+                                        onChange={(e) => setData("name", e.target.value)}
+                                        placeholder="Full Name"
+                                        className="w-full border border-gray-200 rounded-xl p-3 outline-none focus:ring-2 focus:ring-blue-500"
+                                    />
+
+                                    {errors.name && (
+                                        <p className="text-red-500 text-sm">{errors.name}</p>
+                                    )}
+
+                                    <motion.input
+                                        variants={itemVariants}
+                                        whileFocus={{ scale: 1.02 }}
+                                        type="email"
+                                        value={data.email}
+                                        onChange={(e) => setData("email", e.target.value)}
+                                        placeholder="Email Address"
+                                        className="w-full border border-gray-200 rounded-xl p-3 outline-none focus:ring-2 focus:ring-blue-500"
+                                    />
+                                       {errors.email && (
+                                        <p className="text-red-500 text-sm">{errors.email}</p>
+                                    )}
+
+                                    <motion.input
+                                        variants={itemVariants}
+                                        whileFocus={{ scale: 1.02 }}
+                                        type="tel"
+                                        value={data.mobile}
+                                        onChange={(e) => setData("mobile", e.target.value)}
+                                        placeholder="Mobile Number"
+                                        className="w-full border border-gray-200 rounded-xl p-3 outline-none focus:ring-2 focus:ring-blue-500"
+                                    />
+                                     {errors.mobile && (
+                                        <p className="text-red-500 text-sm">{errors.mobile}</p>
+                                    )}
+
+                                    <motion.select
+                                        variants={itemVariants}
+                                        value={data.product}
+                                        onChange={(e) => setData("product", e.target.value)}
+                                        whileFocus={{ scale: 1.02 }}
+                                        className="w-full border border-gray-200 rounded-xl p-3 outline-none focus:ring-2 focus:ring-blue-500"
+                                    >
+                                        <option value="">Select Product Interest</option>
+                                        <option>Promotional SMS</option>
+                                        <option>Transactional SMS</option>
+                                        <option>International SMS</option>
+                                        <option>RCS Business Messaging</option>
+                                        <option>WhatsApp Business API</option>
+                                        <option>Toll Free Number</option>
+                                        <option>Voice Call</option>
+                                        <option>Virtual Number</option>
+                                        <option>Missed Call</option>
+                                        <option>SMTP Mail Solution</option>
+                                        <option>BFSI CPA / CPL</option>
+                                        <option>QR Codes</option>
+                                    </motion.select>
+
+                                     {errors.product && (
+                                        <p className="text-red-500 text-sm">{errors.product}</p>
+                                    )}
+
+                                    <motion.textarea
+                                        variants={itemVariants}
+                                        whileFocus={{ scale: 1.02 }}
+                                        value={data.message}
+                                        onChange={(e) => setData("message", e.target.value)}
+                                        rows="4"
+                                        placeholder="Your Message"
+                                        className="w-full border border-gray-200 rounded-xl p-3 outline-none focus:ring-2 focus:ring-blue-500"
+                                    />
+
+                                    <motion.button
+                                        variants={itemVariants}
+                                        disabled={processing}
+                                        whileHover={{
+                                            scale: 1.03,
+                                            boxShadow: "0 20px 40px rgba(37,99,235,0.25)",
+                                        }}
+                                        whileTap={{ scale: 0.97 }}
+                                        type="submit"
+                                        className="group w-full bg-gradient-to-r from-cyan-500 to-blue-600 h-14 rounded-2xl font-semibold text-lg flex items-center justify-center gap-3 shadow-2xl text-white"
+                                    >
+                                        {processing ? "Submitting..." : "Get Pricing"}
+
+                                        <Send
+                                            className="group-hover:translate-x-1 transition-transform"
+                                            size={18}
+                                        />
+                                    </motion.button>
+                                </motion.form>
+                            </motion.div>
+                        </motion.div>
+
+                        {/* RIGHT IMAGE SECTION */}
+                        {/* <motion.div
                             initial={{ opacity: 0, scale: 0.8, rotate: -2 }}
                             animate={{ opacity: 1, scale: 1, rotate: 0 }}
                             transition={{ duration: 0.8, ease: "easeOut" }}
                             className="relative flex justify-center"
                         >
 
-                            {/* Floating Glow Background */}
                             <div className="absolute inset-0 flex justify-center items-center">
                                 <div className="w-[300px] h-[300px] bg-blue-400/30 blur-3xl rounded-full animate-pulse"></div>
                             </div>
 
-                            {/* Animated Image */}
+                      
                             <motion.img
                                 src="/assets/img/landing-page.jpg"
                                 alt="Bulk SMS Dashboard"
@@ -412,9 +619,8 @@ const openModal = (plan) => {
                                 }}
                             />
 
+                        </motion.div> */}
 
-
-                        </motion.div>
 
                     </div>
 
@@ -474,13 +680,13 @@ const openModal = (plan) => {
 
                                     {/* CTA (IMPORTANT FOR PAYMENT) */}
                                     <button
-                                      onClick={() => openModal(plan)}
+                                        onClick={() => openModal(plan)}
                                         className={`mt-6 w-full flex items-center justify-center gap-2 py-3 rounded-xl text-white transition
-                ${plan.popular
+                                           ${plan.popular
                                                 ? "bg-gradient-to-r from-blue-600 to-indigo-600 hover:scale-105 shadow-lg"
                                                 : "bg-blue-600 hover:bg-blue-700"
                                             }
-            `}
+                                            `}
                                     >
                                         <ShoppingCart size={18} />
                                         Buy Now
@@ -576,7 +782,7 @@ const openModal = (plan) => {
                                 {/* Glow background */}
                                 <div className="relative inset-0 bg-gradient-to-r from-blue-100 via-indigo-100 to-purple-100 blur-3xl opacity-40 rounded-3xl"></div>
 
-                                <form className="grid md:grid-cols-2 gap-6 text-left">
+                                <form className="grid md:grid-cols-2 gap-6 text-left" >
 
                                     {/* NAME */}
                                     <div className="group">
@@ -631,22 +837,18 @@ const openModal = (plan) => {
                                         <label className="flex items-center gap-2 text-sm font-semibold mb-2 text-gray-700">
                                             <MessageSquare size={16} className="text-pink-600" /> Monthly SMS Requirement
                                         </label>
-                                        <input
-                                            type="number"
+                                        <select
 
-                                            onChange={(e) => {
-                                                setForm({ ...form, sms: e.target.value });
-                                            }}
-
-                                            onBlur={(e) => {
-                                                const value = Math.min(1000, Math.max(0, Number(e.target.value)));
-                                                setForm({ ...form, sms: value });
-                                            }}
-                                            min="0"
-                                            max="1000"
-                                            placeholder="e.g. 1000 SMS / month"
                                             className="w-full border border-gray-200 rounded-xl p-3 outline-none focus:ring-2 focus:ring-blue-500 transition"
-                                        />
+                                        >
+                                            <option value="">Select SMS Volume</option>
+                                            <option value="1000">1,000</option>
+                                            <option value="10000">10,000</option>
+                                            <option value="20000">20,000</option>
+                                            <option value="50000">50,000</option>
+                                            <option value="100000">1,00,000</option>
+                                            <option value="more_than_1_lakh">More than 1 Lakh</option>
+                                        </select>
                                     </div>
 
                                     {/* CTA */}
@@ -917,28 +1119,58 @@ const openModal = (plan) => {
             />
 
 
-                    <PurchaseModal
-                    isOpen={showModal}
-                    onClose={handleCloseModal}
-                    plan={selectedPlan} 
-                    customer={customer}
-                    setCustomer={setCustomer}
-                    onPay={handlePayment}
-                    authUser={auth?.user}
-                    loading={processing}
-                    emailSent={emailSent}
-                    emailVerified={emailVerified}
-                />
+            <PurchaseModal
+                isOpen={showModal}
+                onClose={handleCloseModal}
+                plan={selectedPlan}
+                customer={customer}
+                setCustomer={setCustomer}
+                onPay={handlePayment}
+                authUser={auth?.user}
+                loading={processing}
+                emailSent={emailSent}
+                emailVerified={emailVerified}
+            />
 
             <InvoiceModal
                 isOpen={showInvoice}
                 onClose={() => setShowInvoice(false)}
                 customer={customer}
-                plan={selectedPlan} 
+                plan={selectedPlan}
                 paymentId={paymentId}
                 orderNumber={orderNumber}
             />
+            {/* <div className="grid lg:grid-cols-2 gap-10">
 
+
+
+                <motion.div
+                    className="hidden lg:block fixed left-10 bottom-4 -translate-y-1/2 z-40"
+                    animate={{
+                        y: [0, -20, 0],
+                        rotate: [0, 2, 0, -2, 0],
+                    }}
+                    transition={{
+                        duration: 6,
+                        repeat: Infinity,
+                        ease: "easeInOut",
+                    }}
+                >
+                    <motion.img
+                        src="/assets/img/Serving Best Marketing.png"
+                        alt="Marketing"
+                        className="w-[140px] drop-shadow-2xl cursor-pointer opacity-85"
+                        whileHover={{
+                            scale: 1.05,
+                            rotate: 2,
+                        }}
+                        transition={{
+                            duration: 0.3,
+                        }}
+                    />
+                </motion.div>
+
+            </div> */}
         </PageLayout>
     );
 }

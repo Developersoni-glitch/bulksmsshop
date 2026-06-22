@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1:3307
--- Generation Time: Jun 22, 2026 at 08:19 AM
+-- Generation Time: Jun 22, 2026 at 11:08 AM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -95,7 +95,7 @@ CREATE TABLE `cache` (
 --
 
 INSERT INTO `cache` (`key`, `value`, `expiration`) VALUES
-('bulk-sms-shop-cache-settings', 'a:33:{s:11:\"mail_mailer\";s:4:\"smtp\";s:9:\"mail_host\";s:20:\"mail.bulksmsshop.com\";s:9:\"mail_port\";s:3:\"465\";s:13:\"mail_username\";s:20:\"info@bulksmsshop.com\";s:13:\"mail_password\";s:16:\"3cJbYXwjy1^7{KAM\";s:15:\"mail_encryption\";s:3:\"ssl\";s:17:\"mail_from_address\";s:20:\"info@bulksmsshop.com\";s:14:\"mail_from_name\";s:13:\"BULK SMS SHOP\";s:10:\"meta_title\";N;s:16:\"meta_description\";N;s:13:\"meta_keywords\";N;s:9:\"site_name\";s:13:\"BULK SMS SHOP\";s:13:\"contact_email\";s:19:\"info@bulksmsshop.in\";s:13:\"contact_phone\";s:14:\"+91-9810699052\";s:7:\"address\";s:72:\"A-19A , 3rd Flr, Mayapuri Industrial Area,\r\nPh - II, Delhi 110064, INDIA\";s:12:\"footer_about\";s:89:\"Everyday is a new day for us and we work really hard to satisfy our customers everywhere.\";s:14:\"copyright_text\";s:50:\"© 2026 G Tech Web Marketing. All Rights Reserved.\";s:12:\"facebook_url\";s:43:\"https://www.facebook.com/gtechwebmarketing/\";s:13:\"instagram_url\";s:43:\"https://www.instagram.com/gtechwebmarketing\";s:12:\"linkedin_url\";s:51:\"https://www.linkedin.com/company/gtechwebmarketing/\";s:11:\"twitter_url\";s:25:\"https://x.com/gtechweb123\";s:11:\"youtube_url\";s:42:\"https://www.youtube.com/@gtechwebmarketing\";s:4:\"logo\";s:53:\"settings/6Wy6XtIbVXO65TUDTxDawhv1YwQnVyVEnux99dMA.png\";s:7:\"favicon\";s:53:\"settings/u3IQUbcDQGem38y4RkJPf3GhrpRMEozQ9vgusx0L.png\";s:6:\"stamp1\";s:60:\"settings/stamps/YXjhW9R2RECzSzVXJyVQZLE7QoULclBeopW9pGxP.png\";s:6:\"stamp6\";s:60:\"settings/stamps/qSCEqhPSzo9indpIs4OzobUgzvxNoFpYXdDHY5WG.png\";s:6:\"stamp2\";s:60:\"settings/stamps/ahoavFSmrMw041Cb3yr4cvwJRhLaHsDQwQPSWffK.png\";s:6:\"stamp3\";s:60:\"settings/stamps/OjJ8U0qn1XosgSUwVdsdf2RYdwXdVK58Ag0wmTKw.png\";s:6:\"stamp4\";s:60:\"settings/stamps/arfAWnhz6j5qxxJf4n9xmmnowQJFiKCkIDTWlktw.png\";s:6:\"stamp5\";s:60:\"settings/stamps/wzZcZJfN4P1C4asgBD7A8InTfhqhTUM9PfrYlwWp.png\";s:12:\"razorpay_key\";s:23:\"rzp_test_SuOPCHwupVAzCH\";s:15:\"razorpay_secret\";s:24:\"Jnf1K3IbJQqpKN5ZbgUY1asa\";s:8:\"currency\";s:3:\"INR\";}', 2097469180);
+('bulk-sms-shop-cache-settings', 'a:33:{s:11:\"mail_mailer\";s:4:\"smtp\";s:9:\"mail_host\";s:14:\"smtp.gmail.com\";s:9:\"mail_port\";s:3:\"587\";s:13:\"mail_username\";s:20:\"ravi982134@gmail.com\";s:13:\"mail_password\";s:16:\"qhvazcyulqaiknpv\";s:15:\"mail_encryption\";s:3:\"tls\";s:17:\"mail_from_address\";s:20:\"ravi982134@gmail.com\";s:14:\"mail_from_name\";s:13:\"BULK SMS SHOP\";s:10:\"meta_title\";N;s:16:\"meta_description\";N;s:13:\"meta_keywords\";N;s:9:\"site_name\";s:13:\"BULK SMS SHOP\";s:13:\"contact_email\";s:19:\"info@bulksmsshop.in\";s:13:\"contact_phone\";s:14:\"+91-9810699052\";s:7:\"address\";s:72:\"A-19A , 3rd Flr, Mayapuri Industrial Area,\r\nPh - II, Delhi 110064, INDIA\";s:12:\"footer_about\";s:89:\"Everyday is a new day for us and we work really hard to satisfy our customers everywhere.\";s:14:\"copyright_text\";s:50:\"© 2026 G Tech Web Marketing. All Rights Reserved.\";s:12:\"facebook_url\";s:43:\"https://www.facebook.com/gtechwebmarketing/\";s:13:\"instagram_url\";s:43:\"https://www.instagram.com/gtechwebmarketing\";s:12:\"linkedin_url\";s:51:\"https://www.linkedin.com/company/gtechwebmarketing/\";s:11:\"twitter_url\";s:25:\"https://x.com/gtechweb123\";s:11:\"youtube_url\";s:42:\"https://www.youtube.com/@gtechwebmarketing\";s:4:\"logo\";s:53:\"settings/6Wy6XtIbVXO65TUDTxDawhv1YwQnVyVEnux99dMA.png\";s:7:\"favicon\";s:53:\"settings/u3IQUbcDQGem38y4RkJPf3GhrpRMEozQ9vgusx0L.png\";s:6:\"stamp1\";s:60:\"settings/stamps/YXjhW9R2RECzSzVXJyVQZLE7QoULclBeopW9pGxP.png\";s:6:\"stamp6\";s:60:\"settings/stamps/qSCEqhPSzo9indpIs4OzobUgzvxNoFpYXdDHY5WG.png\";s:6:\"stamp2\";s:60:\"settings/stamps/ahoavFSmrMw041Cb3yr4cvwJRhLaHsDQwQPSWffK.png\";s:6:\"stamp3\";s:60:\"settings/stamps/OjJ8U0qn1XosgSUwVdsdf2RYdwXdVK58Ag0wmTKw.png\";s:6:\"stamp4\";s:60:\"settings/stamps/arfAWnhz6j5qxxJf4n9xmmnowQJFiKCkIDTWlktw.png\";s:6:\"stamp5\";s:60:\"settings/stamps/wzZcZJfN4P1C4asgBD7A8InTfhqhTUM9PfrYlwWp.png\";s:12:\"razorpay_key\";s:23:\"rzp_test_SuOPCHwupVAzCH\";s:15:\"razorpay_secret\";s:24:\"Jnf1K3IbJQqpKN5ZbgUY1asa\";s:8:\"currency\";s:3:\"INR\";}', 2097474988);
 
 -- --------------------------------------------------------
 
@@ -167,7 +167,8 @@ INSERT INTO `contact_forms` (`id`, `name`, `mobile_no`, `email`, `designation`, 
 (16, 'Ravi kumar', '9821345742', 'ravi982134@gmail.com', 'devloper', 'sfsf', 'Virtual Number', NULL, 'sfsf', '2026-06-17 05:16:14', '2026-06-17 05:16:14'),
 (17, 'Ravi kumar', '9821345742', 'ravi982134@gmail.com', 'devloper', 'afd', 'Lead generation BFSI CPA / CPL', NULL, 'sfsf', '2026-06-17 05:19:39', '2026-06-17 05:19:39'),
 (18, 'testing', '9821345742', 'ravi982134@gmail.com', 'devloper', 'sfsf', 'Lead generation BFSI CPA / CPL', NULL, 'sfsf', '2026-06-17 05:26:03', '2026-06-17 05:26:03'),
-(19, 'testing2', '9821345742', 'ravi982134@gmail.com', 'devloper', 'sfsf', 'Lead generation BFSI CPA / CPL', NULL, 'sfsf', '2026-06-17 05:37:42', '2026-06-17 05:37:42');
+(19, 'testing2', '9821345742', 'ravi982134@gmail.com', 'devloper', 'sfsf', 'Lead generation BFSI CPA / CPL', NULL, 'sfsf', '2026-06-17 05:37:42', '2026-06-17 05:37:42'),
+(20, 'Ravi kumar', '9821345742', 'ravi982134@gmail.com', 'devloper', 'abc', 'Lead generation BFSI CPA / CPL', NULL, 'sfsf', '2026-06-22 07:55:07', '2026-06-22 07:55:07');
 
 -- --------------------------------------------------------
 
@@ -315,7 +316,9 @@ CREATE TABLE `orders` (
 
 INSERT INTO `orders` (`id`, `order_number`, `user_id`, `plan_name`, `amount`, `status`, `razorpay_payment_id`, `failure_code`, `failure_reason`, `created_at`, `updated_at`) VALUES
 (3, 'ORD-20260608-6A266B60AC66F', 4, '10,000 SMS', 2124.00, 'paid', 'pay_Sz3APscO939RUV', NULL, NULL, '2026-06-08 01:42:32', '2026-06-08 01:42:32'),
-(12, 'ORD-20260619-6A3524A7F337E', 52, '1000 SMS', 365.00, 'paid', 'pay_T3TAlaHixgmnHQ', NULL, NULL, '2026-06-19 11:14:47', '2026-06-19 11:14:47');
+(12, 'ORD-20260619-6A3524A7F337E', 52, '1000 SMS', 365.00, 'paid', 'pay_T3TAlaHixgmnHQ', NULL, NULL, '2026-06-19 11:14:47', '2026-06-19 11:14:47'),
+(13, 'ORD-20260622-6A38DCE7C683C', 53, '1,00,000 SMS', 15340.00, 'paid', 'pay_T4aOcT1ZKDPbNP', NULL, NULL, '2026-06-22 06:57:43', '2026-06-22 06:57:43'),
+(14, 'ORD-20260622-6A38E65F285B8', 52, '10,000 SMS', 2124.00, 'paid', 'pay_T4b5GQTnKOEUA8', NULL, NULL, '2026-06-22 07:38:07', '2026-06-22 07:38:07');
 
 -- --------------------------------------------------------
 
@@ -343,7 +346,9 @@ INSERT INTO `otps` (`id`, `email`, `otp`, `expires_at`, `created_at`, `updated_a
 (12, 'karan2@gmail.com', '705427', '2026-06-10 07:02:28', '2026-06-10 06:52:29', '2026-06-10 06:52:29'),
 (13, 'panakaj@gmail.com', '320909', '2026-06-10 07:09:51', '2026-06-10 06:57:17', '2026-06-10 06:59:51'),
 (14, 'parksh@gmail.com', '709635', '2026-06-10 07:19:06', '2026-06-10 07:09:06', '2026-06-10 07:09:06'),
-(15, 'chandan@gmail.com', '607208', '2026-06-10 22:50:42', '2026-06-10 22:38:29', '2026-06-10 22:40:42');
+(15, 'chandan@gmail.com', '607208', '2026-06-10 22:50:42', '2026-06-10 22:38:29', '2026-06-10 22:40:42'),
+(19, 'it2@bulksmsshop.in', '794070', '2026-06-22 07:01:42', '2026-06-22 06:51:42', '2026-06-22 06:51:42'),
+(21, 'ravi395950@gmail.com', '448803', '2026-06-22 07:13:21', '2026-06-22 07:03:21', '2026-06-22 07:03:21');
 
 -- --------------------------------------------------------
 
@@ -402,6 +407,13 @@ CREATE TABLE `password_reset_tokens` (
   `token` varchar(255) NOT NULL,
   `created_at` timestamp NULL DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `password_reset_tokens`
+--
+
+INSERT INTO `password_reset_tokens` (`email`, `token`, `created_at`) VALUES
+('ravi982134@gmail.com', '$2y$12$fvmPGlsdJkfzToIdZR352.pm2oUfJQCae8Zxryvv/n6.IMDULM.oW', '2026-06-22 07:28:12');
 
 -- --------------------------------------------------------
 
@@ -526,12 +538,12 @@ CREATE TABLE `settings` (
 
 INSERT INTO `settings` (`id`, `key`, `value`, `group`, `created_at`, `updated_at`) VALUES
 (1, 'mail_mailer', 'smtp', NULL, '2026-06-14 23:15:01', '2026-06-14 23:15:01'),
-(2, 'mail_host', 'mail.bulksmsshop.com', NULL, '2026-06-14 23:15:01', '2026-06-22 06:11:14'),
-(3, 'mail_port', '465', NULL, '2026-06-14 23:15:01', '2026-06-22 06:11:14'),
-(4, 'mail_username', 'info@bulksmsshop.com', NULL, '2026-06-14 23:15:01', '2026-06-22 06:11:14'),
-(5, 'mail_password', '3cJbYXwjy1^7{KAM', NULL, '2026-06-14 23:15:01', '2026-06-22 06:11:14'),
-(6, 'mail_encryption', 'ssl', NULL, '2026-06-14 23:15:01', '2026-06-22 06:11:14'),
-(7, 'mail_from_address', 'info@bulksmsshop.com', NULL, '2026-06-14 23:15:01', '2026-06-22 06:11:15'),
+(2, 'mail_host', 'smtp.gmail.com', NULL, '2026-06-14 23:15:01', '2026-06-22 06:56:10'),
+(3, 'mail_port', '587', NULL, '2026-06-14 23:15:01', '2026-06-22 06:56:10'),
+(4, 'mail_username', 'ravi982134@gmail.com', NULL, '2026-06-14 23:15:01', '2026-06-22 06:56:10'),
+(5, 'mail_password', 'qhvazcyulqaiknpv', NULL, '2026-06-14 23:15:01', '2026-06-22 06:56:10'),
+(6, 'mail_encryption', 'tls', NULL, '2026-06-14 23:15:01', '2026-06-22 06:56:10'),
+(7, 'mail_from_address', 'ravi982134@gmail.com', NULL, '2026-06-14 23:15:01', '2026-06-22 06:56:10'),
 (8, 'mail_from_name', 'BULK SMS SHOP', NULL, '2026-06-14 23:15:01', '2026-06-17 04:57:35'),
 (9, 'meta_title', NULL, NULL, '2026-06-15 05:45:07', '2026-06-15 05:45:07'),
 (10, 'meta_description', NULL, NULL, '2026-06-15 05:45:07', '2026-06-15 05:45:07'),
@@ -605,8 +617,9 @@ INSERT INTO `users` (`id`, `name`, `email`, `email_verified_at`, `phone_number`,
 (1, 'Ravi kumar', 'admin@gmail.com', NULL, '9821345742', NULL, NULL, NULL, '$2y$12$ZotpC1spsK/eN1YsVI5VWOg7GHzdfsTuoNtpqwvbNC2Vj4koOM5z6', 'admin', 'active', 'profiles/yZTkCPbGb2Mvuqq8wh5Q0hRWpg18gwr6kwhP0hOT.jpg', NULL, '2026-06-06 03:46:35', '2026-06-14 12:16:41'),
 (4, 'Ravi kumar', 'ravi@gmail.com', '2026-06-08 01:42:32', '9821345742', 'abc', 'dsfsf', NULL, '$2y$12$WjIP.05XEh.tn8dBN6cJe.MymnAPUkPzgNL8pXcwc/y9dN3F9RP8a', 'customer', 'active', NULL, NULL, '2026-06-08 01:42:27', '2026-06-08 01:42:32'),
 (33, 'Abhishek kumar', 'abhijhr003@gmail.com', '2026-06-10 04:50:39', '8981150731', NULL, NULL, NULL, '$2y$12$U2/ThoXkcZ55BSCz9cBgJ.5rpQZoTBkn.ecD2dTMyqagtNag5YPLq', 'customer', 'active', NULL, NULL, '2026-06-10 04:50:39', '2026-06-10 04:50:39'),
-(51, 'Ravi kumar', 'ravi395950@gmail.com', NULL, '9821345742', 'sfs', 'sfsf', NULL, '$2y$12$OUP0lGqsJeeFhFaaaftjM.Q1PfGdSEzcN3sVilxQMh.iCTK6bV8iu', 'customer', 'active', NULL, NULL, '2026-06-17 09:23:03', '2026-06-17 09:23:03'),
-(52, 'Ravi kumar', 'ravi982134@gmail.com', NULL, '9821345742', 'fsf', 'sfs', 'SFS', '$2y$12$ctRYpVsrtRaLJH2pr8QpWuWKiPBOKRcldNdtMqAZado2lEMa/grgy', 'customer', 'active', NULL, 'g5Upl5t0Ialw0TmKo0uG7AFfGdKLD3vBYYEnNoGTLPgXq6K1n4uFmVvkxnba', '2026-06-17 09:24:36', '2026-06-18 04:43:07');
+(52, 'Ravi kumar', 'ravi982134@gmail.com', NULL, '9821345742', 'fsf', 'sfs', 'SFS', '$2y$12$o382xq4x8qauWMDIbJns2eft26TRVz9ADNqoAY3ob5vhw1/m6fW/u', 'customer', 'active', NULL, 'UCOJf1SODcRLONl5MXd2fBb8wtHsBANtzXebKXdvY6KzShddl0zUtn4yrmBk', '2026-06-17 09:24:36', '2026-06-22 07:24:44'),
+(53, 'soni', 'it2@bulksmsshop.in', NULL, '9369951079', 'gtehc', 'Ms 90, First Floor, MS Block, Nanak Pura, Hari Nagar, New Delhi, Delhi, 110064', NULL, '$2y$12$6saC3N.UqJCc46SSPbrcC.rEKwnWJ3/v1DDTZMPRsP7ZfqN2tdcDy', 'customer', 'active', 'profile-images/HRAxOXYaVfoaCzeewG1ofRuI69Ipe0wkPb52v22N.jpg', NULL, '2026-06-22 06:56:29', '2026-06-22 06:59:16'),
+(54, 'soni', 'gtechsoni@gmail.com', '2026-06-22 07:05:31', '9369951079', NULL, NULL, NULL, '$2y$12$lbHBwxOSuE8Fa/Ul98x0iuPgumJnRIbg5BVUvzlmHhBQD014mql.W', 'customer', 'active', NULL, 'kTMeVd2q1ryBRpbDXBo8Uh8cFRfu4n7qfGEehKkknrpXbXzIMAnSBcGRZMKF', '2026-06-22 07:05:31', '2026-06-22 07:09:16');
 
 --
 -- Indexes for dumped tables
@@ -758,7 +771,7 @@ ALTER TABLE `certifcations`
 -- AUTO_INCREMENT for table `contact_forms`
 --
 ALTER TABLE `contact_forms`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=20;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=21;
 
 --
 -- AUTO_INCREMENT for table `failed_jobs`
@@ -782,13 +795,13 @@ ALTER TABLE `migrations`
 -- AUTO_INCREMENT for table `orders`
 --
 ALTER TABLE `orders`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=13;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=15;
 
 --
 -- AUTO_INCREMENT for table `otps`
 --
 ALTER TABLE `otps`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=19;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=22;
 
 --
 -- AUTO_INCREMENT for table `page_seos`
@@ -812,7 +825,7 @@ ALTER TABLE `solo`
 -- AUTO_INCREMENT for table `users`
 --
 ALTER TABLE `users`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=53;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=55;
 
 --
 -- Constraints for dumped tables

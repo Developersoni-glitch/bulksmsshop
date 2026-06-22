@@ -81,6 +81,9 @@ Route::get('/bulk-sms', function () {
     ]);
 });
 
+Route::post('/landing-bulksms-form', [PageController::class, 'LandingPageFormTop'])
+    ->name('enquiry.store');
+
 
 Route::get('/blog', [FrontBlogController::class, 'Blog'])
     ->name('blogs');
