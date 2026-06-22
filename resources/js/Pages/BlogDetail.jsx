@@ -4,6 +4,7 @@ import BlogSidebar from "@/Components/BlogSidebar";
 import { CalendarHeartIcon, User } from "lucide-react";
 
 export default function BlogDetail({ blog, recentBlogs }) {
+    
 
     if (!blog) {
         return (
@@ -18,7 +19,7 @@ export default function BlogDetail({ blog, recentBlogs }) {
     }
 
     return (
-        <PageLayout title={blog.title}>
+        <PageLayout title={blog.meta_title} description={blog.meta_description}>
             <div className="max-w-7xl mx-auto px-4 py-10">
 
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">

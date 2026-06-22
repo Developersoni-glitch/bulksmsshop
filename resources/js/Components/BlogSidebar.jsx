@@ -4,18 +4,23 @@ import { Search, Clock } from "lucide-react";
 
 export default function BlogSidebar({ search, setSearch, blogs = {} }) {
 
+   
+
     const [detailSearch, setDetailSearch] = useState("");
 
     const isBlogPage = typeof setSearch === "function";
 
     //  SAFE ARRAY (IMPORTANT FIX)
-    const blogList = blogs?.data || [];
+    const blogList = Array.isArray(blogs)
+    ? blogs
+    : blogs?.data || [];
 
     //  RECENT POSTS
-    const recentBlogs = blogList
-        .slice()
-        .sort((a, b) => new Date(b.created_at) - new Date(a.created_at))
-        .slice(0, 4);
+  const recentBlogs = [...blogList]
+    .sort((a, b) => new Date(b.created_at) - new Date(a.created_at))
+    .slice(0, 4);
+
+      
 
     return (
         <div className="lg:col-span-4 space-y-6">

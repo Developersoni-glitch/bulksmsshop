@@ -1,42 +1,42 @@
 import { useState } from "react";
 import { Link, usePage } from "@inertiajs/react";
-import { Home, UserRound, Package, MessageSquare, Settings, ChevronDown, Globe, Mail, FolderOpen, FileText,Search,CreditCard } from "lucide-react";
+import { Home, UserRound, Package, MessageSquare, Settings, ChevronDown, Globe, Mail, FolderOpen, FileText, Search, CreditCard,Award } from "lucide-react";
 
 
-const Sidebar=({ open, setOpen }) => {
-    const { url }=usePage();
+const Sidebar = ({ open, setOpen }) => {
+    const { url } = usePage();
 
-    const isActive=(path) => url.startsWith(path);
-    const [settingsOpen, setSettingsOpen]=useState(
+    const isActive = (path) => url.startsWith(path);
+    const [settingsOpen, setSettingsOpen] = useState(
         url.startsWith("/admin/settings")
     );
 
-    const [blogOpen, setBlogOpen]=useState(
+    const [blogOpen, setBlogOpen] = useState(
         url.startsWith("/admin/blog")
     );
 
     return (
-   <aside
-    className={`
+        <aside
+            className={`
         fixed md:static top-0 left-0
         w-64 bg-white z-50
         shadow-xl border-r flex flex-col
         h-screen
         ${open ? "translate-x-0" : "-translate-x-full md:translate-x-0"}
     `}
->
+        >
 
             {/* Top Section */}
             <div className="relative h-16 flex items-center justify-center border-b bg-white">
 
                 {/* Logo */}
-               <Link href="/">
-                 <img
-                    src="/assets/img/logo.png"
-                    className="h-9 object-contain"
-                    alt="logo"
-                />
-               </Link>
+                <Link href="/">
+                    <img
+                        src="/assets/img/logo.png"
+                        className="h-9 object-contain"
+                        alt="logo"
+                    />
+                </Link>
 
             </div>
 
@@ -47,7 +47,7 @@ const Sidebar=({ open, setOpen }) => {
                     href="/admin/dashboard"
                     className={`flex items-center gap-3 px-4 py-3 rounded-xl ${isActive("/admin/dashboard")
                         ? "bg-blue-50 text-blue-600"
-                        :"text-gray-700 hover:bg-blue-50"
+                        : "text-gray-700 hover:bg-blue-50"
                         }`}
                 >
                     <Home className="w-5 h-5" />
@@ -58,7 +58,7 @@ const Sidebar=({ open, setOpen }) => {
                     href="/admin/customers"
                     className={`flex items-center gap-3 px-4 py-3 rounded-xl ${isActive("/admin/customers")
                         ? "bg-blue-50 text-blue-600"
-                        :"text-gray-700 hover:bg-blue-50"
+                        : "text-gray-700 hover:bg-blue-50"
                         }`}
                 >
                     <UserRound className="w-5 h-5" />
@@ -69,7 +69,7 @@ const Sidebar=({ open, setOpen }) => {
                     href="/admin/orders"
                     className={`flex items-center gap-3 px-4 py-3 rounded-xl ${isActive("/admin/orders")
                         ? "bg-blue-50 text-blue-600"
-                        :"text-gray-700 hover:bg-blue-50"
+                        : "text-gray-700 hover:bg-blue-50"
                         }`}
                 >
                     <Package className="w-5 h-5" />
@@ -80,12 +80,24 @@ const Sidebar=({ open, setOpen }) => {
                     href="/admin/contact-form"
                     className={`flex items-center gap-3 px-4 py-3 rounded-xl ${isActive("/admin/contact-form")
                         ? "bg-blue-50 text-blue-600"
-                        :"text-gray-700 hover:bg-blue-50"
+                        : "text-gray-700 hover:bg-blue-50"
                         }`}
                 >
                     <MessageSquare className="w-5 h-5" />
                     Contact
                 </Link>
+
+
+                {/* <Link
+                    href="/admin/certificate"
+                    className={`flex items-center gap-3 px-4 py-3 rounded-xl ${isActive("/admin/certificate")
+                            ? "bg-blue-50 text-blue-600"
+                            : "text-gray-700 hover:bg-blue-50"
+                        }`}
+                >
+                    <Award className="w-5 h-5" />
+                    Certification
+                </Link> */}
 
 
                 {/* Blog Dropdown */}
@@ -95,7 +107,7 @@ const Sidebar=({ open, setOpen }) => {
                         className={`w-full flex items-center justify-between px-4 py-3 rounded-xl transition
         ${isActive("/admin/blog")
                                 ? "bg-blue-50 text-blue-600"
-                                :"text-gray-700 hover:bg-blue-50"
+                                : "text-gray-700 hover:bg-blue-50"
                             }`}
                     >
                         <div className="flex items-center gap-3">
@@ -104,12 +116,12 @@ const Sidebar=({ open, setOpen }) => {
                         </div>
 
                         <ChevronDown
-                            className={`w-4 h-4 transition-transform ${blogOpen? "rotate-180":""
+                            className={`w-4 h-4 transition-transform ${blogOpen ? "rotate-180" : ""
                                 }`}
                         />
                     </button>
 
-                    {blogOpen&&(
+                    {blogOpen && (
                         <div className="ml-6 mt-2 space-y-1 border-l-2 border-gray-200 pl-4">
 
                             {/* Blog Category */}
@@ -118,7 +130,7 @@ const Sidebar=({ open, setOpen }) => {
                                 className={`flex items-center gap-2 px-3 py-2 rounded-lg text-sm
                 ${isActive("/admin/blog/categories")
                                         ? "bg-blue-50 text-blue-600"
-                                        :"text-gray-600 hover:bg-gray-100"
+                                        : "text-gray-600 hover:bg-gray-100"
                                     }`}
                             >
                                 <FolderOpen className="w-4 h-4" />
@@ -131,7 +143,7 @@ const Sidebar=({ open, setOpen }) => {
                                 className={`flex items-center gap-2 px-3 py-2 rounded-lg text-sm
                                     ${isActive("/admin/blogs")
                                         ? "bg-blue-50 text-blue-600"
-                                        :"text-gray-600 hover:bg-gray-100"
+                                        : "text-gray-600 hover:bg-gray-100"
                                     }`}
                             >
                                 <FileText className="w-4 h-4" />
@@ -147,7 +159,7 @@ const Sidebar=({ open, setOpen }) => {
                         className={`w-full flex items-center justify-between px-4 py-3 rounded-xl transition-all
         ${url.startsWith("/admin/settings")
                                 ? "bg-blue-50 text-blue-600"
-                                :"text-gray-700 hover:bg-blue-50"
+                                : "text-gray-700 hover:bg-blue-50"
                             }`}
                     >
                         <div className="flex items-center gap-3">
@@ -156,13 +168,13 @@ const Sidebar=({ open, setOpen }) => {
                         </div>
 
                         <ChevronDown
-                            className={`w-4 h-4 transition-transform duration-300 ${settingsOpen? "rotate-180":""
+                            className={`w-4 h-4 transition-transform duration-300 ${settingsOpen ? "rotate-180" : ""
                                 }`}
                         />
                     </button>
 
                     <div
-                        className={`overflow-hidden transition-all duration-300 ${settingsOpen? "max-h-40 mt-2":"max-h-0"
+                        className={`overflow-hidden transition-all duration-300 ${settingsOpen ? "max-h-40 mt-2" : "max-h-0"
                             }`}
                     >
                         <div className="ml-6 space-y-1">
@@ -172,7 +184,7 @@ const Sidebar=({ open, setOpen }) => {
                                 className={`flex items-center gap-3 px-4 py-2 rounded-lg text-sm
                 ${isActive("/admin/settings/website")
                                         ? "bg-blue-100 text-blue-600"
-                                        :"text-gray-600 hover:bg-gray-100"
+                                        : "text-gray-600 hover:bg-gray-100"
                                     }`}
                             >
                                 <Globe className="w-4 h-4" />
@@ -184,7 +196,7 @@ const Sidebar=({ open, setOpen }) => {
                                 className={`flex items-center gap-3 px-4 py-2 rounded-lg text-sm
                                      ${isActive("/admin/settings/smtp")
                                         ? "bg-blue-100 text-blue-600"
-                                        :"text-gray-600 hover:bg-gray-100"
+                                        : "text-gray-600 hover:bg-gray-100"
                                     }`}
                             >
                                 <Mail className="w-4 h-4" />
@@ -192,12 +204,12 @@ const Sidebar=({ open, setOpen }) => {
                             </Link>
 
 
-                                   <Link
+                            <Link
                                 href="/admin/settings/payment"
                                 className={`flex items-center gap-3 px-4 py-2 rounded-lg text-sm
                                      ${isActive("/admin/settings/payment")
                                         ? "bg-blue-100 text-blue-600"
-                                        :"text-gray-600 hover:bg-gray-100"
+                                        : "text-gray-600 hover:bg-gray-100"
                                     }`}
                             >
                                 <CreditCard className="w-4 h-4" />
@@ -211,7 +223,7 @@ const Sidebar=({ open, setOpen }) => {
                                 className={`flex items-center gap-3 px-4 py-2 rounded-lg text-sm
                                   ${isActive("/admin/settings/seo")
                                         ? "bg-blue-100 text-blue-600"
-                                        :"text-gray-600 hover:bg-gray-100"
+                                        : "text-gray-600 hover:bg-gray-100"
                                     }`}
                             >
                                 <Search className="w-4 h-4" />

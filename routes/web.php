@@ -10,6 +10,7 @@ use App\Http\Controllers\Admin\SettingController;
 use App\Http\Controllers\Admin\BlogCategoryController;
 use App\Http\Controllers\Admin\BlogController;
 use App\Http\Controllers\BlogController as FrontBlogController;
+use App\Http\Controllers\Admin\CertificateController;
 use App\Http\Controllers\Auth\OtpVerificationController;
 use App\Http\Controllers\Customer\BillingController;
 use App\Http\Controllers\Customer\DashboardController as CustomerDashboard;
@@ -88,16 +89,6 @@ Route::get('/blog', [FrontBlogController::class, 'Blog'])
     Route::get('/blog/{slug}', [FrontBlogController::class, 'BlogDetail'])
     ->name('blogsDetail');
 
-
-// Route::get('/blog', function (Request $request) {
-//     return Inertia::render('Blog', [
-//         'initialSearch' => $request->search ?? '',
-//     ]);
-// });
-
-// Route::get('/blog/{slug}', fn ($slug) => Inertia::render('BlogDetail', [
-//     'slug' => $slug,
-// ]));
 
 // Payment Routes
 Route::post('/payment/store', [PaymentController::class, 'store']);
@@ -199,6 +190,38 @@ Route::prefix('admin')->group(function () {
                 // Force Delete
                 Route::delete('/blogs/{id}/force-delete', [BlogController::class, 'forceDelete'])
                     ->name('admin.blog.forceDelete');
+
+
+                    
+                // Certificate Listing
+                Route::get('/certificate', [CertificateController::class, 'index'])
+                    ->name('admin.certificate');
+
+                // Store Certificate
+                Route::post('/certificate', [CertificateController::class, 'store'])
+                    ->name('admin.certificate.store');
+
+
+                    Route::post('/editor/upload-image', [CertificateController::class, 'upload'])
+                   ->name('admin.certificate.editor.upload');
+
+                // Update Certificate
+                Route::put('/certificate/{id}', [CertificateController::class, 'update'])
+                    ->name('admin.certificate.update');
+
+                // Soft Delete Certificate
+                Route::delete('/certificate/{id}', [CertificateController::class, 'destroy'])
+                    ->name('admin.certifcate.destroy');
+
+                // Restore
+                Route::post('/certificate/{id}/restore', [CertificateController::class, 'restore'])
+                    ->name('admin.certificate.restore');
+
+                // Force Delete Certificate
+                Route::delete('/certificate/{id}/force-delete', [CertificateController::class, 'forceDelete'])
+                    ->name('admin.certificate.forceDelete');
+
+
                 
                     //Profile route
                     Route::post('/profile/update', [AdminAuthController::class, 'updateProfile'])
@@ -235,6 +258,9 @@ Route::prefix('admin')->group(function () {
                 Route::post('/settings/payment', [SettingController::class, 'paymentUpdate'])
                 ->name('payment.update');
             });
+
+
+
 
 });
 
