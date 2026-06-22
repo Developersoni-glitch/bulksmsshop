@@ -508,6 +508,7 @@ export default function BulkSMSLanding({ razorpayKey }) {
                                     animate="show"
                                     className="space-y-4"
                                 >
+                                    <div>
                                     <motion.input
                                         variants={itemVariants}
                                         whileFocus={{ scale: 1.02 }}
@@ -519,9 +520,11 @@ export default function BulkSMSLanding({ razorpayKey }) {
                                     />
 
                                     {errors.name && (
-                                        <p className="text-red-500 text-sm">{errors.name}</p>
+                                        <p className="text-red-500 text-sm mt-1">{errors.name}</p>
                                     )}
+                                    </div>
 
+                                        <div>
                                     <motion.input
                                         variants={itemVariants}
                                         whileFocus={{ scale: 1.02 }}
@@ -532,9 +535,11 @@ export default function BulkSMSLanding({ razorpayKey }) {
                                         className="w-full border border-gray-200 rounded-xl p-3 outline-none focus:ring-2 focus:ring-blue-500"
                                     />
                                        {errors.email && (
-                                        <p className="text-red-500 text-sm">{errors.email}</p>
+                                        <p className="text-red-500 text-sm mt-1">{errors.email}</p>
                                     )}
+                                    </div>
 
+                                      <div>
                                     <motion.input
                                         variants={itemVariants}
                                         whileFocus={{ scale: 1.02 }}
@@ -545,9 +550,11 @@ export default function BulkSMSLanding({ razorpayKey }) {
                                         className="w-full border border-gray-200 rounded-xl p-3 outline-none focus:ring-2 focus:ring-blue-500"
                                     />
                                      {errors.mobile && (
-                                        <p className="text-red-500 text-sm">{errors.mobile}</p>
+                                        <p className="text-red-500 text-sm mt-1">{errors.mobile}</p>
                                     )}
+                                    </div>
 
+                                    <div>
                                     <motion.select
                                         variants={itemVariants}
                                         value={data.product}
@@ -571,8 +578,10 @@ export default function BulkSMSLanding({ razorpayKey }) {
                                     </motion.select>
 
                                      {errors.product && (
-                                        <p className="text-red-500 text-sm">{errors.product}</p>
+                                        <p className="text-red-500 text-sm mt-1">{errors.product}</p>
                                     )}
+                                    </div>
+
 
                                     <motion.textarea
                                         variants={itemVariants}
