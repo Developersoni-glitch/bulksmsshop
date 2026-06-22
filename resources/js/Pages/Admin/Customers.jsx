@@ -195,7 +195,7 @@ export default function Customers({ customers, filters }) {
                                                 +91-{customer.phone_number}
                                             </td>
 
-                                            <td className="p-4 text-sm text-gray-500">
+                                            <td className="p-4 text-sm text-gray-500 max-w-[200px] whitespace-normal break-words">
                                                 {customer.address || "-"}
                                             </td>
 

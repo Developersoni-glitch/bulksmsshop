@@ -236,7 +236,7 @@ export default function Orders({ orders, filters }) {
                                                 +91-{order.user?.phone_number}
                                             </td>
 
-                                            <td className="p-4 text-sm text-gray-500 max-w-[200px] truncate">
+                                           <td className="p-4 text-sm text-gray-500 max-w-[200px] whitespace-normal break-words">
                                                 {order.user?.address || "-"}
                                             </td>
 
@@ -454,14 +454,14 @@ export default function Orders({ orders, filters }) {
                                     </div>
                                 )}
                                 {/* Address */}
-                                {selectedOrder.address && (
+                               
                                     <div>
                                         <p className="text-gray-500 mb-1">Address</p>
                                         <p className="font-medium break-words">
                                             {selectedOrder.user?.address || "-"}
                                         </p>
                                     </div>
-                                )}
+                           
 
                                 {/* Plan */}
                                 <div>
