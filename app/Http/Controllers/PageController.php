@@ -9,6 +9,7 @@ use Inertia\Inertia;
 use App\Mail\ContactInquiryMail;
 use Illuminate\Support\Facades\Mail;
 use App\Mail\ContactThankYouMail;
+use App\Services\SettingService;
 
 class PageController extends Controller
 {
@@ -44,9 +45,9 @@ public function SubmitContact(Request $request)
 
 
 
-
+   
         // Admin mail
-        Mail::to('info@bulksmsshop.in')
+        Mail::to(SettingService::get('mail_username'))
             ->send(new ContactInquiryMail([
                 'name' => $request->name,
                 'mobile_no' => $request->mobile_no,

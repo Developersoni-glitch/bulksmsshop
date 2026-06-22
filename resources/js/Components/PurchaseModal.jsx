@@ -210,8 +210,6 @@ export default function PurchaseModal({
                             </div>
 
 
-
-
                             <div className="grid md:grid-cols-2 gap-4">
                                 <div className="flex items-center border border-gray-200 rounded-xl overflow-hidden focus-within:ring-2 focus-within:ring-blue-200 focus-within:border-blue-500">
                                     <div className="flex items-center gap-2 px-4 py-3 bg-gray-50 border-r">

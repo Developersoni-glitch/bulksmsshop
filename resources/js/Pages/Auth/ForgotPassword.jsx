@@ -3,11 +3,11 @@ import GuestLayout from '@/Layouts/GuestLayout';
 
 export default function ForgotPassword({ status }) {
 
-    const { data, setData, post, processing, errors }=useForm({
+    const { data, setData, post, processing, errors } = useForm({
         email: '',
     });
 
-    const submit=(e) => {
+    const submit = (e) => {
         e.preventDefault();
 
         post(route('password.email'), {
@@ -33,75 +33,66 @@ export default function ForgotPassword({ status }) {
                     </p>
                 </div>
 
-                {/* Status Message */}
-                {status&&(
-                    <div className="mb-4 text-sm text-green-700 bg-green-50 border border-green-200 p-2 rounded">
-                        {status}
+                {/* Success Message */}
+                {status && (
+                    <div className="text-center">
+                        <div className="mb-4 text-green-600 text-5xl">
+                            ✓
+                        </div>
+
+                        <h2 className="text-xl font-semibold text-gray-900">
+                            Reset Link Sent
+                        </h2>
+
+                        <p className="mt-2 text-sm text-gray-600">
+                            Password reset link has been sent to your email address.
+                            Please check your inbox and spam folder.
+                        </p>
+
+                        <div className="mt-4 text-sm text-green-700 bg-green-50 border border-green-200 p-3 rounded-lg">
+                            {status}
+                        </div>
                     </div>
                 )}
 
-                <form onSubmit={submit} className="space-y-5">
+                {!status && (
+                    <form onSubmit={submit} className="space-y-5">
 
-                    {/* Email Field */}
-                    <div>
-                        <label className="block text-sm font-medium text-gray-700 mb-1">
-                            Email Address <span className='text-rose-500'>*</span>
-                        </label>
+                        {/* Email Field */}
+                        <div>
+                            <label className="block text-sm font-medium text-gray-700 mb-1">
+                                Email Address <span className='text-rose-500'>*</span>
+                            </label>
 
-                        <input
-                            type="email"
-                            value={data.email}
-                            onChange={(e) => setData('email', e.target.value)}
-                            placeholder="you@example.com"
-                            className="w-full px-4 py-3 border border-gray-300 rounded-lg
-                                           focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500
-                                           transition"
-                        />
+                            <input
+                                type="email"
+                                value={data.email}
+                                onChange={(e) => setData('email', e.target.value)}
+                                placeholder="you@example.com"
+                                className="w-full px-4 py-3 border border-gray-300 rounded-lg
+                           focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500
+                           transition"
+                            />
 
-                        {errors.email&&(
-                            <p className="text-sm text-red-500 mt-1">
-                                {errors.email}
-                            </p>
-                        )}
-                    </div>
+                            {errors.email && (
+                                <p className="text-sm text-red-500 mt-1">
+                                    {errors.email}
+                                </p>
+                            )}
+                        </div>
 
-                    <button
-                        type="submit"
-                        disabled={processing}
-                        className="w-full py-3 rounded-lg text-white font-semibold
-               bg-gradient-to-r from-blue-600 to-indigo-600
-               hover:from-blue-700 hover:to-indigo-700
-               transition shadow-md active:scale-95 disabled:opacity-60 flex items-center justify-center gap-2"
-                    >
-                        {processing? (
-                            <>
-                                <svg
-                                    className="w-5 h-5 animate-spin"
-                                    viewBox="0 0 24 24"
-                                    fill="none"
-                                >
-                                    <circle
-                                        className="opacity-25"
-                                        cx="12"
-                                        cy="12"
-                                        r="10"
-                                        stroke="white"
-                                        strokeWidth="4"
-                                    />
-                                    <path
-                                        className="opacity-75"
-                                        fill="white"
-                                        d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"
-                                    />
-                                </svg>
-                                Sending...
-                            </>
-                        ):(
-                            "Send Reset Link"
-                        )}
-                    </button>
+                        <button
+                            type="submit"
+                            disabled={processing}
+                            className="w-full py-3 rounded-lg text-white font-semibold
+                       bg-gradient-to-r from-blue-600 to-indigo-600
+                       hover:from-blue-700 hover:to-indigo-700"
+                        >
+                            {processing ? "Sending..." : "Send Reset Link"}
+                        </button>
 
-                </form>
+                    </form>
+                )}
 
 
 

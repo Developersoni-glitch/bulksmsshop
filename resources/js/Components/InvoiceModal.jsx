@@ -88,7 +88,6 @@ export default function InvoiceModal({
                         <div id="invoice-content">
                             <div className="flex items-center justify-between border-b pb-4 mb-6">
 
-
                             </div>
                             <div className="flex justify-between items-center mb-6">
                                 <h3 className="text-xl font-bold">
@@ -100,7 +99,7 @@ export default function InvoiceModal({
                                 </span>
                             </div>
 
-                            <div className="grid md:grid-cols-2 gap-4">
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 break-words">
 
                                 {/* CUSTOMER DETAILS */}
                                 <div className="space-y-3">
