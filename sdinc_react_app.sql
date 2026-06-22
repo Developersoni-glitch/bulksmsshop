@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1:3307
--- Generation Time: Jun 22, 2026 at 11:08 AM
+-- Generation Time: Jun 22, 2026 at 02:16 PM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -168,7 +168,9 @@ INSERT INTO `contact_forms` (`id`, `name`, `mobile_no`, `email`, `designation`, 
 (17, 'Ravi kumar', '9821345742', 'ravi982134@gmail.com', 'devloper', 'afd', 'Lead generation BFSI CPA / CPL', NULL, 'sfsf', '2026-06-17 05:19:39', '2026-06-17 05:19:39'),
 (18, 'testing', '9821345742', 'ravi982134@gmail.com', 'devloper', 'sfsf', 'Lead generation BFSI CPA / CPL', NULL, 'sfsf', '2026-06-17 05:26:03', '2026-06-17 05:26:03'),
 (19, 'testing2', '9821345742', 'ravi982134@gmail.com', 'devloper', 'sfsf', 'Lead generation BFSI CPA / CPL', NULL, 'sfsf', '2026-06-17 05:37:42', '2026-06-17 05:37:42'),
-(20, 'Ravi kumar', '9821345742', 'ravi982134@gmail.com', 'devloper', 'abc', 'Lead generation BFSI CPA / CPL', NULL, 'sfsf', '2026-06-22 07:55:07', '2026-06-22 07:55:07');
+(20, 'Ravi kumar', '9821345742', 'ravi982134@gmail.com', 'devloper', 'abc', 'Lead generation BFSI CPA / CPL', NULL, 'sfsf', '2026-06-22 07:55:07', '2026-06-22 07:55:07'),
+(21, 'Ravi kumar', '9821345742', 'ravi982134@gmail.com', NULL, NULL, 'BFSI CPA / CPL', NULL, 'fsfs', '2026-06-22 11:44:26', '2026-06-22 11:44:26'),
+(23, 'Ravi kumar', '9821345742', 'ravi982134@gmail.com', NULL, 'abc', '10000', NULL, NULL, '2026-06-22 12:15:10', '2026-06-22 12:15:10');
 
 -- --------------------------------------------------------
 
@@ -348,7 +350,8 @@ INSERT INTO `otps` (`id`, `email`, `otp`, `expires_at`, `created_at`, `updated_a
 (14, 'parksh@gmail.com', '709635', '2026-06-10 07:19:06', '2026-06-10 07:09:06', '2026-06-10 07:09:06'),
 (15, 'chandan@gmail.com', '607208', '2026-06-10 22:50:42', '2026-06-10 22:38:29', '2026-06-10 22:40:42'),
 (19, 'it2@bulksmsshop.in', '794070', '2026-06-22 07:01:42', '2026-06-22 06:51:42', '2026-06-22 06:51:42'),
-(21, 'ravi395950@gmail.com', '448803', '2026-06-22 07:13:21', '2026-06-22 07:03:21', '2026-06-22 07:03:21');
+(21, 'ravi395950@gmail.com', '448803', '2026-06-22 07:13:21', '2026-06-22 07:03:21', '2026-06-22 07:03:21'),
+(22, 'social@bulksmsshop.in', '583701', '2026-06-22 10:32:04', '2026-06-22 10:22:04', '2026-06-22 10:22:04');
 
 -- --------------------------------------------------------
 
@@ -771,7 +774,7 @@ ALTER TABLE `certifcations`
 -- AUTO_INCREMENT for table `contact_forms`
 --
 ALTER TABLE `contact_forms`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=21;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=24;
 
 --
 -- AUTO_INCREMENT for table `failed_jobs`
@@ -801,7 +804,7 @@ ALTER TABLE `orders`
 -- AUTO_INCREMENT for table `otps`
 --
 ALTER TABLE `otps`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=22;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=23;
 
 --
 -- AUTO_INCREMENT for table `page_seos`

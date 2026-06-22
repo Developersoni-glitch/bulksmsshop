@@ -84,6 +84,9 @@ Route::get('/bulk-sms', function () {
 Route::post('/landing-bulksms-form', [PageController::class, 'LandingPageFormTop'])
     ->name('enquiry.store');
 
+    Route::post('/lead-form', [PageController::class, 'LandingLeadForm'])
+    ->name('lead.store');
+
 
 Route::get('/blog', [FrontBlogController::class, 'Blog'])
     ->name('blogs');

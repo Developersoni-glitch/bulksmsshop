@@ -59,6 +59,27 @@ export default function BulkSMSLanding({ razorpayKey }) {
         });
     };
 
+
+    const leadForm = useForm({
+            name: "",
+            company_name: "",
+            mobile: "",
+            email: "",
+            sms_requirement: "",
+        });
+
+  const submitLeadForm = (e) => {
+    e.preventDefault();
+
+    leadForm.post(route("lead.store"), {
+        preserveScroll: true,
+        onSuccess: () => {
+            leadForm.reset();
+        },
+    });
+};
+
+
     useEffect(() => {
         if (flash.success) {
             Swal.fire({
@@ -215,7 +236,6 @@ export default function BulkSMSLanding({ razorpayKey }) {
     };
 
 
-
     const containerVariants = {
         hidden: {},
         show: {
@@ -261,8 +281,6 @@ export default function BulkSMSLanding({ razorpayKey }) {
         resetForm();
         setShowModal(false);
     };
-
-
 
 
     const plans = [
@@ -782,7 +800,7 @@ export default function BulkSMSLanding({ razorpayKey }) {
                                 {/* Glow background */}
                                 <div className="relative inset-0 bg-gradient-to-r from-blue-100 via-indigo-100 to-purple-100 blur-3xl opacity-40 rounded-3xl"></div>
 
-                                <form className="grid md:grid-cols-2 gap-6 text-left" >
+                                <form className="grid md:grid-cols-2 gap-6 text-left" onSubmit={submitLeadForm}>
 
                                     {/* NAME */}
                                     <div className="group">
@@ -791,10 +809,17 @@ export default function BulkSMSLanding({ razorpayKey }) {
                                         </label>
                                         <input
                                             type="text"
+                                            value={leadForm.data.name}
+                                            onChange={(e) => leadForm.setData("name", e.target.value)}
                                             placeholder="Enter your name"
                                             className="w-full border border-gray-200 rounded-xl p-3 outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition group-hover:border-blue-300"
                                         />
-                                    </div>
+                                        {leadForm.errors.name && (
+                                            <p className="text-red-500 text-sm mt-1">
+                                                {leadForm.errors.name}
+                                            </p>
+                                        )}
+                                         </div>
 
                                     {/* ORGANISATION */}
                                     <div className="group">
@@ -804,8 +829,15 @@ export default function BulkSMSLanding({ razorpayKey }) {
                                         <input
                                             type="text"
                                             placeholder="Company / Business name"
+                                              value={leadForm.data.company_name}
+                                              onChange={(e) => leadForm.setData("company_name", e.target.value)}
                                             className="w-full border border-gray-200 rounded-xl p-3 outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition"
                                         />
+                                         {leadForm.errors.company_name && (
+                                            <p className="text-red-500 text-sm mt-1">
+                                                {leadForm.errors.company_name}
+                                            </p>
+                                        )}
                                     </div>
 
                                     {/* MOBILE */}
@@ -815,9 +847,16 @@ export default function BulkSMSLanding({ razorpayKey }) {
                                         </label>
                                         <input
                                             type="tel"
+                                            value={leadForm.data.mobile}
+                                             onChange={(e) => leadForm.setData("mobile", e.target.value)}
                                             placeholder="Enter mobile number"
                                             className="w-full border border-gray-200 rounded-xl p-3 outline-none focus:ring-2 focus:ring-green-500 transition"
                                         />
+                                           {leadForm.errors.mobile && (
+                                            <p className="text-red-500 text-sm mt-1">
+                                                {leadForm.errors.mobile}
+                                            </p>
+                                        )}
                                     </div>
 
                                     {/* EMAIL */}
@@ -827,9 +866,16 @@ export default function BulkSMSLanding({ razorpayKey }) {
                                         </label>
                                         <input
                                             type="email"
+                                            value={leadForm.data.email}
+                                             onChange={(e) => leadForm.setData("email", e.target.value)}
                                             placeholder="Enter email address"
                                             className="w-full border border-gray-200 rounded-xl p-3 outline-none focus:ring-2 focus:ring-purple-500 transition"
                                         />
+                                             {leadForm.errors.email && (
+                                            <p className="text-red-500 text-sm mt-1">
+                                                {leadForm.errors.email}
+                                            </p>
+                                        )}
                                     </div>
 
                                     {/* SMS REQUIREMENT */}
@@ -838,6 +884,10 @@ export default function BulkSMSLanding({ razorpayKey }) {
                                             <MessageSquare size={16} className="text-pink-600" /> Monthly SMS Requirement
                                         </label>
                                         <select
+                                        value={leadForm.data.sms_requirement}
+                                        onChange={(e) =>
+                                            leadForm.setData("sms_requirement", e.target.value)
+                                        }
 
                                             className="w-full border border-gray-200 rounded-xl p-3 outline-none focus:ring-2 focus:ring-blue-500 transition"
                                         >
@@ -849,16 +899,23 @@ export default function BulkSMSLanding({ razorpayKey }) {
                                             <option value="100000">1,00,000</option>
                                             <option value="more_than_1_lakh">More than 1 Lakh</option>
                                         </select>
+
+                                           {leadForm.errors.sms_requirement && (
+                                            <p className="text-red-500 text-sm mt-1">
+                                                {leadForm.errors.sms_requirement}
+                                            </p>
+                                        )}
                                     </div>
 
                                     {/* CTA */}
                                     <div className="md:col-span-2 mt-2">
                                         <button
                                             type="submit"
+                                             disabled={leadForm.processing}
                                             className="w-full flex items-center justify-center gap-2 bg-gradient-to-r from-blue-600 to-indigo-600 text-white py-3 rounded-xl font-semibold hover:scale-[1.02] transition shadow-lg"
                                         >
                                             <Rocket size={18} />
-                                            Get Started Now
+                                            {leadForm.processing ? "Submitting..." : "Get Started Now"}
                                         </button>
 
                                         <p className="text-xs text-gray-500 text-center mt-3">
