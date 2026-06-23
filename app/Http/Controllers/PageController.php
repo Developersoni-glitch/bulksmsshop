@@ -11,6 +11,7 @@ use Illuminate\Support\Facades\Mail;
 use App\Mail\ContactThankYouMail;
 use App\Services\SettingService;
 use App\Models\Certifcation;
+use Illuminate\Support\Facades\Session;
 
 class PageController extends Controller
 {
@@ -55,8 +56,6 @@ public function SubmitContact(Request $request)
         ]);
 
 
-
-   
         // Admin mail
         Mail::to(SettingService::get('mail_username'))
             ->send(new ContactInquiryMail([
@@ -98,7 +97,16 @@ public function LandingPageFormTop(Request $request) {
             'mobile'  => 'required|string|max:20',
             'product' => 'required|string',
             'message' => 'nullable|string',
-        ]);
+            'captcha' => 'required',
+        ], [
+    'captcha.required' => 'Please enter captcha.'
+]);
+
+      if ((int)$request->captcha !== (int)session('top_captcha_answer')) {
+    return back()->withErrors([
+        'captcha' => 'Invalid captcha answer.'
+    ]);
+}
 
         // Save DB
          $contact = ContactForm::create([
@@ -152,7 +160,17 @@ try {
             'mobile'  => 'required|string|max:20',
             'sms_requirement' => 'required|string',
             'message' => 'nullable|string',
-        ]);
+            'captcha' => 'required',
+        ], [
+    'captcha.required' => 'Please enter captcha.'
+]);
+
+   if ((int)$request->captcha !== (int)session('bottom_captcha_answer')) {
+    return back()->withErrors([
+        'captcha' => 'Invalid captcha answer.'
+    ]);
+}
+
 
         // Save DB
          $contact = ContactForm::create([
@@ -196,6 +214,38 @@ try {
 
         return back()->with('error', 'Something went wrong. Please try again later.');
     }
+}
+
+
+//captcha generate
+
+public function generateTopCaptcha()
+{
+    $a = rand(1, 9);
+    $b = rand(1, 9);
+
+    $answer = $a + $b;
+
+    session(['top_captcha_answer' => $answer]);
+
+    return response()->json([
+        'question' => "$a + $b = ?"
+    ]);
+}
+
+
+public function generateBottomCaptcha()
+{
+    $a = rand(1, 9);
+    $b = rand(1, 9);
+
+    $answer = $a + $b;
+
+    session(['bottom_captcha_answer' => $answer]);
+
+    return response()->json([
+        'question' => "$a + $b = ?"
+    ]);
 }
 }
 

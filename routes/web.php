@@ -95,6 +95,12 @@ Route::post('/landing-bulksms-form', [PageController::class, 'LandingPageFormTop
     ->name('lead.store');
 
 
+Route::get('/captcha-top', [PageController::class, 'generateTopCaptcha'])
+    ->name('captcha-top');
+
+Route::get('/captcha-bottom', [PageController::class, 'generateBottomCaptcha'])
+    ->name('captcha-bottom');
+    
 Route::get('/blog', [FrontBlogController::class, 'Blog'])
     ->name('blogs');
 

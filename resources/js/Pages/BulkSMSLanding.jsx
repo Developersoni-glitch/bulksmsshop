@@ -45,7 +45,45 @@ export default function BulkSMSLanding({ razorpayKey }) {
         mobile: "",
         product: "",
         message: "",
+        captcha: "",
     });
+
+    const [captchaQ, setCaptchaQ] = useState("");
+    const [captchaInput, setCaptchaInput] = useState("");
+    const [captchaError, setCaptchaError] = useState("");
+
+
+    const loadCaptcha = () => {
+        fetch(route("captcha-top"))
+            .then((res) => res.json())
+            .then((data) => {
+                setCaptchaQ(data.question);
+                setCaptchaInput("");
+                setCaptchaError("");
+            });
+    };
+
+    useEffect(() => {
+        loadCaptcha();
+    }, []);
+
+
+    const [bottomCaptchaQ, setBottomCaptchaQ] = useState("");
+
+    const loadBottomCaptcha = () => {
+        fetch(route("captcha-bottom"))
+            .then((res) => res.json())
+            .then((data) => {
+                setBottomCaptchaQ(data.question);
+                leadForm.setData("captcha", "");
+            });
+    };
+
+    useEffect(() => {
+        loadBottomCaptcha();
+    }, []);
+
+
 
 
     const submit = (e) => {
@@ -61,23 +99,24 @@ export default function BulkSMSLanding({ razorpayKey }) {
 
 
     const leadForm = useForm({
-            name: "",
-            company_name: "",
-            mobile: "",
-            email: "",
-            sms_requirement: "",
-        });
-
-  const submitLeadForm = (e) => {
-    e.preventDefault();
-
-    leadForm.post(route("lead.store"), {
-        preserveScroll: true,
-        onSuccess: () => {
-            leadForm.reset();
-        },
+        name: "",
+        company_name: "",
+        mobile: "",
+        email: "",
+        sms_requirement: "",
+        captcha: "",
     });
-};
+
+    const submitLeadForm = (e) => {
+        e.preventDefault();
+
+        leadForm.post(route("lead.store"), {
+            preserveScroll: true,
+            onSuccess: () => {
+                leadForm.reset();
+            },
+        });
+    };
 
 
     useEffect(() => {
@@ -509,77 +548,77 @@ export default function BulkSMSLanding({ razorpayKey }) {
                                     className="space-y-4"
                                 >
                                     <div>
-                                    <motion.input
-                                        variants={itemVariants}
-                                        whileFocus={{ scale: 1.02 }}
-                                        type="text"
-                                        value={data.name}
-                                        onChange={(e) => setData("name", e.target.value)}
-                                        placeholder="Full Name"
-                                        className="w-full border border-gray-200 rounded-xl p-3 outline-none focus:ring-2 focus:ring-blue-500"
-                                    />
+                                        <motion.input
+                                            variants={itemVariants}
+                                            whileFocus={{ scale: 1.02 }}
+                                            type="text"
+                                            value={data.name}
+                                            onChange={(e) => setData("name", e.target.value)}
+                                            placeholder="Full Name"
+                                            className="w-full border border-gray-200 rounded-xl p-3 outline-none focus:ring-2 focus:ring-blue-500"
+                                        />
 
-                                    {errors.name && (
-                                        <p className="text-red-500 text-sm mt-1">{errors.name}</p>
-                                    )}
-                                    </div>
-
-                                        <div>
-                                    <motion.input
-                                        variants={itemVariants}
-                                        whileFocus={{ scale: 1.02 }}
-                                        type="email"
-                                        value={data.email}
-                                        onChange={(e) => setData("email", e.target.value)}
-                                        placeholder="Email Address"
-                                        className="w-full border border-gray-200 rounded-xl p-3 outline-none focus:ring-2 focus:ring-blue-500"
-                                    />
-                                       {errors.email && (
-                                        <p className="text-red-500 text-sm mt-1">{errors.email}</p>
-                                    )}
-                                    </div>
-
-                                      <div>
-                                    <motion.input
-                                        variants={itemVariants}
-                                        whileFocus={{ scale: 1.02 }}
-                                        type="tel"
-                                        value={data.mobile}
-                                        onChange={(e) => setData("mobile", e.target.value)}
-                                        placeholder="Mobile Number"
-                                        className="w-full border border-gray-200 rounded-xl p-3 outline-none focus:ring-2 focus:ring-blue-500"
-                                    />
-                                     {errors.mobile && (
-                                        <p className="text-red-500 text-sm mt-1">{errors.mobile}</p>
-                                    )}
+                                        {errors.name && (
+                                            <p className="text-red-500 text-sm mt-1">{errors.name}</p>
+                                        )}
                                     </div>
 
                                     <div>
-                                    <motion.select
-                                        variants={itemVariants}
-                                        value={data.product}
-                                        onChange={(e) => setData("product", e.target.value)}
-                                        whileFocus={{ scale: 1.02 }}
-                                        className="w-full border border-gray-200 rounded-xl p-3 outline-none focus:ring-2 focus:ring-blue-500"
-                                    >
-                                        <option value="">Select Product Interest</option>
-                                        <option>Promotional SMS</option>
-                                        <option>Transactional SMS</option>
-                                        <option>International SMS</option>
-                                        <option>RCS Business Messaging</option>
-                                        <option>WhatsApp Business API</option>
-                                        <option>Toll Free Number</option>
-                                        <option>Voice Call</option>
-                                        <option>Virtual Number</option>
-                                        <option>Missed Call</option>
-                                        <option>SMTP Mail Solution</option>
-                                        <option>BFSI CPA / CPL</option>
-                                        <option>QR Codes</option>
-                                    </motion.select>
+                                        <motion.input
+                                            variants={itemVariants}
+                                            whileFocus={{ scale: 1.02 }}
+                                            type="email"
+                                            value={data.email}
+                                            onChange={(e) => setData("email", e.target.value)}
+                                            placeholder="Email Address"
+                                            className="w-full border border-gray-200 rounded-xl p-3 outline-none focus:ring-2 focus:ring-blue-500"
+                                        />
+                                        {errors.email && (
+                                            <p className="text-red-500 text-sm mt-1">{errors.email}</p>
+                                        )}
+                                    </div>
 
-                                     {errors.product && (
-                                        <p className="text-red-500 text-sm mt-1">{errors.product}</p>
-                                    )}
+                                    <div>
+                                        <motion.input
+                                            variants={itemVariants}
+                                            whileFocus={{ scale: 1.02 }}
+                                            type="tel"
+                                            value={data.mobile}
+                                            onChange={(e) => setData("mobile", e.target.value)}
+                                            placeholder="Mobile Number"
+                                            className="w-full border border-gray-200 rounded-xl p-3 outline-none focus:ring-2 focus:ring-blue-500"
+                                        />
+                                        {errors.mobile && (
+                                            <p className="text-red-500 text-sm mt-1">{errors.mobile}</p>
+                                        )}
+                                    </div>
+
+                                    <div>
+                                        <motion.select
+                                            variants={itemVariants}
+                                            value={data.product}
+                                            onChange={(e) => setData("product", e.target.value)}
+                                            whileFocus={{ scale: 1.02 }}
+                                            className="w-full border border-gray-200 rounded-xl p-3 outline-none focus:ring-2 focus:ring-blue-500"
+                                        >
+                                            <option value="">Select Product Interest</option>
+                                            <option>Promotional SMS</option>
+                                            <option>Transactional SMS</option>
+                                            <option>International SMS</option>
+                                            <option>RCS Business Messaging</option>
+                                            <option>WhatsApp Business API</option>
+                                            <option>Toll Free Number</option>
+                                            <option>Voice Call</option>
+                                            <option>Virtual Number</option>
+                                            <option>Missed Call</option>
+                                            <option>SMTP Mail Solution</option>
+                                            <option>BFSI CPA / CPL</option>
+                                            <option>QR Codes</option>
+                                        </motion.select>
+
+                                        {errors.product && (
+                                            <p className="text-red-500 text-sm mt-1">{errors.product}</p>
+                                        )}
                                     </div>
 
 
@@ -592,6 +631,34 @@ export default function BulkSMSLanding({ razorpayKey }) {
                                         placeholder="Your Message"
                                         className="w-full border border-gray-200 rounded-xl p-3 outline-none focus:ring-2 focus:ring-blue-500"
                                     />
+
+                                    <div className="flex items-center gap-3">
+                                        <div className="bg-gray-100 px-4 py-2 rounded-xl font-bold">
+                                            {captchaQ}
+                                        </div>
+
+                                        <button
+                                            type="button"
+                                            onClick={loadCaptcha}
+                                            className="text-blue-600 text-sm"
+                                        >
+                                            Refresh
+                                        </button>
+                                    </div>
+
+                                    <input
+                                        type="number"
+                                        value={data.captcha}
+                                        onChange={(e) => setData("captcha", e.target.value)}
+                                        placeholder="Answer"
+                                        className="border p-3 rounded-xl w-fit"
+                                    />
+
+                                    {errors.captcha && (
+                                        <p className="text-red-500 text-sm mt-1">
+                                            {errors.captcha}
+                                        </p>
+                                    )}
 
                                     <motion.button
                                         variants={itemVariants}
@@ -615,39 +682,7 @@ export default function BulkSMSLanding({ razorpayKey }) {
                             </motion.div>
                         </motion.div>
 
-                        {/* RIGHT IMAGE SECTION */}
-                        {/* <motion.div
-                            initial={{ opacity: 0, scale: 0.8, rotate: -2 }}
-                            animate={{ opacity: 1, scale: 1, rotate: 0 }}
-                            transition={{ duration: 0.8, ease: "easeOut" }}
-                            className="relative flex justify-center"
-                        >
-
-                            <div className="absolute inset-0 flex justify-center items-center">
-                                <div className="w-[300px] h-[300px] bg-blue-400/30 blur-3xl rounded-full animate-pulse"></div>
-                            </div>
-
-                      
-                            <motion.img
-                                src="/assets/img/landing-page.jpg"
-                                alt="Bulk SMS Dashboard"
-                                className="relative rounded-3xl shadow-2xl w-full "
-                                animate={{
-                                    y: [0, -15, 0],
-                                }}
-                                transition={{
-                                    duration: 4,
-                                    repeat: Infinity,
-                                    ease: "easeInOut",
-                                }}
-                                whileHover={{
-                                    scale: 1.05,
-                                    rotate: 1,
-                                }}
-                            />
-
-                        </motion.div> */}
-
+                     
 
                     </div>
 
@@ -828,7 +863,7 @@ export default function BulkSMSLanding({ razorpayKey }) {
                                                 {leadForm.errors.name}
                                             </p>
                                         )}
-                                         </div>
+                                    </div>
 
                                     {/* ORGANISATION */}
                                     <div className="group">
@@ -838,11 +873,11 @@ export default function BulkSMSLanding({ razorpayKey }) {
                                         <input
                                             type="text"
                                             placeholder="Company / Business name"
-                                              value={leadForm.data.company_name}
-                                              onChange={(e) => leadForm.setData("company_name", e.target.value)}
+                                            value={leadForm.data.company_name}
+                                            onChange={(e) => leadForm.setData("company_name", e.target.value)}
                                             className="w-full border border-gray-200 rounded-xl p-3 outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition"
                                         />
-                                         {leadForm.errors.company_name && (
+                                        {leadForm.errors.company_name && (
                                             <p className="text-red-500 text-sm mt-1">
                                                 {leadForm.errors.company_name}
                                             </p>
@@ -857,11 +892,11 @@ export default function BulkSMSLanding({ razorpayKey }) {
                                         <input
                                             type="tel"
                                             value={leadForm.data.mobile}
-                                             onChange={(e) => leadForm.setData("mobile", e.target.value)}
+                                            onChange={(e) => leadForm.setData("mobile", e.target.value)}
                                             placeholder="Enter mobile number"
                                             className="w-full border border-gray-200 rounded-xl p-3 outline-none focus:ring-2 focus:ring-green-500 transition"
                                         />
-                                           {leadForm.errors.mobile && (
+                                        {leadForm.errors.mobile && (
                                             <p className="text-red-500 text-sm mt-1">
                                                 {leadForm.errors.mobile}
                                             </p>
@@ -876,11 +911,11 @@ export default function BulkSMSLanding({ razorpayKey }) {
                                         <input
                                             type="email"
                                             value={leadForm.data.email}
-                                             onChange={(e) => leadForm.setData("email", e.target.value)}
+                                            onChange={(e) => leadForm.setData("email", e.target.value)}
                                             placeholder="Enter email address"
                                             className="w-full border border-gray-200 rounded-xl p-3 outline-none focus:ring-2 focus:ring-purple-500 transition"
                                         />
-                                             {leadForm.errors.email && (
+                                        {leadForm.errors.email && (
                                             <p className="text-red-500 text-sm mt-1">
                                                 {leadForm.errors.email}
                                             </p>
@@ -893,10 +928,10 @@ export default function BulkSMSLanding({ razorpayKey }) {
                                             <MessageSquare size={16} className="text-pink-600" /> Monthly SMS Requirement
                                         </label>
                                         <select
-                                        value={leadForm.data.sms_requirement}
-                                        onChange={(e) =>
-                                            leadForm.setData("sms_requirement", e.target.value)
-                                        }
+                                            value={leadForm.data.sms_requirement}
+                                            onChange={(e) =>
+                                                leadForm.setData("sms_requirement", e.target.value)
+                                            }
 
                                             className="w-full border border-gray-200 rounded-xl p-3 outline-none focus:ring-2 focus:ring-blue-500 transition"
                                         >
@@ -909,9 +944,40 @@ export default function BulkSMSLanding({ razorpayKey }) {
                                             <option value="more_than_1_lakh">More than 1 Lakh</option>
                                         </select>
 
-                                           {leadForm.errors.sms_requirement && (
+                                        {leadForm.errors.sms_requirement && (
                                             <p className="text-red-500 text-sm mt-1">
                                                 {leadForm.errors.sms_requirement}
+                                            </p>
+                                        )}
+                                    </div>
+
+                                    {/* CAPTCHA */}
+                                    <div className="md:col-span-2">
+                                        <div className="flex items-center gap-3 mb-2">
+                                            <div className="bg-gray-100 px-4 py-2 rounded-xl font-bold">
+                                                {bottomCaptchaQ}
+                                            </div>
+
+                                            <button
+                                                type="button"
+                                                onClick={loadBottomCaptcha}
+                                                className="text-blue-600 text-sm hover:underline"
+                                            >
+                                                Refresh
+                                            </button>
+                                        </div>
+
+                                        <input
+                                            type="number"
+                                            value={leadForm.data.captcha}
+                                            onChange={(e) => leadForm.setData("captcha", e.target.value)}
+                                            placeholder="Enter Captcha Answer"
+                                            className="w-fit border border-gray-200 rounded-xl p-3"
+                                        />
+
+                                        {leadForm.errors.captcha && (
+                                            <p className="text-red-500 text-sm mt-1">
+                                                {leadForm.errors.captcha}
                                             </p>
                                         )}
                                     </div>
@@ -920,7 +986,7 @@ export default function BulkSMSLanding({ razorpayKey }) {
                                     <div className="md:col-span-2 mt-2">
                                         <button
                                             type="submit"
-                                             disabled={leadForm.processing}
+                                            disabled={leadForm.processing}
                                             className="w-full flex items-center justify-center gap-2 bg-gradient-to-r from-blue-600 to-indigo-600 text-white py-3 rounded-xl font-semibold hover:scale-[1.02] transition shadow-lg"
                                         >
                                             <Rocket size={18} />

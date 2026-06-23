@@ -8,7 +8,7 @@
 
     <meta property="og:description" content="Premium Bulk SMS Service Provider In India. Bulk SMS Shop – Test our SMS Online. Bulk SMS Api provider for OTP, Promotional, Transaction, DLT  SMS. Test Our Service for free " />
     <meta property="og:url" content="https://www.bulksmsshop.com" />
-    <meta property="og:site_name" content="Best Bulk SMS Service Provider in India - SMS Gateway | BULK SMS SHOP." />
+    <meta property="og:site_name" content="Best Bulk SMS Service Provider in India - SMS Gateway | BULK SMS SHOP" />
 
     <meta name="google-site-verification" content="aq2WGITS4PshY9_J_rJnu-dLuwke-OBrjFwIE1Q2IG4" />
 
