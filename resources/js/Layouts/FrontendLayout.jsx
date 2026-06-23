@@ -34,39 +34,7 @@ export default function FrontendLayout({ children, hideWhatsApp,hidePopupJurney 
                 </a>
             )}
 
-            {!hidePopupJurney && (
-                 <div className="grid lg:grid-cols-2 gap-10">
-
-
-
-                <motion.div
-                    className="hidden lg:block fixed left-10 bottom-4 -translate-y-1/2 z-40"
-                    animate={{
-                        y: [0, -20, 0],
-                        rotate: [0, 2, 0, -2, 0],
-                    }}
-                    transition={{
-                        duration: 6,
-                        repeat: Infinity,
-                        ease: "easeInOut",
-                    }}
-                >
-                    <motion.img
-                        src="/assets/img/Serving Best Marketing.png"
-                        alt="Marketing"
-                        className="w-[140px] drop-shadow-2xl cursor-pointer opacity-85"
-                        whileHover={{
-                            scale: 1.05,
-                            rotate: 2,
-                        }}
-                        transition={{
-                            duration: 0.3,
-                        }}
-                    />
-                </motion.div>
-
-            </div>
-            )}
+            
         </>
     );
 }

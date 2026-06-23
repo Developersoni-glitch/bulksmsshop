@@ -1,18 +1,20 @@
 import React, { useState, useEffect } from "react";
 import AdminLayout from "@/Layouts/AdminLayout";
-import { Head, router } from "@inertiajs/react";
+import { Head, router,usePage } from "@inertiajs/react";
 import { Pencil, Trash2, Plus } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
-import { useForm } from "@inertiajs/react";
+import Swal from "sweetalert2";
 
 
 
-export default function Certificate({ certificates, filters }) {
+
+export default function Certificate({ certifications, filters }) {
 
     const [search, setSearch] = useState(filters?.search || "");
     const [showTrash, setShowTrash] = useState(filters?.show_trash || false);
     const [loading, setLoading] = useState(false);
     const [errors, setErrors] = useState({});
+    const { flash } = usePage().props;
 
 
     // ================= MODAL =================
@@ -23,7 +25,6 @@ export default function Certificate({ certificates, filters }) {
         cert_name: "",
         image: null,
     });
-
 
     const isEdit = form.id !== null;
 
@@ -104,47 +105,27 @@ export default function Certificate({ certificates, filters }) {
                 : URL.createObjectURL(form.image)
             : null;
 
-    const imageHandler = function () {
-        const input = document.createElement("input");
-        input.setAttribute("type", "file");
-        input.setAttribute("accept", "image/*");
-        input.click();
 
-        input.onchange = async () => {
-            const file = input.files[0];
 
-            const formData = new FormData();
-            formData.append("image", file);
+     useEffect(() => {
+    if (flash?.success) {
+        Swal.fire({
+            icon: "success",
+            title: "Success",
+            text: flash.success,
+            timer: 2000,
+            showConfirmButton: false,
+        });
+    }
 
-            const res = await fetch("/editor/upload-image", {
-                method: "POST",
-                body: formData,
-            });
-
-            const data = await res.json();
-
-            const url = data.url;
-
-            const editor = this.quill;
-            const range = editor.getSelection();
-
-            editor.insertEmbed(range.index, "image", url);
-        };
-    };
-
-    const modules = useMemo(() => ({
-        toolbar: {
-            container: [
-                ["bold", "italic", "underline"],
-                [{ list: "ordered" }, { list: "bullet" }],
-                ["link", "image"],
-                ["clean"],
-            ],
-            handlers: {
-                image: imageHandler,
-            },
-        },
-    }), []);
+    if (flash?.error) {
+        Swal.fire({
+            icon: "error",
+            title: "Error",
+            text: flash.error,
+        });
+    }
+}, [flash]);
 
 
     return (
@@ -180,19 +161,12 @@ export default function Certificate({ certificates, filters }) {
 
                         <button
                             onClick={() => {
-                                setSlugTouched(false);
-
                                 setErrors({});
+
                                 setForm({
                                     id: null,
-                                    title: "",
-                                    slug: "",
-                                    category_id: "",
+                                    cert_name: "",
                                     image: null,
-                                    meta_title: "",
-                                    meta_description: "",
-                                    description: "",
-                                    status: 1,
                                 });
 
                                 setModal(true);
@@ -335,9 +309,9 @@ export default function Certificate({ certificates, filters }) {
                                                 />
                                             </svg>
 
-                                            <p className="text-lg font-medium">No Blogs Found</p>
+                                            <p className="text-lg font-medium">No Certificate Found</p>
                                             <p className="text-sm text-gray-400">
-                                                Try adding a new blog or change search filters
+                                                Try adding a Certificate or change search filters
                                             </p>
                                         </div>
                                     </td>
@@ -378,12 +352,12 @@ export default function Certificate({ certificates, filters }) {
                                 ✕
                             </button>
                             <h2 className="text-xl font-bold mb-6">
-                                {isEdit ? "Edit Blog" : "Add Blog"}
+                                {isEdit ? "Edit Certificate" : "Add Certificate"}
                             </h2>
 
-                            <div className="grid md:grid-cols-2 gap-4">
+                            <div className="grid md:grid-cols-1 gap-4">
 
-                                {/* TITLE */}
+                                {/* Certifcate Name */}
                                 <div>
                                     <label className="block mb-1 font-medium">
                                         Certificate Name
@@ -391,7 +365,7 @@ export default function Certificate({ certificates, filters }) {
 
                                     <input
                                         type="text"
-                                        value={form.title}
+                                        value={form.cert_name}
                                         placeholder="Enter Certificate Name"
                                         onChange={(e) =>
                                             setForm((prev) => ({
@@ -402,7 +376,7 @@ export default function Certificate({ certificates, filters }) {
                                         className="w-full border rounded-xl p-3"
                                     />
 
-                                    {errors.cert_name && (
+                                 {errors.cert_name && (
                                         <p className="text-red-500 text-sm mt-1">
                                             {errors.cert_name}
                                         </p>
@@ -430,6 +404,11 @@ export default function Certificate({ certificates, filters }) {
                                             }
                                             className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
                                         />
+                                        {errors.image && (
+                                        <p className="text-red-500 text-sm mt-2">
+                                            {errors.image}
+                                        </p>
+)}
 
                                         {/* CONTENT */}
                                         <div className="flex flex-col items-center justify-center text-center space-y-3">

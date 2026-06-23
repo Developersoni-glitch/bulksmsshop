@@ -68,7 +68,11 @@ Route::get('/contact-us', [PageController::class, 'ContactUs'])
 
 Route::post('/contact-us', [PageController::class, 'SubmitContact'])->name('SubmitContact');
 
-Route::get('/about-us', fn () => Inertia::render(component: 'About'));
+// Route::get('/about-us', fn () => Inertia::render(component: 'About'));
+
+Route::get('/about-us', [PageController::class, 'AboutUs'])
+    ->name('aboutUs');
+
 Route::get('/terms-conditions', fn () => Inertia::render(component: 'TermsConditions'));
 Route::get('/privacy-policy', fn () => Inertia::render(component: 'PrivacyPolicy'));
 // Route::get('/sitemap', fn () => Inertia::render(component: 'SiteMap'));
@@ -80,6 +84,9 @@ Route::get('/bulk-sms', function () {
         'razorpayKey' => config('razorpay.key')
     ]);
 });
+
+
+
 
 Route::post('/landing-bulksms-form', [PageController::class, 'LandingPageFormTop'])
     ->name('enquiry.store');
@@ -208,16 +215,13 @@ Route::prefix('admin')->group(function () {
                     ->name('admin.certificate.store');
 
 
-                    Route::post('/editor/upload-image', [CertificateController::class, 'upload'])
-                   ->name('admin.certificate.editor.upload');
-
                 // Update Certificate
                 Route::put('/certificate/{id}', [CertificateController::class, 'update'])
                     ->name('admin.certificate.update');
 
                 // Soft Delete Certificate
-                Route::delete('/certificate/{id}', [CertificateController::class, 'destroy'])
-                    ->name('admin.certifcate.destroy');
+             Route::delete('/certificate/{id}', [CertificateController::class, 'destroy'])
+    ->name('admin.certificate.destroy');
 
                 // Restore
                 Route::post('/certificate/{id}/restore', [CertificateController::class, 'restore'])

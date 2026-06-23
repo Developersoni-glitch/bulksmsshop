@@ -1,10 +1,11 @@
 import { useState } from "react";
 import { Link, usePage } from "@inertiajs/react";
-import { Home, UserRound, Package, MessageSquare, Settings, ChevronDown, Globe, Mail, FolderOpen, FileText, Search, CreditCard,Award } from "lucide-react";
+import { Home, Briefcase, UserRound, Package, MessageSquare, Settings, ChevronDown, Globe, Mail, FolderOpen, FileText, Search, CreditCard,Award } from "lucide-react";
 
 
 const Sidebar = ({ open, setOpen }) => {
     const { url } = usePage();
+        const [serviceOpen, setServiceOpen] = useState(false);
 
     const isActive = (path) => url.startsWith(path);
     const [settingsOpen, setSettingsOpen] = useState(
@@ -87,8 +88,55 @@ const Sidebar = ({ open, setOpen }) => {
                     Contact
                 </Link>
 
+                      {/* <Link
+                    href="#"
+                    className={`flex items-center gap-3 px-4 py-3 rounded-xl ${isActive("#")
+                        ? "bg-blue-50 text-blue-600"
+                        : "text-gray-700 hover:bg-blue-50"
+                        }`}
+                >
+                    <Briefcase className="w-5 h-5" />
+                    Services
+                </Link> */}
 
-                {/* <Link
+                 {/* Services Dropdown */}
+            {/* <button
+                onClick={() => setServiceOpen(!serviceOpen)}
+                className="w-full flex items-center justify-between px-4 py-3 rounded-xl text-gray-700 hover:bg-blue-50"
+            >
+                <div className="flex items-center gap-3">
+                    <Briefcase className="w-5 h-5" />
+                    <span>Services</span>
+                </div>
+
+                <ChevronDown
+                    className={`w-4 h-4 transition-transform ${
+                        serviceOpen ? "rotate-180" : ""
+                    }`}
+                />
+            </button> */}
+
+            {/* Dropdown Items */}
+            {/* {serviceOpen && (
+                <div className="ml-8 mt-1 space-y-1">
+                    <Link
+                        href="#"
+                        className="block px-4 py-2 rounded-lg text-gray-600 hover:bg-blue-50 hover:text-blue-600"
+                    >
+                        All Services
+                    </Link>
+
+                    <Link
+                        href="#"
+                        className="block px-4 py-2 rounded-lg text-gray-600 hover:bg-blue-50 hover:text-blue-600"
+                    >
+                        Add Service
+                    </Link>
+                </div>
+            )} */}
+
+
+                <Link
                     href="/admin/certificate"
                     className={`flex items-center gap-3 px-4 py-3 rounded-xl ${isActive("/admin/certificate")
                             ? "bg-blue-50 text-blue-600"
@@ -97,7 +145,7 @@ const Sidebar = ({ open, setOpen }) => {
                 >
                     <Award className="w-5 h-5" />
                     Certification
-                </Link> */}
+                </Link>
 
 
                 {/* Blog Dropdown */}
@@ -105,7 +153,7 @@ const Sidebar = ({ open, setOpen }) => {
                     <button
                         onClick={() => setBlogOpen(!blogOpen)}
                         className={`w-full flex items-center justify-between px-4 py-3 rounded-xl transition
-        ${isActive("/admin/blog")
+                              ${isActive("/admin/blog")
                                 ? "bg-blue-50 text-blue-600"
                                 : "text-gray-700 hover:bg-blue-50"
                             }`}
@@ -128,7 +176,7 @@ const Sidebar = ({ open, setOpen }) => {
                             <Link
                                 href="/admin/blog/categories"
                                 className={`flex items-center gap-2 px-3 py-2 rounded-lg text-sm
-                ${isActive("/admin/blog/categories")
+                                   ${isActive("/admin/blog/categories")
                                         ? "bg-blue-50 text-blue-600"
                                         : "text-gray-600 hover:bg-gray-100"
                                     }`}
@@ -157,7 +205,7 @@ const Sidebar = ({ open, setOpen }) => {
                     <button
                         onClick={() => setSettingsOpen(!settingsOpen)}
                         className={`w-full flex items-center justify-between px-4 py-3 rounded-xl transition-all
-        ${url.startsWith("/admin/settings")
+                           ${url.startsWith("/admin/settings")
                                 ? "bg-blue-50 text-blue-600"
                                 : "text-gray-700 hover:bg-blue-50"
                             }`}

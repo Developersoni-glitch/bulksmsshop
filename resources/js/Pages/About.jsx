@@ -23,7 +23,7 @@ import CountUp from "react-countup";
 
 import { Link } from "@inertiajs/react";
 
-export default function About() {
+export default function About({ certificates }) {
     const [selectedImage, setSelectedImage] = useState(null);
 
     const services = [
@@ -423,7 +423,7 @@ export default function About() {
 
                             <p className="text-gray-600 leading-8 text-[17px] text-justify hyphens-auto">
                                 To Become a Trusted Global communication technology partner by empowering businesses with innovative, reliable and result-driven messaging solutions.
-                                 We envision a future where organizations of every size can connect with their customers instantly, seamlessly and effectively through advanced communication channels. By continuously embracing innovation, maintaining transparency and delivering exceptional customer experiences, we strive to help businesses grow, build stronger relationships and achieve sustainable success in the digital world.                            </p>
+                                We envision a future where organizations of every size can connect with their customers instantly, seamlessly and effectively through advanced communication channels. By continuously embracing innovation, maintaining transparency and delivering exceptional customer experiences, we strive to help businesses grow, build stronger relationships and achieve sustainable success in the digital world.                            </p>
 
                         </div>
                     </div>
@@ -543,7 +543,10 @@ export default function About() {
                 </div>
             </section>
 
+
+
             {/* CERTIFICATIONS SECTION */}
+            {certificates?.length > 0 && (
             <section className="py-20 bg-gray-50" id="certificate">
                 <div className="max-w-7xl mx-auto px-4">
 
@@ -560,22 +563,17 @@ export default function About() {
 
                     {/* GRID */}
                     <div className="grid gap-10 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3">
-                        {[
-                            "/assets/img/certificate/1.jpg",
-                            "/assets/img/certificate/2.jpg",
-                            "/assets/img/certificate/cerfi1.jpg",
-                        ].map((src, i) => (
+                        {certificates?.map((certificate) => (
                             <div
-                                key={i}
+                                key={certificate.id}
                                 onClick={() => {
-
-                                    setSelectedImage(src);
+                                    setSelectedImage(`/storage/${certificate.image}`);
                                 }}
                                 className="flex items-center min-h-[500px] justify-center rounded-3xl hover:scale-105 transition-transform duration-300 cursor-pointer border border-slate-200 bg-white p-6 shadow-sm"
                             >
                                 <img
-                                    src={src}
-                                    alt="Certification"
+                                    src={`/storage/${certificate.image}`}
+                                    alt={certificate.cert_name}
                                     className="w-auto object-cover min-h-[500px] object-center"
                                 />
                             </div>
@@ -607,6 +605,7 @@ export default function About() {
 
                 </div>
             </section>
+            )}
 
 
 

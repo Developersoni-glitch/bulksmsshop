@@ -58,16 +58,11 @@ createInertiaApp({
                 path.startsWith('/reset-password') 
                 
 
-                 const hidePopupJurney=
-                path.startsWith('/admin')||
-                path.startsWith('/forgot-password')||
-                path.startsWith('/reset-password') 
-
 
             if (loading) return <FullPageLoader />;
 
             return (
-                <FrontendLayout hideWhatsApp={hideWhatsApp} hidePopupJurney={hidePopupJurney}>
+                <FrontendLayout hideWhatsApp={hideWhatsApp}>
                     <App {...props} />
                 </FrontendLayout>
             );

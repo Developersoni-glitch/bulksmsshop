@@ -10,10 +10,21 @@ use App\Mail\ContactInquiryMail;
 use Illuminate\Support\Facades\Mail;
 use App\Mail\ContactThankYouMail;
 use App\Services\SettingService;
+use App\Models\Certifcation;
 
 class PageController extends Controller
 {
-  
+
+public function AboutUs()
+{
+    $certificates = Certifcation::latest()->get();
+
+    return Inertia::render('About',[
+        'certificates' => $certificates,
+    ]);
+}
+
+
 public function ContactUs()
 {
     return Inertia::render('Contact');

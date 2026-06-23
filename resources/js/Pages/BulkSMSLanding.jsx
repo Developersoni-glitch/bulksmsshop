@@ -1206,9 +1206,7 @@ export default function BulkSMSLanding({ razorpayKey }) {
                 paymentId={paymentId}
                 orderNumber={orderNumber}
             />
-            {/* <div className="grid lg:grid-cols-2 gap-10">
-
-
+            <div className="grid lg:grid-cols-2 gap-10">
 
                 <motion.div
                     className="hidden lg:block fixed left-10 bottom-4 -translate-y-1/2 z-40"
@@ -1236,7 +1234,7 @@ export default function BulkSMSLanding({ razorpayKey }) {
                     />
                 </motion.div>
 
-            </div> */}
+            </div>
         </PageLayout>
     );
 }
