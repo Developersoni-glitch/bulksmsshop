@@ -572,15 +572,15 @@ const { data, setData, post, processing, errors, reset } = useForm({
             className="overflow-hidden rounded-[40px] border border-gray-200 shadow-2xl"
           >
 
-            <iframe
-              title="Google Map"
-              src="https://maps.google.com/maps?q=Mayapuri%20Industrial%20Area%20Phase%202%20New%20Delhi&t=&z=13&ie=UTF8&iwloc=&output=embed"
-              width="100%"
-              height="550"
-              style={{ border: 0 }}
-              allowFullScreen=""
-              loading="lazy"
-            ></iframe>
+            // <iframe
+            //   title="Google Map"
+            //   src="https://maps.google.com/maps?q=Mayapuri%20Industrial%20Area%20Phase%202%20New%20Delhi&t=&z=13&ie=UTF8&iwloc=&output=embed"
+            //   width="100%"
+            //   height="550"
+            //   style={{ border: 0 }}
+            //   allowFullScreen=""
+            //   loading="lazy"
+            // ></iframe>
 
           </motion.div>
 

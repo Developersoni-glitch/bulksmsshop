@@ -601,19 +601,13 @@ export default function BulkSMSLanding({ razorpayKey }) {
                                             whileFocus={{ scale: 1.02 }}
                                             className="w-full border border-gray-200 rounded-xl p-3 outline-none focus:ring-2 focus:ring-blue-500"
                                         >
-                                            <option value="">Select Product Interest</option>
-                                            <option>Promotional SMS</option>
-                                            <option>Transactional SMS</option>
-                                            <option>International SMS</option>
-                                            <option>RCS Business Messaging</option>
-                                            <option>WhatsApp Business API</option>
-                                            <option>Toll Free Number</option>
-                                            <option>Voice Call</option>
-                                            <option>Virtual Number</option>
-                                            <option>Missed Call</option>
-                                            <option>SMTP Mail Solution</option>
-                                            <option>BFSI CPA / CPL</option>
-                                            <option>QR Codes</option>
+                                          <option value="">Select SMS Volume</option>
+                                            <option value="1000 SMS">1,000 SMS</option>
+                                            <option value="10000 SMS">10,000 SMS</option>
+                                            <option value="20000 SMS">20,000 SMS</option>
+                                            <option value="50000 SMS">50,000 SMS</option>
+                                            <option value="100000 SMS">1,00,000 SMS</option>
+                                            <option value="more_than_1_lakh">More than 1 Lakh</option>
                                         </motion.select>
 
                                         {errors.product && (
@@ -936,11 +930,11 @@ export default function BulkSMSLanding({ razorpayKey }) {
                                             className="w-full border border-gray-200 rounded-xl p-3 outline-none focus:ring-2 focus:ring-blue-500 transition"
                                         >
                                             <option value="">Select SMS Volume</option>
-                                            <option value="1000">1,000</option>
-                                            <option value="10000">10,000</option>
-                                            <option value="20000">20,000</option>
-                                            <option value="50000">50,000</option>
-                                            <option value="100000">1,00,000</option>
+                                            <option value="1000 SMS">1,000 SMS</option>
+                                            <option value="10000 SMS">10,000 SMS</option>
+                                            <option value="20000 SMS">20,000 SMS</option>
+                                            <option value="50000 SMS">50,000 SMS</option>
+                                            <option value="100000 SMS">1,00,000 SMS</option>
                                             <option value="more_than_1_lakh">More than 1 Lakh</option>
                                         </select>
 
