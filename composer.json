@@ -34,7 +34,8 @@
             "Database\\Seeders\\": "database/seeders/"
         },
         "files": [
-            "app/Helpers/setting.php"
+            "app/Helpers/setting.php",
+            "app/Helpers/sms_helpers.php"
         ]
     },
     "autoload-dev": {

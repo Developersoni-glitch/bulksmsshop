@@ -36,6 +36,10 @@ require __DIR__.'/auth.php';
 //     ]);
 // });
 
+
+
+
+
 Route::get('/', [HomeController::class, 'index'])
     ->name('home');
 

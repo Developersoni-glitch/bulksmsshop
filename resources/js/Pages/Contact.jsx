@@ -1,5 +1,5 @@
 import PageLayout from "@/Components/PageLayout";
-import { useForm, usePage  } from "@inertiajs/react";
+import { useForm, usePage } from "@inertiajs/react";
 import Swal from "sweetalert2";
 import { useEffect } from "react";
 
@@ -97,9 +97,9 @@ const features = [
 ];
 
 export default function Contact() {
-  const { flash,settings } = usePage().props;
+  const { flash, settings } = usePage().props;
 
-const { data, setData, post, processing, errors, reset } = useForm({
+  const { data, setData, post, processing, errors, reset } = useForm({
     name: "",
     mobile_no: "",
     email: "",
@@ -107,10 +107,48 @@ const { data, setData, post, processing, errors, reset } = useForm({
     company: "",
     product_interest: "",
     message: "",
-});
+  });
 
   const submit = (e) => {
     e.preventDefault();
+
+     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+     if (data.name.trim().length === 0) {
+        Swal.fire("Error", "Please enter your name", "error");
+        return;
+    }
+
+    if (data.name.length > 33) {
+        Swal.fire("Error", "Name should not exceed 33 characters", "error");
+        return;
+    }
+
+    if (!/^\d{10}$/.test(data.mobile_no)) {
+        Swal.fire("Error", "Enter a valid 10 digit mobile number", "error");
+        return;
+    }
+
+    if (!emailRegex.test(data.email)) {
+        Swal.fire("Error", "Enter a valid email address", "error");
+        return;
+    }
+
+    if (data.email.length > 30) {
+    Swal.fire("Error", "Email must not exceed 30 characters", "error");
+    return;
+}
+
+
+    if (data.message.trim() === "") {
+    Swal.fire("Error", "Message is required", "error");
+    return;
+}
+
+if (data.message.length > 500) {
+    Swal.fire("Error", "Message cannot exceed 500 characters", "error");
+    return;
+}
 
     post(route("SubmitContact"), {
       onSuccess: () => reset(),
@@ -291,15 +329,15 @@ const { data, setData, post, processing, errors, reset } = useForm({
                   {item.title}
                 </h3>
 
-                    <p className="text-blue-600 font-semibold mt-3">
-              {item.title === "Call Us"
-                ? settings?.phone || item.content
-                : item.title === "Email Support"
-                ? settings?.email || item.content
-                : item.title === "Office Address"
-                ? settings?.address || item.content
-                : settings?.support_text || item.content}
-            </p>
+                <p className="text-blue-600 font-semibold mt-3">
+                  {item.title === "Call Us"
+                    ? settings?.phone || item.content
+                    : item.title === "Email Support"
+                      ? settings?.email || item.content
+                      : item.title === "Office Address"
+                        ? settings?.address || item.content
+                        : settings?.support_text || item.content}
+                </p>
 
 
                 {/* <p className="text-blue-600 font-semibold mt-3">
@@ -404,7 +442,12 @@ const { data, setData, post, processing, errors, reset } = useForm({
                     <input
                       type="text"
                       value={data.name}
-                      onChange={(e) => setData("name", e.target.value)}
+                          maxLength={33}
+                          onChange={(e) => {
+                              const value = e.target.value.replace(/[^a-zA-Z\s]/g, "");
+                              setData("name", value);
+                          }}
+                      // onChange={(e) => setData("name", e.target.value)}
                       placeholder="Your Name"
                       className="w-full h-14 px-5 rounded-2xl border border-gray-200 bg-gray-50 text-gray-900 placeholder:text-gray-400 focus:border-cyan-400 outline-none"
                     />
@@ -427,8 +470,12 @@ const { data, setData, post, processing, errors, reset } = useForm({
                       <input
                         type="tel"
                         placeholder="Phone Number"
+                        maxLength={10}
                         value={data.mobile_no}
-                        onChange={(e) => setData("mobile_no", e.target.value)}
+                          onChange={(e) => {
+                              const value = e.target.value.replace(/\D/g, "");
+                              setData("mobile_no", value);
+                          }}
                         className="flex-1 h-full px-5 bg-transparent text-gray-900 placeholder:text-gray-400 outline-none"
                       />
                     </div>
@@ -443,7 +490,10 @@ const { data, setData, post, processing, errors, reset } = useForm({
                     <input
                       type="email"
                       value={data.email}
-                      onChange={(e) => setData("email", e.target.value)}
+                       maxLength={30}
+                       onChange={(e) => {
+                          setData("email", e.target.value.trim());
+                      }}
                       placeholder="Email Address"
                       className="w-full h-14 px-5 rounded-2xl border border-gray-200 bg-gray-50 text-gray-900 placeholder:text-gray-400 focus:border-cyan-400 outline-none"
                     />
@@ -482,33 +532,33 @@ const { data, setData, post, processing, errors, reset } = useForm({
 
                   {/* PRODUCT INTEREST */}
                   <div>
-              <select
-                value={data.product_interest}
-                onChange={(e) => setData("product_interest", e.target.value)}
-                className="w-full h-14 px-5 rounded-2xl border border-gray-200 bg-gray-50 text-gray-900 focus:border-cyan-400 outline-none"
-            >
-                <option value="">Select Product Interest</option>
+                    <select
+                      value={data.product_interest}
+                      onChange={(e) => setData("product_interest", e.target.value)}
+                      className="w-full h-14 px-5 rounded-2xl border border-gray-200 bg-gray-50 text-gray-900 focus:border-cyan-400 outline-none"
+                    >
+                      <option value="">Select Product Interest</option>
 
-                <option value="Promotional SMS">Promotional SMS</option>
-                <option value="International SMS">Transactional SMS</option>
-                <option value="International SMS">International SMS</option>
+                      <option value="Promotional SMS">Promotional SMS</option>
+                      <option value="International SMS">Transactional SMS</option>
+                      <option value="International SMS">International SMS</option>
 
-                <option value="RCS Business Messaging">RCS Business Messaging</option>
-                <option value="WhatsApp Business API">WhatsApp Business API</option>
+                      <option value="RCS Business Messaging">RCS Business Messaging</option>
+                      <option value="WhatsApp Business API">WhatsApp Business API</option>
 
-                <option value="Toll Free Number">Toll Free Number</option>
-                <option value="Voice Call">Voice Call</option>
-                <option value="Virtual Number">Virtual Number</option>
+                      <option value="Toll Free Number">Toll Free Number</option>
+                      <option value="Voice Call">Voice Call</option>
+                      <option value="Virtual Number">Virtual Number</option>
 
-                <option value="Missed Call">Missed Call</option>
-                <option value="smtp mail">SMTP Mail Solution</option>
+                      <option value="Missed Call">Missed Call</option>
+                      <option value="smtp mail">SMTP Mail Solution</option>
 
-                <option value="Lead generation BFSI CPA / CPL">
-                    BFSI CPA / CPL
-                </option>
+                      <option value="Lead generation BFSI CPA / CPL">
+                        BFSI CPA / CPL
+                      </option>
 
-                <option value="QR Codes">QR Codes</option>
-            </select>
+                      <option value="QR Codes">QR Codes</option>
+                    </select>
                     {errors.product_interest && (
                       <p className="text-red-500 text-sm mt-1">
                         {errors.product_interest}
@@ -526,11 +576,17 @@ const { data, setData, post, processing, errors, reset } = useForm({
                       className="w-full px-5 py-4 rounded-2xl border border-gray-200 bg-gray-50 text-gray-900 placeholder:text-gray-400 focus:border-cyan-400 outline-none resize-none"
                     ></textarea>
 
-                    {errors.message && (
-                      <p className="text-red-500 text-sm mt-1">
-                        {errors.message}
-                      </p>
+                     <div className="flex justify-between mt-1">
+                    {errors.message ? (
+                      <p className="text-red-500 text-sm">{errors.message}</p>
+                    ) : (
+                      <span></span>
                     )}
+
+                    <span className="text-gray-400 text-sm">
+                      {data.message.length}/500
+                    </span>
+                  </div>
                   </div>
 
                   {/* SUBMIT BUTTON */}
@@ -572,15 +628,17 @@ const { data, setData, post, processing, errors, reset } = useForm({
             className="overflow-hidden rounded-[40px] border border-gray-200 shadow-2xl"
           >
 
-            // <iframe
-            //   title="Google Map"
-            //   src="https://maps.google.com/maps?q=Mayapuri%20Industrial%20Area%20Phase%202%20New%20Delhi&t=&z=13&ie=UTF8&iwloc=&output=embed"
-            //   width="100%"
-            //   height="550"
-            //   style={{ border: 0 }}
-            //   allowFullScreen=""
-            //   loading="lazy"
-            // ></iframe>
+
+            {/* <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3502.185713535315!2d77.12006389999999!3d28.6241956!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390d035a05c708ed%3A0xfccd90584196128b!2sBULK%20SMS%20SHOP!5e0!3m2!1sen!2sin!4v1782216082448!5m2!1sen!2sin" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe> */}
+            <iframe
+              title="Google Map"
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3502.185713535315!2d77.12006389999999!3d28.6241956!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390d035a05c708ed%3A0xfccd90584196128b!2sBULK%20SMS%20SHOP!5e0!3m2!1sen!2sin!4v1782216082448!5m2!1sen!2sin"
+              width="100%"
+              height="550"
+              style={{ border: 0 }}
+              allowFullScreen=""
+              loading="lazy"
+            ></iframe>
 
           </motion.div>
 

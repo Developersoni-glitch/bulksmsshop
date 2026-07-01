@@ -53,6 +53,8 @@ export default function BulkSMSLanding({ razorpayKey }) {
     const [captchaError, setCaptchaError] = useState("");
 
 
+
+
     const loadCaptcha = () => {
         fetch(route("captcha-top"))
             .then((res) => res.json())
@@ -89,6 +91,64 @@ export default function BulkSMSLanding({ razorpayKey }) {
     const submit = (e) => {
         e.preventDefault();
 
+         // Name
+    if (!data.name.trim()) {
+        Swal.fire("Error", "Name is required.", "error");
+        return;
+    }
+
+    if (data.name.trim().length > 33) {
+        Swal.fire("Error", "Name must be maximum 33 characters.", "error");
+        return;
+    }
+
+    // Email
+    if (!data.email.trim()) {
+        Swal.fire("Error", "Email is required.", "error");
+        return;
+    }
+
+    if (data.email.length > 30) {
+        Swal.fire("Error", "Email must be maximum 30 characters.", "error");
+        return;
+    }
+
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (!emailRegex.test(data.email)) {
+        Swal.fire("Error", "Please enter a valid email address.", "error");
+        return;
+    }
+
+    // Mobile
+    if (!/^[0-9]{10}$/.test(data.mobile)) {
+        Swal.fire("Error", "Mobile number must be exactly 10 digits.", "error");
+        return;
+    }
+
+    // Product
+    if (!data.product) {
+        Swal.fire("Error", "Please select SMS Requirement.", "error");
+        return;
+    }
+
+    // Message
+    if (!data.message.trim()) {
+        Swal.fire("Error", "Message is required.", "error");
+        return;
+    }
+
+    if (data.message.length > 500) {
+        Swal.fire("Error", "Message must be maximum 500 characters.", "error");
+        return;
+    }
+
+    // Captcha
+    if (!data.captcha) {
+        Swal.fire("Error", "Please enter captcha answer.", "error");
+        return;
+    }
+
         post(route("enquiry.store"), {
             preserveScroll: true,
             onSuccess: () => {
@@ -109,6 +169,90 @@ export default function BulkSMSLanding({ razorpayKey }) {
 
     const submitLeadForm = (e) => {
         e.preventDefault();
+
+          const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (!leadForm.data.name.trim()) {
+        Swal.fire({
+            icon: "error",
+            title: "Validation Error",
+            text: "Please enter your name.",
+        });
+        return;
+    }
+
+    if (leadForm.data.name.length > 33) {
+        Swal.fire({
+            icon: "error",
+            title: "Validation Error",
+            text: "Name should not exceed 33 characters.",
+        });
+        return;
+    }
+
+    if (!leadForm.data.company_name.trim()) {
+        Swal.fire({
+            icon: "error",
+            title: "Validation Error",
+            text: "Please enter organisation name.",
+        });
+        return;
+    }
+
+    if (leadForm.data.company_name.length > 50) {
+        Swal.fire({
+            icon: "error",
+            title: "Validation Error",
+            text: "Organisation name should not exceed 50 characters.",
+        });
+        return;
+    }
+
+    if (!/^\d{10}$/.test(leadForm.data.mobile)) {
+        Swal.fire({
+            icon: "error",
+            title: "Validation Error",
+            text: "Please enter a valid 10-digit mobile number.",
+        });
+        return;
+    }
+
+    if (!emailRegex.test(leadForm.data.email)) {
+        Swal.fire({
+            icon: "error",
+            title: "Validation Error",
+            text: "Please enter a valid email address.",
+        });
+        return;
+    }
+
+    if (leadForm.data.email.length > 30) {
+        Swal.fire({
+            icon: "error",
+            title: "Validation Error",
+            text: "Email should not exceed 30 characters.",
+        });
+        return;
+    }
+
+    if (!leadForm.data.sms_requirement) {
+        Swal.fire({
+            icon: "error",
+            title: "Validation Error",
+            text: "Please select SMS requirement.",
+        });
+        return;
+    }
+
+    if (!leadForm.data.captcha) {
+        Swal.fire({
+            icon: "error",
+            title: "Validation Error",
+            text: "Please enter captcha answer.",
+        });
+        return;
+    }
+
 
         leadForm.post(route("lead.store"), {
             preserveScroll: true,
@@ -552,8 +696,11 @@ export default function BulkSMSLanding({ razorpayKey }) {
                                             variants={itemVariants}
                                             whileFocus={{ scale: 1.02 }}
                                             type="text"
+                                            maxLength={33}
                                             value={data.name}
-                                            onChange={(e) => setData("name", e.target.value)}
+                                             onChange={(e) =>
+                                                setData("name", e.target.value.replace(/[^a-zA-Z\s]/g, ""))
+                                            }
                                             placeholder="Full Name"
                                             className="w-full border border-gray-200 rounded-xl p-3 outline-none focus:ring-2 focus:ring-blue-500"
                                         />
@@ -569,7 +716,8 @@ export default function BulkSMSLanding({ razorpayKey }) {
                                             whileFocus={{ scale: 1.02 }}
                                             type="email"
                                             value={data.email}
-                                            onChange={(e) => setData("email", e.target.value)}
+                                            maxLength={30}
+                                            onChange={(e) => setData("email", e.target.value.trim())}
                                             placeholder="Email Address"
                                             className="w-full border border-gray-200 rounded-xl p-3 outline-none focus:ring-2 focus:ring-blue-500"
                                         />
@@ -583,8 +731,12 @@ export default function BulkSMSLanding({ razorpayKey }) {
                                             variants={itemVariants}
                                             whileFocus={{ scale: 1.02 }}
                                             type="tel"
+                                            maxLength={10}
                                             value={data.mobile}
-                                            onChange={(e) => setData("mobile", e.target.value)}
+                                             onChange={(e) => {
+                                               const value = e.target.value.replace(/\D/g, "");
+                                                 setData("mobile", value);
+                                                }}
                                             placeholder="Mobile Number"
                                             className="w-full border border-gray-200 rounded-xl p-3 outline-none focus:ring-2 focus:ring-blue-500"
                                         />
@@ -616,15 +768,22 @@ export default function BulkSMSLanding({ razorpayKey }) {
                                     </div>
 
 
+                                       <div>
                                     <motion.textarea
                                         variants={itemVariants}
                                         whileFocus={{ scale: 1.02 }}
                                         value={data.message}
+                                        maxLength={500}
                                         onChange={(e) => setData("message", e.target.value)}
                                         rows="4"
                                         placeholder="Your Message"
                                         className="w-full border border-gray-200 rounded-xl p-3 outline-none focus:ring-2 focus:ring-blue-500"
                                     />
+
+                                     <span className="text-gray-400 text-sm text-right block">
+                                        {data.message.length}/500
+                                        </span>
+                                        </div>
 
                                     <div className="flex items-center gap-3">
                                         <div className="bg-gray-100 px-4 py-2 rounded-xl font-bold">
@@ -848,8 +1007,12 @@ export default function BulkSMSLanding({ razorpayKey }) {
                                         <input
                                             type="text"
                                             value={leadForm.data.name}
-                                            onChange={(e) => leadForm.setData("name", e.target.value)}
-                                            placeholder="Enter your name"
+                                            maxLength={33}
+                                             onChange={(e) => {
+                                            const value = e.target.value.replace(/[^a-zA-Z\s]/g, "");
+                                            leadForm.setData("name", value);
+                                        }}
+                                           placeholder="Enter your name"
                                             className="w-full border border-gray-200 rounded-xl p-3 outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition group-hover:border-blue-300"
                                         />
                                         {leadForm.errors.name && (
@@ -867,6 +1030,7 @@ export default function BulkSMSLanding({ razorpayKey }) {
                                         <input
                                             type="text"
                                             placeholder="Company / Business name"
+                                            maxLength={50}
                                             value={leadForm.data.company_name}
                                             onChange={(e) => leadForm.setData("company_name", e.target.value)}
                                             className="w-full border border-gray-200 rounded-xl p-3 outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition"
@@ -885,8 +1049,13 @@ export default function BulkSMSLanding({ razorpayKey }) {
                                         </label>
                                         <input
                                             type="tel"
+                                            maxLength={10}
                                             value={leadForm.data.mobile}
-                                            onChange={(e) => leadForm.setData("mobile", e.target.value)}
+                                             onChange={(e) => {
+                                                    const value = e.target.value.replace(/\D/g, "");
+                                                    leadForm.setData("mobile", value);
+                                                }}
+                                            
                                             placeholder="Enter mobile number"
                                             className="w-full border border-gray-200 rounded-xl p-3 outline-none focus:ring-2 focus:ring-green-500 transition"
                                         />
@@ -905,6 +1074,7 @@ export default function BulkSMSLanding({ razorpayKey }) {
                                         <input
                                             type="email"
                                             value={leadForm.data.email}
+                                             maxLength={30}
                                             onChange={(e) => leadForm.setData("email", e.target.value)}
                                             placeholder="Enter email address"
                                             className="w-full border border-gray-200 rounded-xl p-3 outline-none focus:ring-2 focus:ring-purple-500 transition"
